@@ -72,7 +72,7 @@ Q_z^{-1}=Z^{-1}Q_a^{-1}Z^{-T},\qquad \Delta\boldsymbol z=Z^T\Delta\boldsymbol a
 
 ### 5.3 为什么椭圆更规则了，面积却不变？
 
-二维搜索椭圆的面积为 $\pi C\sqrt{\det Q_a}$。在 n 维中，椭球体积为单位球体积乘以 $C^{n/2}\sqrt{\det Q_a}$。
+二维搜索椭圆的面积为 $`\pi C\sqrt{\det Q_a}`$。在 n 维中，椭球体积为单位球体积乘以 $`C^{n/2}\sqrt{\det Q_a}`$。
 
 ```math
 \det Q_z=\det(Z)^2\det Q_a=\det Q_a
@@ -392,7 +392,7 @@ Q'=P^TQP=\begin{bmatrix}d_2&l_{21}d_2\\l_{21}d_2&\delta\end{bmatrix}
 因为搜索方向从后往前，若 δ<d₂，说明置换后第一层方差变小，所以该操作有利。
 
 ```math
-\boxed{\delta=d_j+l_{j+1,j}^2d_{j+1}<d_{j+1}}
+\boxed{\delta=d_j+l_{j+1,j}^2d_{j+1}\lt d_{j+1}}
 ```
 
 这是一般相邻参数置换的主要判断准则。对高维情形，这个 2×2 块应理解为已经给定后续参数后的条件协方差块。RTKLIB 实际使用 δ+10⁻⁶<dⱼ₊₁，避免数值误差导致反复置换。

@@ -19,14 +19,14 @@ r=\frac{R_2}{R_1}\ge1
 传统 Ratio Test 使用固定阈值，比如 r≥3。若 R₁=0，实际实现需处理除零、并列候选或数值误差。主算例中：
 
 ```math
-r=\frac{1.81}{1.01}=1.792079\ldots<3
+r=\frac{1.81}{1.01}=1.792079\ldots\lt 3
 ```
 
 因此即使整数搜索准确找到了 (2,20)，也不会通过传统 Ratio≥3。次优解与最优解过于接近，意味着相对区分度不足。Difference Test 则使用 R₂−R₁；它和 Ratio 的协方差尺度特性不同。
 
 ### 9.2 维度自适应的 GLR 与 VSD
 
-假设真实协方差是形式协方差的未知正标量倍数，即 $Q_{\mathrm{true}}=kQ$。给定候选 $\boldsymbol a$，高斯对数似然可写为
+假设真实协方差是形式协方差的未知正标量倍数，即 $`Q_{\mathrm{true}}=kQ`$。给定候选 $`\boldsymbol a`$，高斯对数似然可写为
 
 ```math
 \ell(k;\boldsymbol a)=-\frac{n}{2}\ln k-\frac{R(\boldsymbol a)}{2k}+\mathrm{const}
@@ -130,7 +130,7 @@ BIE 与仅输出一个 ILS 最优整数向量不同。在高斯模型下，可�
 \begin{bmatrix}\hat{\boldsymbol x}\\\hat{\boldsymbol a}\end{bmatrix},\qquad Q=\begin{bmatrix}Q_{xx}&Q_{xa}\\Q_{ax}&Q_{aa}\end{bmatrix}
 ```
 
-接受整数候选 $\check{\boldsymbol a}$ 后，利用 [条件估计](AR-Conditional-Search) 更新位置及相关状态。
+接受整数候选 $`\check{\boldsymbol a}`$ 后，利用 [条件估计](AR-Conditional-Search) 更新位置及相关状态。
 
 ```math
 \boxed{\check{\boldsymbol x}=\hat{\boldsymbol x}+Q_{xa}Q_{aa}^{-1}(\check{\boldsymbol a}-\hat{\boldsymbol a})}

@@ -163,7 +163,7 @@ Ratio Test、Difference Test、GLR 和 VSD 只需要 R₁、R₂，因此通常 
 \mathcal E(C)=\left\{\boldsymbol a:\ (\boldsymbol a-\hat{\boldsymbol a})^TQ_a^{-1}(\boldsymbol a-\hat{\boldsymbol a})\le C\right\}
 ```
 
-协方差决定椭球的形状与方向，C 决定同一协方差下搜索区域的大小。令 $\boldsymbol v=Q_a^{1/2}\boldsymbol u$，约束等价于 $\boldsymbol u^T\boldsymbol u\le C$。Cauchy–Schwarz 不等式给出每个分量的界限。
+协方差决定椭球的形状与方向，C 决定同一协方差下搜索区域的大小。令 $`\boldsymbol v=Q_a^{1/2}\boldsymbol u`$，约束等价于 $`\boldsymbol u^T\boldsymbol u\le C`$。Cauchy–Schwarz 不等式给出每个分量的界限。
 
 ```math
 \begin{aligned}|v_i|&=|e_i^TQ_a^{1/2}\boldsymbol u|\\&\le\sqrt{e_i^TQ_ae_i}\,\|\boldsymbol u\|\\&\le\sqrt{Cq_{ii}}\end{aligned}

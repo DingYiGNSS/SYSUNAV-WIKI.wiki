@@ -25,7 +25,7 @@ L_0=\begin{bmatrix}1&0\\10/100.04&1\end{bmatrix},\quad D_0=\begin{bmatrix}0.04/1
 ### 8.2 第一次 Permutation
 
 ```math
-\begin{aligned}\delta&=\frac{0.04}{100.04}+\left(\frac{10}{100.04}\right)^2(100.04)\\&=1<100.04\end{aligned}
+\begin{aligned}\delta&=\frac{0.04}{100.04}+\left(\frac{10}{100.04}\right)^2(100.04)\\&=1\lt 100.04\end{aligned}
 ```
 
 执行交换，累计 Z=P。此时变换后的浮点向量及协方差为：
@@ -69,7 +69,7 @@ Z_2=Z_1G=PG=\begin{bmatrix}-10&1\\1&0\end{bmatrix}
 ### 8.4 第二次 Permutation 及停止条件
 
 ```math
-\delta=0.04+0^2\times1=0.04<1
+\delta=0.04+0^2\times1=0.04\lt 1
 ```
 
 ```math
