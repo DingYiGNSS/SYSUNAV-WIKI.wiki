@@ -207,12 +207,7 @@ R_{\mathrm{used}}+\frac{(a_i-\bar a_i)^2}{d_i}\le C
 若 $`R_{\mathrm{used}}\gt C`$，直接剪掉当前分支。否则，令 $`w`$ 为以 $`\bar a_i`$ 为中心的搜索半宽，按下式求整数上下界。
 
 ```math
-\begin{aligned}
-w&=\sqrt{d_i(C-R_{\mathrm{used}})},\\
-\left|a_i-\bar a_i\right|&\le w,\\
-a_{\min}&=\left\lceil\bar a_i-w\right\rceil,\\
-a_{\max}&=\left\lfloor\bar a_i+w\right\rfloor.
-\end{aligned}
+\begin{aligned}w&=\sqrt{d_i(C-R_{\mathrm{used}})},\\\left|a_i-\bar a_i\right|&\le w,\\a_{\min}&=\left\lceil\bar a_i-w\right\rceil,\\a_{\max}&=\left\lfloor\bar a_i+w\right\rfloor.\end{aligned}
 ```
 
 若 $`a_{\min}\gt a_{\max}`$，区间内没有整数，当前分支可以剪掉。也可以按整数与条件浮点值的距离由近及远试探。遇到第一个越界的整数后，后续整数都无法通过该层检验。
