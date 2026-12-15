@@ -2,7 +2,8 @@
 
 [首页](Home)
 
-[GNSS 模糊度固定与 LAMBDA](AR)
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR">GNSS 模糊度固定与 LAMBDA</a></summary>
 
 1. [模糊度固定的基本原理与经典方法](AR-Integer-Estimation#chapter-01)
 2. [ILS 整数搜索与搜索范围确定](AR-Integer-Estimation#chapter-02)
@@ -15,3 +16,5 @@
 9. [模糊度检验：Ratio、GLR 与 VSD](AR-Validation#chapter-09)
 10. [PAR、BIE 与固定后位置更新](AR-Validation#chapter-10)
 11. [RTKLIB 源码学习与参考资料](AR-RTKLIB#chapter-11)
+
+</details>
