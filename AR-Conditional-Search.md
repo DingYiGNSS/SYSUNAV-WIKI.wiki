@@ -4,39 +4,41 @@
 
 把二维马氏距离分解成非负的逐层代价，并用固定上界比较两种搜索顺序。
 
-## 3. 条件估计与加权平方距离
+<a name="chapter-03"></a>
+
+## 03　条件估计与加权平方距离的严格推导
 
 ### 3.1 主算例：从原始矩阵公式出发
 
 后续 3–8 章使用同一个高度相关算例，以便完整手算每一个步骤。
 
-$$
+```math
 \hat{\boldsymbol a}=\begin{bmatrix}2.1\\21.2\end{bmatrix},\qquad Q_a=\begin{bmatrix}1&10\\10&100.04\end{bmatrix},\qquad C=4
-$$
+```
 
-$$
+```math
 \rho=\frac{10}{\sqrt{1\times100.04}}\approx0.99980006,\qquad \det Q_a=0.04
-$$
+```
 
 定义 v₁=a₁−â₁、v₂=a₂−â₂，令 Δ=q₁₁q₂₂−q₁₂²。一般的二维正定协方差矩阵及其逆为：
 
-$$
+```math
 Q_a=\begin{bmatrix}q_{11}&q_{12}\\q_{12}&q_{22}\end{bmatrix},\qquad Q_a^{-1}=\frac{1}{\Delta}\begin{bmatrix}q_{22}&-q_{12}\\-q_{12}&q_{11}\end{bmatrix}
-$$
+```
 
-$$
+```math
 \begin{aligned}R&=\begin{bmatrix}v_1&v_2\end{bmatrix}Q_a^{-1}\begin{bmatrix}v_1\\v_2\end{bmatrix}\\[3pt]&=\frac{q_{22}v_1^2-2q_{12}v_1v_2+q_{11}v_2^2}{q_{11}q_{22}-q_{12}^2}\end{aligned}
-$$
+```
 
 代入主算例：
 
-$$
+```math
 Q_a^{-1}=\begin{bmatrix}2501&-250\\-250&25\end{bmatrix}
-$$
+```
 
-$$
+```math
 R=2501v_1^2-500v_1v_2+25v_2^2
-$$
+```
 
 这就是原始 ILS 目标函数。由于存在 −500v₁v₂ 的交叉项，不能简单把第一项和最后一项分别作为独立的距离预算；必须找到严格的非负分解。
 
@@ -44,43 +46,43 @@ $$
 
 对原目标函数的分子进行配方。注意展开平方后会产生额外的 v₁² 项，必须从原项中扣除。
 
-$$
+```math
 \begin{aligned}&q_{22}v_1^2-2q_{12}v_1v_2+q_{11}v_2^2\\&=q_{11}\left(v_2^2-2\frac{q_{12}}{q_{11}}v_1v_2+\frac{q_{12}^2}{q_{11}^2}v_1^2\right)\\&\quad+\left(q_{22}-\frac{q_{12}^2}{q_{11}}\right)v_1^2\\&=q_{11}\left(v_2-\frac{q_{12}}{q_{11}}v_1\right)^2+\left(q_{22}-\frac{q_{12}^2}{q_{11}}\right)v_1^2\end{aligned}
-$$
+```
 
 分母同样可以分解：
 
-$$
+```math
 \Delta=q_{11}\left(q_{22}-\frac{q_{12}^2}{q_{11}}\right)
-$$
+```
 
 分子中的两项分别除以分母：
 
-$$
+```math
 R=\frac{v_1^2}{q_{11}}+\frac{\left(v_2-\dfrac{q_{12}}{q_{11}}v_1\right)^2}{q_{22}-\dfrac{q_{12}^2}{q_{11}}}
-$$
+```
 
 再将 v₁、v₂ 换回整数与浮点模糊度的差：
 
-$$
+```math
 R=\frac{(a_1-\hat a_1)^2}{q_{11}}+\frac{\left[a_2-\hat a_2-\dfrac{q_{12}}{q_{11}}(a_1-\hat a_1)\right]^2}{q_{22}-\dfrac{q_{12}^2}{q_{11}}}
-$$
+```
 
 定义给定候选整数 a₁ 后的条件浮点模糊度和条件方差：
 
-$$
+```math
 \boxed{\hat a_{2|1}=\hat a_2+\frac{q_{12}}{q_{11}}(a_1-\hat a_1)}
-$$
+```
 
-$$
+```math
 \boxed{q_{2|1}=q_{22}-\frac{q_{12}^2}{q_{11}}}
-$$
+```
 
 最终得到：
 
-$$
+```math
 \boxed{R=\underbrace{\frac{(a_1-\hat a_1)^2}{q_{11}}}_{R_{\mathrm{first}}}+\underbrace{\frac{(a_2-\hat a_{2|1})^2}{q_{2|1}}}_{R_{\mathrm{second}}}}
-$$
+```
 
 **关键点：** 这不是近似，而是原始二次型的严格恒等变换。由于 Q 正定，边缘方差和条件方差均为正数，两个距离项都非负。因此，如果第一项已经大于 C，第二项不论取什么值，都无法使总距离回到 C 以内。这正是搜索剪枝的数学依据。
 
@@ -88,37 +90,37 @@ $$
 
 假设状态就是两个浮点模糊度。给定整数 a₁ 相当于施加一个无噪声的精确伪观测。这里只是假定这个候选成立，并不意味着它实际正确。
 
-$$
+```math
 \boldsymbol x=\begin{bmatrix}a_1\\a_2\end{bmatrix},\quad y=a_1^{\mathrm{candidate}},\quad H=\begin{bmatrix}1&0\end{bmatrix},\quad R_y=0
-$$
+```
 
-$$
+```math
 \begin{aligned}K&=Q_aH^T(HQ_aH^T+R_y)^{-1}\\&=\frac{1}{q_{11}}\begin{bmatrix}q_{11}\\q_{12}\end{bmatrix}=\begin{bmatrix}1\\q_{12}/q_{11}\end{bmatrix}\end{aligned}
-$$
+```
 
 更新均值：
 
-$$
+```math
 \begin{aligned}\hat{\boldsymbol a}^{+}&=\hat{\boldsymbol a}+K(y-H\hat{\boldsymbol a})\\&=\begin{bmatrix}\hat a_1\\\hat a_2\end{bmatrix}+\begin{bmatrix}1\\q_{12}/q_{11}\end{bmatrix}(a_1-\hat a_1)\\&=\begin{bmatrix}a_1\\\hat a_2+(q_{12}/q_{11})(a_1-\hat a_1)\end{bmatrix}\end{aligned}
-$$
+```
 
 更新协方差：
 
-$$
+```math
 \begin{aligned}Q_a^+&=Q_a-Q_aH^T(HQ_aH^T)^{-1}HQ_a\\&=\begin{bmatrix}q_{11}&q_{12}\\q_{12}&q_{22}\end{bmatrix}-\frac{1}{q_{11}}\begin{bmatrix}q_{11}^2&q_{11}q_{12}\\q_{11}q_{12}&q_{12}^2\end{bmatrix}\\&=\begin{bmatrix}0&0\\0&q_{22}-q_{12}^2/q_{11}\end{bmatrix}\end{aligned}
-$$
+```
 
 由此得到的条件均值和方差，和配方法完全相同。在高斯假设下，这也是标准的条件正态分布结果；即使不使用概率解释，代数上的距离分解仍然成立。给定错误整数也会得到一个很小的形式条件方差，所以不能把条件方差小误解为候选一定正确。
 
 ### 3.4 数值计算：先 a₁=2，计算 a₂ 的条件估计
 
-$$
+```math
 \begin{aligned}\hat a_{2|1}&=21.2+10(a_1-2.1)=10a_1+0.2\\q_{2|1}&=100.04-\frac{10^2}{1}=0.04\end{aligned}
-$$
+```
 
-$$
+```math
 \boxed{R=(a_1-2.1)^2+\frac{(a_2-10a_1-0.2)^2}{0.04}}
-$$
+```
 
 取 a₁=2，得到 â₂|₁=20.2。原始 a₂ 的标准差约为 10.002 cycles，给定 a₁=2 后则为 0.2 cycles。因为两个模糊度高度相关，给定其中一个时，另一个受到极强的条件约束。
 
@@ -134,19 +136,19 @@ $$
 
 检验候选 (2,20)：
 
-$$
+```math
 R_{\mathrm{first}}=\frac{(2-2.1)^2}{1}=0.01,\qquad R_{\mathrm{second}}=\frac{(20-20.2)^2}{0.04}=1
-$$
+```
 
-$$
+```math
 R(2,20)=0.01+1=1.01
-$$
+```
 
 再用原始矩阵公式验证：
 
-$$
+```math
 \begin{aligned}R(2,20)&=\begin{bmatrix}-0.1&-1.2\end{bmatrix}\begin{bmatrix}2501&-250\\-250&25\end{bmatrix}\begin{bmatrix}-0.1\\-1.2\end{bmatrix}\\&=25.01-60+36=1.01\end{aligned}
-$$
+```
 
 结果完全相同，但条件形式使每层距离非负，方便计算剩余搜索预算。
 
@@ -154,31 +156,33 @@ $$
 
 若先搜索 a₂，交换下标 1 与 2 即可得到另一种距离分解。
 
-$$
+```math
 \hat a_{1|2}=\hat a_1+\frac{q_{12}}{q_{22}}(a_2-\hat a_2),\qquad q_{1|2}=q_{11}-\frac{q_{12}^2}{q_{22}}
-$$
+```
 
-$$
+```math
 \boxed{R=\frac{(a_2-\hat a_2)^2}{q_{22}}+\frac{(a_1-\hat a_{1|2})^2}{q_{1|2}}}
-$$
+```
 
 代入主算例：
 
-$$
+```math
 \begin{aligned}\hat a_{1|2}&=2.1+\frac{10}{100.04}(a_2-21.2)\\q_{1|2}&=1-\frac{100}{100.04}=\frac{0.04}{100.04}\approx0.000399840064\end{aligned}
-$$
+```
 
 给定 a₂=20 时，条件浮点 a₁≈1.980048。对应 (2,20) 的第一项约为 0.014394，第二项约为 0.995606，相加仍然是 1.01。两个顺序的分项不同，但总距离必然一致。
 
-## 4. 逐层搜索、剪枝与搜索顺序
+<a name="chapter-04"></a>
+
+## 04　逐层搜索、剪枝与搜索顺序
 
 ### 4.1 为什么 4×40=160？必须全部计算吗？
 
 在主算例中人为设定 C=4，得到以下轴投影。
 
-$$
+```math
 \begin{aligned}a_1&\in[2.1-\sqrt{4\times1},\ 2.1+\sqrt{4\times1}]=[0.1,4.1]\\a_2&\in[21.2-\sqrt{4\times100.04},\ 21.2+\sqrt{4\times100.04}]\\&\approx[1.196,41.204]\end{aligned}
-$$
+```
 
 所以 a₁=1,2,3,4；a₂=2,3,…,41。独立枚举两个坐标区间的笛卡尔积有 4×40=160 个完整整数向量。暴力搜索确实需要分别计算 160 个加权平方距离，再保留满足 R≤4 的解。实际有效整数向量只有三个。
 
@@ -196,13 +200,13 @@ $$
 
 对于一个条件浮点值 āᵢ，其条件方差为 dᵢ，前面已经使用的距离为 R\_used，则当前整数必须满足：
 
-$$
+```math
 R_{\mathrm{used}}+\frac{(a_i-\bar a_i)^2}{d_i}\le C
-$$
+```
 
-$$
+```math
 \boxed{|a_i-\bar a_i|\le\sqrt{d_i(C-R_{\mathrm{used}})}}
-$$
+```
 
 令 w=√[dᵢ(C−R\_used)]，整数下界为 ceil(āᵢ−w)，上界为 floor(āᵢ+w)。若 R\_used>C 或下界大于上界，则分支为空。搜索时还可以按照与条件浮点值的距离由近及远试探整数；第一个越界后，后续更远的整数都不可能通过该层检验。
 
@@ -214,21 +218,21 @@ $$
 
 给定 a₂=20：
 
-$$
+```math
 R_{\mathrm{used}}=\frac{(20-21.2)^2}{100.04}\approx0.014394
-$$
+```
 
-$$
+```math
 \begin{aligned}\hat a_{1|2}&\approx1.980048\\w&=\sqrt{\frac{0.04}{100.04}(4-0.014394)}\approx0.039920\\a_1&\in[1.940128,2.019968]\end{aligned}
-$$
+```
 
 因此只需要考虑 a₁=2，得到 (2,20)。不必对 (1,20)、(3,20)、(4,20) 一一计算完整矩阵二次型。
 
 给定 a₂=21：
 
-$$
+```math
 \begin{aligned}\hat a_{1|2}&=2.1+\frac{10}{100.04}(21-21.2)\approx2.080008\\R_{\mathrm{used}}&\approx0.000400\\a_1&\in[2.040018,2.119998]\end{aligned}
-$$
+```
 
 该区间没有整数，整个分支可以排除。若采用最近整数试探法，则先试 a₁=2，完整距离 R(2,21)=16.01>4，其他整数距离只会更大。此时确实已经形成并检验了一个完整候选向量。
 
@@ -288,9 +292,9 @@ $$
 
 完全可以反过来。交换参数排列只改变搜索次序，不改变 ILS 目标函数。主算例中 a₁ 的边缘方差较小，所以先搜索 a₁ 更有利。
 
-$$
+```math
 R=(a_1-2.1)^2+\frac{(a_2-10a_1-0.2)^2}{0.04}
-$$
+```
 
 第一层只需要考虑 a₁=1,2,3,4。每个分支的条件估计和范围如下：
 

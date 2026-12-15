@@ -4,21 +4,23 @@
 
 从最佳两组候选计算 Ratio、GLR 和 VSD，了解 PAR、BIE 和固定解的位置更新。
 
-## 9. Ratio、GLR 与 VSD 检验
+<a name="chapter-09"></a>
+
+## 09　模糊度检验：Ratio、GLR 与 VSD
 
 ### 9.1 整数搜索与验证的区别
 
 ILS/LAMBDA 给出最优候选向量，但不能保证它是真实整数。设最优与次优距离为 R₁、R₂，并且 R₁>0：
 
-$$
+```math
 r=\frac{R_2}{R_1}\ge1
-$$
+```
 
 传统 Ratio Test 使用固定阈值，比如 r≥3。若 R₁=0，实际实现需处理除零、并列候选或数值误差。主算例中：
 
-$$
+```math
 r=\frac{1.81}{1.01}=1.792079\ldots<3
-$$
+```
 
 因此即使整数搜索准确找到了 (2,20)，也不会通过传统 Ratio≥3。次优解与最优解过于接近，意味着相对区分度不足。Difference Test 则使用 R₂−R₁；它和 Ratio 的协方差尺度特性不同。
 
@@ -26,33 +28,33 @@ $$
 
 假设真实协方差是形式协方差的未知正标量倍数，即 $Q_{\mathrm{true}}=kQ$。给定候选 $\boldsymbol a$，高斯对数似然可写为
 
-$$
+```math
 \ell(k;\boldsymbol a)=-\frac{n}{2}\ln k-\frac{R(\boldsymbol a)}{2k}+\mathrm{const}
-$$
+```
 
 分别估计两个候选的协方差尺度，极大似然估计为 k̂ᵢ=Rᵢ/n（Rᵢ>0）。代入后，二倍剖面对数似然差给出 GLR 统计量：
 
-$$
+```math
 \hat k_i=R_i/n,\qquad T_{\mathrm{GLR}}=2[\ell(\hat k_1;\boldsymbol a_1)-\ell(\hat k_2;\boldsymbol a_2)]=n\ln r
-$$
+```
 
 如果使用最优候选的尺度估计 k̂₁ 对距离差进行归一化，则得到 VSD：
 
-$$
+```math
 T_{\mathrm{VSD}}=\frac{R_2-R_1}{R_1/n}=n(r-1)
-$$
+```
 
 接受规则及其等价 Ratio 阈值为：
 
-$$
+```math
 \begin{aligned}T_{\mathrm{GLR}}\ge c_1&\quad\Longleftrightarrow\quad r\ge\exp(c_1/n)\\T_{\mathrm{VSD}}\ge c_2&\quad\Longleftrightarrow\quad r\ge1+c_2/n\end{aligned}
-$$
+```
 
 当 n 增加时，等效 Ratio 阈值下降。这里 n 是模糊度维度，而不是候选向量数 m。候选解经过数据依赖的 ILS 排序，GLR/VSD 的分布无法直接用通常的卡方或 F 分布描述，阈值须按采用的模型与数据标定。若协方差形状失配而非单纯尺度错误，这两种方法也不能自动消除其影响。
 
-$$
+```math
 \ln r\approx r-1\qquad (r\approx1)
-$$
+```
 
 当 r 接近 1 时，两个统计量的数值接近。选择阈值前，需先明确标定目标，例如控制错误接受率，或优化固定后的位置误差。
 
@@ -60,13 +62,13 @@ $$
 
 若 Q'=kQ，k>0：
 
-$$
+```math
 R'(\boldsymbol a)=\Delta\boldsymbol a^T(kQ)^{-1}\Delta\boldsymbol a=\frac{R(\boldsymbol a)}{k}
-$$
+```
 
-$$
+```math
 r'=\frac{R_2/k}{R_1/k}=r,\qquad R'_2-R'_1=\frac{R_2-R_1}{k}
-$$
+```
 
 所以精确 ILS 排序、Ratio、GLR 和 VSD 均不变；Difference Test 的数值会变化。若仍采用同一个固定 C，搜索椭球包含的整数点可能变化；若要求返回固定 m 个最优候选并动态调整上界，理论候选排序不变。
 
@@ -76,13 +78,15 @@ $$
 
 可根据整数正确性或定位误差标定阈值。错误接受率 FAR 指错误候选中被接受的比例，错误拒绝率 FRR 指正确候选中被拒绝的比例。
 
-$$
+```math
 BA=1-\frac{\mathrm{FAR}+\mathrm{FRR}}{2}
-$$
+```
 
 以 BA 最大为目标标定时，对错误候选更谨慎；以平均 3D 定位误差最小为目标时，常常会得到更宽松的阈值。原因是正确候选被拒绝会损失固定带来的精度增益，而某些仅有少量整数错误的固定解仍可能比未收敛的浮点解更准确。但真实车载环境的错误固定可能造成分米级甚至更大误差，因此不能只凭平均误差评价可靠性。FFRT（Fixed Failure-Rate Ratio Test）根据随机模型和目标失败率确定验收阈值。[FFRT 参考](https://doi.org/10.3390/s16070945)
 
-## 10. PAR、BIE 与固定后位置更新
+<a name="chapter-10"></a>
+
+## 10　PAR、BIE 与固定后位置更新
 
 ### 10.1 Partial Ambiguity Resolution（PAR）
 
@@ -100,9 +104,9 @@ PAR 选取参与固定的模糊度子集，再用 LAMBDA 求解该子集的 ILS 
 
 BIE 与仅输出一个 ILS 最优整数向量不同。在高斯模型下，可以通过对整数格上的候选加权来理解：
 
-$$
+```math
 \hat{\boldsymbol a}_{\mathrm{BIE}}=\frac{\sum_{\boldsymbol a_i\in\mathbb Z^n}\boldsymbol a_i\exp(-R_i/2)}{\sum_{\boldsymbol a_i\in\mathbb Z^n}\exp(-R_i/2)}
-$$
+```
 
 实际通常使用有限候选集进行近似，权重归一化后求加权平均。为避免数值下溢，可以等价地使用 exp[−(Rᵢ−R₁)/2] 计算权重。输出不一定是整数。
 
@@ -122,19 +126,19 @@ $$
 
 假设位置与模糊度的联合浮点估计和协方差为：
 
-$$
+```math
 \begin{bmatrix}\hat{\boldsymbol x}\\\hat{\boldsymbol a}\end{bmatrix},\qquad Q=\begin{bmatrix}Q_{xx}&Q_{xa}\\Q_{ax}&Q_{aa}\end{bmatrix}
-$$
+```
 
 接受整数候选 $\check{\boldsymbol a}$ 后，利用 [条件估计](AR-Conditional-Search) 更新位置及相关状态。
 
-$$
+```math
 \boxed{\check{\boldsymbol x}=\hat{\boldsymbol x}+Q_{xa}Q_{aa}^{-1}(\check{\boldsymbol a}-\hat{\boldsymbol a})}
-$$
+```
 
-$$
+```math
 Q_{\check x}=Q_{xx}-Q_{xa}Q_{aa}^{-1}Q_{ax}
-$$
+```
 
 对于 PAR，只将 Q\_aa 与 Q\_xa 替换为固定子集对应的协方差块（其他未固定状态也可一起更新）。在随机模型正确、约束正确的理想情形下，固定解的理论协方差降低；但单次实际误差并不保证减小。
 
@@ -142,17 +146,17 @@ $$
 
 令 K\_a=Q\_xa Q\_aa⁻¹，整数候选相对于真实整数的偏差为 δa。错误固定解相对于正确固定解引入的位置差为：
 
-$$
+```math
 \boxed{\delta\boldsymbol x=K_a\delta\boldsymbol a}
-$$
+```
 
 如果只有第 i 个模糊度错误一周，则位置影响等于 K\_a 的第 i 列。可见错误整数数量、错误周数、卫星几何、互协方差和不同误差的抵消都会影响最终位置。不能仅根据“有一个错误模糊度”就推断实际位置偏差一定很大或很小。
 
 令 e\_f 为浮点位置误差，d 为固定引起的位置变化，则固定后的误差为 e\_f+d：
 
-$$
+```math
 \|\boldsymbol e_f+\boldsymbol d\|^2-\|\boldsymbol e_f\|^2=2\boldsymbol e_f^T\boldsymbol d+\|\boldsymbol d\|^2
-$$
+```
 
 如果更新方向恰好抵消部分浮点误差，错误固定也可能使位置改善。反过来，即使整数完全正确，某次浮点解恰好更接近真值时，固定解的实际误差也可能稍大。理论方差降低不等于每次实现的误差降低；时间相关多路径等未建模误差还可能改变误差分配。
 

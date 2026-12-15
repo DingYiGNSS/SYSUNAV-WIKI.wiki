@@ -4,7 +4,9 @@
 
 把数学步骤映射到 RTKLIB 的 lambda.c，用 Python 枚举复现主算例。
 
-## 11. RTKLIB 源码、实验与参考资料
+<a name="chapter-11"></a>
+
+## 11　RTKLIB 源码学习与参考资料
 
 ### 11.1 建议学习顺序
 

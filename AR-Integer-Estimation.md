@@ -4,29 +4,31 @@
 
 从同一个二维浮点解出发，比较 IR、IB 和 ILS，再用椭球投影验证最优和次优整数。
 
-## 1. 模糊度固定的基本原理与经典方法
+<a name="chapter-01"></a>
+
+## 01　模糊度固定的基本原理与经典方法
 
 ### 1.1 从两个浮点模糊度开始
 
 假设经过最小二乘或 Kalman Filter，我们得到两个已经恢复整数性质的浮点模糊度（单位为 cycles）。对于 RTK 通常是双差模糊度；PPP-AR 需要先正确处理相位偏差及基准问题，不能直接将包含任意实数偏差的未差模糊度取整。
 
-$$
+```math
 \hat{\boldsymbol a}=\begin{bmatrix}2.45\\3.60\end{bmatrix},\qquad Q_a=\begin{bmatrix}0.040&0.036\\0.036&0.040\end{bmatrix}\ \mathrm{cycles}^2
-$$
+```
 
 两个模糊度的标准差都是 0.2 cycles，但它们不是独立的。
 
-$$
+```math
 \rho_{12}=\frac{q_{12}}{\sqrt{q_{11}q_{22}}}=\frac{0.036}{\sqrt{0.04\times0.04}}=0.9
-$$
+```
 
 问题：应该固定成 (2,4)、(3,4) 还是其他整数向量？如果只是四舍五入，完全忽略了两个模糊度共同变化的统计特性。
 
 ### 1.2 Integer Rounding（IR）：直接取整
 
-$$
-\check a_i=\operatorname{round}(\hat a_i),\qquad \check{\boldsymbol a}_{\mathrm{IR}}=\begin{bmatrix}2\\4\end{bmatrix}
-$$
+```math
+\check a_i=\mathrm{round}(\hat a_i),\qquad \check{\boldsymbol a}_{\mathrm{IR}}=\begin{bmatrix}2\\4\end{bmatrix}
+```
 
 IR 分别选择每个坐标方向最近的整数，即最小化普通欧氏距离平方。这里 (2,4) 的距离平方为 0.45²+0.40²=0.3625。若协方差为对角矩阵，ILS 的最优整数也可以逐坐标取整，即使各坐标方差不同。但存在非对角元素时，IR 不一定最优。
 
@@ -34,17 +36,17 @@ IR 分别选择每个坐标方向最近的整数，即最小化普通欧氏距�
 
 先假设第二个模糊度固定为 4，再根据两个模糊度的相关性修正第一个模糊度。
 
-$$
-\check a_2=\operatorname{round}(3.60)=4
-$$
+```math
+\check a_2=\mathrm{round}(3.60)=4
+```
 
-$$
+```math
 \begin{aligned}\hat a_{1|2}&=\hat a_1+\frac{q_{12}}{q_{22}}(\check a_2-\hat a_2)\\&=2.45+\frac{0.036}{0.040}(4-3.60)=2.81\\q_{1|2}&=0.040-\frac{0.036^2}{0.040}=0.0076\end{aligned}
-$$
+```
 
-$$
-\check a_1=\operatorname{round}(2.81)=3,\qquad \check{\boldsymbol a}_{\mathrm{IB}}=\begin{bmatrix}3\\4\end{bmatrix}
-$$
+```math
+\check a_1=\mathrm{round}(2.81)=3,\qquad \check{\boldsymbol a}_{\mathrm{IB}}=\begin{bmatrix}3\\4\end{bmatrix}
+```
 
 IB 的思想是“假定一个整数成立，再估计其余参数”。这种方法只沿一条分支走到底，没有回溯，因此速度很快，但依赖固定顺序。如果反过来先取 a₁=2，则条件浮点 a₂=3.60+0.9(2−2.45)=3.195，随后取 a₂=3，得到 (2,3)。所以 IB 的结果不一定等于 ILS。条件估计的推导及其与 Kalman Filter 的关系见 [条件估计与逐层搜索](AR-Conditional-Search)。
 
@@ -56,25 +58,25 @@ IB 的思想是“假定一个整数成立，再估计其余参数”。这种�
 
 ILS 不是简单地找欧氏距离最近的整数，而是考虑整个协方差矩阵，在所有整数格点上寻找加权平方距离最小的向量。
 
-$$
+```math
 R(\boldsymbol a)=(\boldsymbol a-\hat{\boldsymbol a})^TQ_a^{-1}(\boldsymbol a-\hat{\boldsymbol a})
-$$
+```
 
-$$
+```math
 \check{\boldsymbol a}_{\mathrm{ILS}}=\underset{\boldsymbol a\in\mathbb Z^n}{\arg\min}\ R(\boldsymbol a)
-$$
+```
 
 在无偏高斯浮点误差及正确协方差的假设下，这也对应整数参数的最大似然估计。R 是马氏距离的平方，而不是通常的欧氏距离。
 
-$$
+```math
 Q_a^{-1}=\begin{bmatrix}131.578947&-118.421053\\-118.421053&131.578947\end{bmatrix}
-$$
+```
 
 以候选 (3,4) 为例，v=(0.55,0.40)ᵀ：
 
-$$
+```math
 \begin{aligned}R(3,4)&=131.578947(0.55^2+0.40^2)\\&\quad-2(118.421053)(0.55)(0.40)\\&=8.75\end{aligned}
-$$
+```
 
 | 整数候选向量 | 欧氏距离平方 | 加权平方距离 R | 排序（这四组中） |
 | --- | --- | --- | --- |
@@ -89,9 +91,9 @@ $$
 
 *图 2 · 第一个算例的距离椭圆（实线 R=8.75，虚线 R=10.065789…）。横纵坐标使用相同尺度，最优 ILS 不等于直接取整。*
 
-$$
+```math
 R_1=8.75,\quad R_2=10.065789,\quad r=\frac{R_2}{R_1}\approx1.15038
-$$
+```
 
 若使用 Ratio ≥ 3 的检验规则，则即使已经找到了 ILS 最优整数，也应拒绝固定。搜索的最优性不等于固定的可靠性。
 
@@ -110,7 +112,9 @@ $$
 
 ILS 定义候选排序，LAMBDA 和 MLAMBDA 求解 ILS，[模糊度检验](AR-Validation) 决定是否接受候选。
 
-## 2. ILS 整数搜索与搜索范围确定
+<a name="chapter-02"></a>
+
+## 02　ILS 整数搜索与搜索范围确定
 
 ### 2.1 搜索 2 个整数和搜索 5 个整数究竟是什么意思？
 
@@ -138,9 +142,9 @@ Ratio Test、Difference Test、GLR 和 VSD 只需要 R₁、R₂，因此通常 
 
 假设浮点模糊度为 5.30 cycles。使用 ±3σ 作为一个教学性的初始区间：
 
-$$
+```math
 \hat a-3\sigma_a\le a\le\hat a+3\sigma_a
-$$
+```
 
 | 标准差 | 搜索区间 | 区间内整数 |
 | --- | --- | --- |
@@ -155,21 +159,21 @@ $$
 
 ### 2.3 多维搜索椭球与各轴投影
 
-$$
+```math
 \mathcal E(C)=\left\{\boldsymbol a:\ (\boldsymbol a-\hat{\boldsymbol a})^TQ_a^{-1}(\boldsymbol a-\hat{\boldsymbol a})\le C\right\}
-$$
+```
 
 协方差决定椭球的形状与方向，C 决定同一协方差下搜索区域的大小。令 $\boldsymbol v=Q_a^{1/2}\boldsymbol u$，约束等价于 $\boldsymbol u^T\boldsymbol u\le C$。Cauchy–Schwarz 不等式给出每个分量的界限。
 
-$$
+```math
 \begin{aligned}|v_i|&=|e_i^TQ_a^{1/2}\boldsymbol u|\\&\le\sqrt{e_i^TQ_ae_i}\,\|\boldsymbol u\|\\&\le\sqrt{Cq_{ii}}\end{aligned}
-$$
+```
 
 因此椭球在每个坐标轴上的投影区间是：
 
-$$
+```math
 \hat a_i-\sqrt{Cq_{ii}}\le a_i\le\hat a_i+\sqrt{Cq_{ii}}
-$$
+```
 
 这个投影区间包含了椭球内所有可能的整数坐标，但各轴区间的笛卡尔积通常比椭球大得多。对第 1 章的算例，取 C=10.065789…，两个投影半宽约为 0.635，两个轴只包含整数 2、3 和 3、4；表中只有两个格点满足该距离界限（注意边界的舍入误差）。因此最优、次优的排序已得到全局验证。
 
@@ -183,13 +187,13 @@ $$
 
 **方法 A：卡方置信区域。** 如果浮点误差服从无偏高斯分布且协方差准确，则对真实整数有：
 
-$$
+```math
 (\hat{\boldsymbol a}-\boldsymbol a_{\mathrm{true}})^TQ_a^{-1}(\hat{\boldsymbol a}-\boldsymbol a_{\mathrm{true}})\sim\chi_n^2
-$$
+```
 
-$$
+```math
 C=F_{\chi_n^2}^{-1}(1-\alpha)
-$$
+```
 
 | n | 95% | 99% | 99.9% |
 | --- | --- | --- | --- |

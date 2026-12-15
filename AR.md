@@ -8,19 +8,24 @@
 
 ## 学习顺序
 
-1. [整数估计与搜索范围](AR-Integer-Estimation) · 从同一个二维浮点解出发，比较 IR、IB 和 ILS，再用椭球投影验证最优和次优整数。
-2. [条件估计与逐层搜索](AR-Conditional-Search) · 把二维马氏距离分解成非负的逐层代价，并用固定上界比较两种搜索顺序。
-3. [LAMBDA 整数约化](AR-LAMBDA-Reduction) · 用幺模变换保持整数格和距离，再由 LDL 分解、整数 Gauss 变换和相邻置换构造 Z。
-4. [LAMBDA 完整算例](AR-LAMBDA-Example) · 手算从置换、Gauss 变换到反变换的全过程，并对照四种搜索策略的检验次数。
-5. [模糊度检验与位置更新](AR-Validation) · 从最佳两组候选计算 Ratio、GLR 和 VSD，了解 PAR、BIE 和固定解的位置更新。
-6. [RTKLIB 源码与复现实验](AR-RTKLIB) · 把数学步骤映射到 RTKLIB 的 lambda.c，用 Python 枚举复现主算例。
+1. [模糊度固定的基本原理与经典方法](AR-Integer-Estimation#chapter-01)
+2. [ILS 整数搜索与搜索范围确定](AR-Integer-Estimation#chapter-02)
+3. [条件估计与加权平方距离的严格推导](AR-Conditional-Search#chapter-03)
+4. [逐层搜索、剪枝与搜索顺序](AR-Conditional-Search#chapter-04)
+5. [LAMBDA 整数去相关的数学原理](AR-LAMBDA-Reduction#chapter-05)
+6. [LDL 分解与高维条件距离的数学基础](AR-LAMBDA-Reduction#chapter-06)
+7. [Z 矩阵的构造：Integer Gauss 与 Permutation](AR-LAMBDA-Reduction#chapter-07)
+8. [LAMBDA 完整数值算例：Reduction 到 Search](AR-LAMBDA-Example#chapter-08)
+9. [模糊度检验：Ratio、GLR 与 VSD](AR-Validation#chapter-09)
+10. [PAR、BIE 与固定后位置更新](AR-Validation#chapter-10)
+11. [RTKLIB 源码学习与参考资料](AR-RTKLIB#chapter-11)
 
 ## 用同一个二维算例串起搜索、约化和检验
 
-$$
+```math
 \hat{\boldsymbol a}=\begin{bmatrix}2.1\\21.2\end{bmatrix},\qquad
 Q_a=\begin{bmatrix}1&10\\10&100.04\end{bmatrix},\qquad C=4
-$$
+```
 
 1. **搜索范围** 先用椭球的轴投影列出 160 个整数组合，再用条件距离剪枝。交换两个模糊度的搜索顺序，可将外层范围内的分支数从 40 减到 4。
 2. **整数约化** 构造 $z_1=a_1$、$z_2=a_2-10a_1$，把外层范围内的分支数减到 1。最优与次优候选仍是 $(2,20)$ 和 $(3,30)$，对应距离为 1.01 和 1.81。

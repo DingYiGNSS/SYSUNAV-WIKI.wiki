@@ -4,89 +4,91 @@
 
 手算从置换、Gauss 变换到反变换的全过程，并对照四种搜索策略的检验次数。
 
-## 8. 从约化到搜索
+<a name="chapter-08"></a>
+
+## 08　LAMBDA 完整数值算例：Reduction 到 Search
 
 ### 8.1 初始条件与第一次 LDL 分解
 
 从原始协方差和 Z₀=I 出发，依次执行置换、整数 Gauss 变换和再次置换。
 
-$$
+```math
 \hat{\boldsymbol a}=\begin{bmatrix}2.1\\21.2\end{bmatrix},\quad Q_a=\begin{bmatrix}1&10\\10&100.04\end{bmatrix},\quad Z_0=I_2
-$$
+```
 
-$$
+```math
 L_0=\begin{bmatrix}1&0\\10/100.04&1\end{bmatrix},\quad D_0=\begin{bmatrix}0.04/100.04&0\\0&100.04\end{bmatrix}
-$$
+```
 
 第一次尝试 IGT：μ=round(0.099960016)=0，因此不需要变换。虽然原始相关系数极高，L 中对应的非对角元素却很小，这说明不能单纯根据相关系数或某个 L 元素判断搜索效率。
 
 ### 8.2 第一次 Permutation
 
-$$
+```math
 \begin{aligned}\delta&=\frac{0.04}{100.04}+\left(\frac{10}{100.04}\right)^2(100.04)\\&=1<100.04\end{aligned}
-$$
+```
 
 执行交换，累计 Z=P。此时变换后的浮点向量及协方差为：
 
-$$
+```math
 P=\begin{bmatrix}0&1\\1&0\end{bmatrix},\quad \hat{\boldsymbol z}^{(1)}=\begin{bmatrix}21.2\\2.1\end{bmatrix},\quad Q_1=\begin{bmatrix}100.04&10\\10&1\end{bmatrix}
-$$
+```
 
 用[第 7 章](AR-LAMBDA-Reduction)的相邻置换公式更新分解。
 
-$$
+```math
 \begin{aligned}d'_2&=1\\d'_1&=\frac{(0.04/100.04)(100.04)}{1}=0.04\\l'_{21}&=\frac{(10/100.04)(100.04)}{1}=10\end{aligned}
-$$
+```
 
-$$
+```math
 L_1=\begin{bmatrix}1&0\\10&1\end{bmatrix},\quad D_1=\begin{bmatrix}0.04&0\\0&1\end{bmatrix},\quad Z_1=P
-$$
+```
 
 第一层搜索方差已从 100.04 降为 1，同时 L 的非对角元素从 0.09996 变为 10，为下一步 IGT 创造条件。
 
 ### 8.3 执行整数 Gauss 变换
 
-$$
-\mu=\operatorname{round}(10)=10,\qquad G=\begin{bmatrix}1&0\\-10&1\end{bmatrix}
-$$
+```math
+\mu=\mathrm{round}(10)=10,\qquad G=\begin{bmatrix}1&0\\-10&1\end{bmatrix}
+```
 
-$$
+```math
 L_2=L_1G=\begin{bmatrix}1&0\\10&1\end{bmatrix}\begin{bmatrix}1&0\\-10&1\end{bmatrix}=I_2
-$$
+```
 
-$$
+```math
 Z_2=Z_1G=PG=\begin{bmatrix}-10&1\\1&0\end{bmatrix}
-$$
+```
 
-$$
+```math
 \hat{\boldsymbol z}^{(2)}=Z_2^T\hat{\boldsymbol a}=\begin{bmatrix}0.2\\2.1\end{bmatrix},\qquad Q_2=D_2=\begin{bmatrix}0.04&0\\0&1\end{bmatrix}
-$$
+```
 
 已经完全去相关，但此时最后一个参数的方差仍为 1。为了先搜索更小方差的参数，需要继续置换。
 
 ### 8.4 第二次 Permutation 及停止条件
 
-$$
+```math
 \delta=0.04+0^2\times1=0.04<1
-$$
+```
 
-$$
+```math
 Z_3=Z_2P=PGP=\begin{bmatrix}1&-10\\0&1\end{bmatrix}
-$$
+```
 
-$$
+```math
 L_3=I_2,\quad D_3=Q_z=\begin{bmatrix}1&0\\0&0.04\end{bmatrix}
-$$
+```
 
 此时 μ=0，不需要 Gauss；δ=1>0.04，不需要置换，Reduction 结束。最终累计矩阵及反变换为：
 
-$$
+```math
 \boxed{Z=PGP=\begin{bmatrix}1&-10\\0&1\end{bmatrix}},\quad Z^T=\begin{bmatrix}1&0\\-10&1\end{bmatrix},\quad Z^{-T}=\begin{bmatrix}1&0\\10&1\end{bmatrix}
-$$
+```
 
-$$
+```math
 \hat{\boldsymbol z}=\begin{bmatrix}2.1\\0.2\end{bmatrix},\qquad \det Z=1
-$$
+```
 
 | 步骤 | 累计 Z（按行） | l₂₁ | d₁ | d₂（第一层） |
 | --- | --- | --- | --- | --- |
@@ -119,9 +121,9 @@ $$
 
 反变换：
 
-$$
+```math
 \check{\boldsymbol a}=Z^{-T}\check{\boldsymbol z}=\begin{bmatrix}1&0\\10&1\end{bmatrix}\check{\boldsymbol z}
-$$
+```
 
 | 排名 | z | 原整数 a | R |
 | --- | --- | --- | --- |
