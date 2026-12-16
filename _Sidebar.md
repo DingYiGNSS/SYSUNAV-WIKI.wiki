@@ -6,10 +6,10 @@
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Fundamentals#user-content-sidebar-gnss-fundamentals">GNSS 定位基础</a></summary>
 <a name="sidebar-gnss-fundamentals"></a>
 <ul>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Fundamentals#topic-signals-and-rinex">多星座信号与 RINEX</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Fundamentals#topic-broadcast-ephemeris-and-corrections">广播星历与观测改正</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Fundamentals#topic-gnss-logger">手机原始观测与 GNSS Logger</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Fundamentals#topic-cycle-slips-and-quality-control">周跳与观测质量控制</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Signals-and-RINEX#user-content-sidebar-gnss-fundamentals">多星座信号与 RINEX</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Broadcast-Ephemeris-and-Corrections#user-content-sidebar-gnss-fundamentals">广播星历与观测改正</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Logger#user-content-sidebar-gnss-fundamentals">手机原始观测与 GNSS Logger</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Cycle-Slips-and-Quality-Control#user-content-sidebar-gnss-fundamentals">周跳与观测质量控制</a></li>
 </ul>
 </details>
 
