@@ -3,23 +3,23 @@
 [首页](Home)
 
 <details open>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Fundamentals#user-content-sidebar-gnss-fundamentals">GNSS 定位基础</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Fundamentals">GNSS 定位基础</a></summary>
 <a name="sidebar-gnss-fundamentals"></a>
 <ul>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Signals-and-RINEX#user-content-sidebar-gnss-fundamentals">多星座信号与 RINEX</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Broadcast-Ephemeris-and-Corrections#user-content-sidebar-gnss-fundamentals">广播星历与观测改正</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Logger#user-content-sidebar-gnss-fundamentals">手机原始观测与 GNSS Logger</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Cycle-Slips-and-Quality-Control#user-content-sidebar-gnss-fundamentals">周跳与观测质量控制</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Signals-and-RINEX">多星座信号与 RINEX</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Broadcast-Ephemeris-and-Corrections">广播星历与观测改正</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Logger">手机原始观测与 GNSS Logger</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Cycle-Slips-and-Quality-Control">周跳与观测质量控制</a></li>
 </ul>
 </details>
 
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-and-Estimation#user-content-sidebar-ppp-and-estimation">PPP 与参数估计</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-and-Estimation">PPP 与参数估计</a></summary>
 <a name="sidebar-ppp-and-estimation"></a>
 <p><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-and-Estimation#topic-ppp-observation-models-and-sls">PPP 观测模型与 SLS</a></p>
 <p><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-and-Estimation#topic-ekf-and-adaptive-stochastic-models">EKF 与自适应随机模型</a></p>
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR#user-content-ar-chapters">GNSS 模糊度固定与 LAMBDA</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR">GNSS 模糊度固定与 LAMBDA</a></summary>
 <a name="ar-chapters"></a>
 <ol>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-01">模糊度固定的基本原理与经典方法</a></li>
@@ -39,7 +39,7 @@
 </details>
 
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Real-Time-Products-and-Ionosphere#user-content-sidebar-real-time-products-and-ionosphere">实时产品与电离层</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Real-Time-Products-and-Ionosphere">实时产品与电离层</a></summary>
 <a name="sidebar-real-time-products-and-ionosphere"></a>
 <ul>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Real-Time-Products-and-Ionosphere#topic-real-time-ppp-and-rtcm">实时 PPP 数据流与 RTCM</a></li>
@@ -52,7 +52,7 @@
 </details>
 
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Multi-Sensor-Fusion#user-content-sidebar-multi-sensor-fusion">多传感器融合</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Multi-Sensor-Fusion">多传感器融合</a></summary>
 <a name="sidebar-multi-sensor-fusion"></a>
 <ul>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Multi-Sensor-Fusion#topic-imu-frames-mechanization-and-lever-arm">IMU 坐标系、机械编排与杆臂</a></li>
@@ -63,7 +63,7 @@
 </details>
 
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-and-Development#user-content-sidebar-software-and-development">软件与开发</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-and-Development">软件与开发</a></summary>
 <a name="sidebar-software-and-development"></a>
 <ul>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-and-Development#topic-positioning-engine-configuration">YorkUPPP、Jaqen 与 SYSUNav 配置和排错</a></li>
@@ -75,7 +75,7 @@
 </details>
 
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Equipment-and-Data-Collection#user-content-sidebar-equipment-and-data-collection">实验设备与采集</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Equipment-and-Data-Collection">实验设备与采集</a></summary>
 <a name="sidebar-equipment-and-data-collection"></a>
 <ul>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Equipment-and-Data-Collection#topic-gnss-receivers-and-antennas">GNSS 接收机和天线配置</a></li>
@@ -85,7 +85,7 @@
 </details>
 
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Datasets-and-Reproduction#user-content-sidebar-datasets-and-reproduction">数据集与实验复现</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Datasets-and-Reproduction">数据集与实验复现</a></summary>
 <a name="sidebar-datasets-and-reproduction"></a>
 <ul>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Datasets-and-Reproduction#topic-yorku-smartphone-and-multi-sensor-data">YorkU 手机及多传感器数据</a></li>
