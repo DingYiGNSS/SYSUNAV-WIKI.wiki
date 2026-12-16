@@ -4,7 +4,7 @@
 
 ## 知识库目录
 
-各专题页提供主题提要。
+各一级目录按编号列出主题，每个主题有独立页面。
 
 - [GNSS 定位基础](GNSS-Fundamentals) · 卫星信号、RINEX、观测改正、手机原始观测与质量控制。
 - [PPP 与参数估计](PPP-and-Estimation) · PPP 观测模型、最小二乘、EKF、整数模糊度固定与 PPP-AR 实现。
