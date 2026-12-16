@@ -17,8 +17,8 @@
 <p><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-and-Estimation#topic-ppp-observation-models-and-sls">PPP 观测模型与 SLS</a></p>
 <p><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-and-Estimation#topic-ekf-and-adaptive-stochastic-models">EKF 与自适应随机模型</a></p>
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR">GNSS 模糊度固定与 LAMBDA</a></summary>
-<ol>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR#user-content-ar-chapters">GNSS 模糊度固定与 LAMBDA</a></summary>
+<ol id="ar-chapters">
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-01">模糊度固定的基本原理与经典方法</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-02">ILS 整数搜索与搜索范围确定</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-03">条件估计与加权平方距离的严格推导</a></li>

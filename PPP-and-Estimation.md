@@ -8,7 +8,7 @@ PPP 观测模型、最小二乘、EKF、整数模糊度固定与 PPP-AR 实现�
 
 - [PPP 观测模型与 SLS](#topic-ppp-observation-models-and-sls)
 - [EKF 与自适应随机模型](#topic-ekf-and-adaptive-stochastic-models)
-- [GNSS 模糊度固定与 LAMBDA](AR)
+- [GNSS 模糊度固定与 LAMBDA](AR#user-content-ar-chapters)
 - [PPP-AR 解耦钟模型与 YorkU 实现](#topic-ppp-ar-decoupled-clock-model)
 
 <a name="topic-ppp-observation-models-and-sls"></a>
@@ -27,7 +27,7 @@ PPP 观测模型、最小二乘、EKF、整数模糊度固定与 PPP-AR 实现�
 
 从浮点解、整数最小二乘和 LAMBDA 约化学到候选检验与位置更新。包含二维手算例题和 RTKLIB 源码阅读路线。
 
-[进入 AR 导读](AR)
+[进入 AR 导读](AR#user-content-ar-chapters)
 
 <a name="topic-ppp-ar-decoupled-clock-model"></a>
 

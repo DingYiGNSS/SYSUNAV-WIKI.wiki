@@ -6,7 +6,9 @@
 
 阅读时需要了解 GNSS 载波相位、最小二乘和协方差。这里从已经具备整数性质的模糊度入手。RTK 常以双差模糊度为例，PPP-AR 则需要在正确的相位偏差和基准下恢复整数性质。
 
-## 学习顺序
+## 学习路线
+
+这 11 章从整数搜索与 LAMBDA 约化讲到候选检验和 RTKLIB 复现实验。
 
 1. [模糊度固定的基本原理与经典方法](AR-Integer-Estimation#chapter-01)
 2. [ILS 整数搜索与搜索范围确定](AR-Integer-Estimation#chapter-02)
