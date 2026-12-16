@@ -16,7 +16,7 @@ x_k &= F_k x_{k-1}+B_k u_k+G_k w_{k-1}, \\ z_k &=H_k x_k+v_k .
 
 ```math
 \begin{aligned}
-\operatorname E[w_iw_j^{\mathsf T}]&=W_i\delta_{ij}, \\ \operatorname E[v_i v_j^{\mathsf T}]&=R_i\delta_{ij}, \\ \operatorname E[w_i v_j^{\mathsf T}]&=0,\qquad Q_k=G_k W_{k-1}G_k^{\mathsf T}.
+\mathbb{E}[w_iw_j^{\mathsf T}]&=W_i\delta_{ij}, \\ \mathbb{E}[v_i v_j^{\mathsf T}]&=R_i\delta_{ij}, \\ \mathbb{E}[w_i v_j^{\mathsf T}]&=0,\qquad Q_k=G_k W_{k-1}G_k^{\mathsf T}.
 \end{aligned}
 ```
 
@@ -33,7 +33,7 @@ x_k &= F_k x_{k-1}+B_k u_k+G_k w_{k-1}, \\ z_k &=H_k x_k+v_k .
 展开外积有四项。两个混合项分别含上一历元误差与过程噪声的交叉矩，按上述假设为零。其余两项分别来自上一历元后验和本次传播新增的过程噪声。
 
 ```math
-P_k^-=\operatorname E[e_k^-(e_k^-)^{\mathsf T}]=F_kP_{k-1}^+F_k^{\mathsf T}+Q_k .
+P_k^-=\mathbb{E}[e_k^-(e_k^-)^{\mathsf T}]=F_kP_{k-1}^+F_k^{\mathsf T}+Q_k .
 ```
 
 ## 创新和状态误差的互协方差
@@ -42,7 +42,7 @@ P_k^-=\operatorname E[e_k^-(e_k^-)^{\mathsf T}]=F_kP_{k-1}^+F_k^{\mathsf T}+Q_k 
 
 ```math
 \begin{aligned}
-\nu_k &= z_k-H_k\hat x_k^- = H_k e_k^- + v_k, \\ S_k &= \operatorname E[\nu_k\nu_k^{\mathsf T}]=H_kP_k^-H_k^{\mathsf T}+R_k, \\ C_k &= \operatorname E[e_k^-\nu_k^{\mathsf T}]=P_k^-H_k^{\mathsf T}.
+\nu_k &= z_k-H_k\hat x_k^- = H_k e_k^- + v_k, \\ S_k &= \mathbb{E}[\nu_k\nu_k^{\mathsf T}]=H_kP_k^-H_k^{\mathsf T}+R_k, \\ C_k &= \mathbb{E}[e_k^-\nu_k^{\mathsf T}]=P_k^-H_k^{\mathsf T}.
 \end{aligned}
 ```
 
@@ -70,7 +70,7 @@ P_k^+(K_k)={}&(I-K_kH_k)P_k^-(I-K_kH_k)^{\mathsf T}\\ &+K_kR_kK_k^{\mathsf T}.
 
 ```math
 \begin{aligned}
-P^+(K)&=P^- - KC^{\mathsf T}-CK^{\mathsf T}+KSK^{\mathsf T}, \\ J(K)&=\operatorname{tr}(P^-)-2\operatorname{tr}(KC^{\mathsf T})\\ &\quad+\operatorname{tr}(KSK^{\mathsf T}) .
+P^+(K)&=P^- - KC^{\mathsf T}-CK^{\mathsf T}+KSK^{\mathsf T}, \\ J(K)&=\mathrm{tr}(P^-)-2\mathrm{tr}(KC^{\mathsf T})\\ &\quad+\mathrm{tr}(KSK^{\mathsf T}) .
 \end{aligned}
 ```
 
