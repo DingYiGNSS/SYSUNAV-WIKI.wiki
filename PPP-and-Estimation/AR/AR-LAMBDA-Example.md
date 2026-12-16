@@ -97,7 +97,7 @@ L_3=I_2,\quad D_3=Q_z=\begin{bmatrix}1&0\\0&0.04\end{bmatrix}
 | IGT | [−10,1;1,0] | 0 | 0.04 | 1 |
 | 再置换 | [1,−10;0,1] | 0 | 1 | 0.04 |
 
-![主算例的四个约化阶段](assets/ar/figure_14.png)
+![主算例的四个约化阶段](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_14.png)
 
 *图 14 · 主算例四个约化阶段。各面板按各自坐标范围显示，便于观察；同一 C 下理论面积不变。*
 
@@ -115,7 +115,7 @@ L_3=I_2,\quad D_3=Q_z=\begin{bmatrix}1&0\\0&0.04\end{bmatrix}
 
 因为 z₁=4 已经是下一个最近整数且越界，不需要继续尝试 z₁=0、5 等。回溯至第一层，z₂=1 产生 16>4，后续更远的 z₂ 都不满足界限。最终保留三个完整整数向量。
 
-![约化后从外层到叶层的搜索树](assets/ar/figure_15.png)
+![约化后从外层到叶层的搜索树](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_15.png)
 
 *图 15 · 固定 C=4 的搜索树：第一层 2 次检验（含越界），第二层 4 次完整向量检验，保留 3 个候选。*
 
@@ -148,7 +148,7 @@ L_3=I_2,\quad D_3=Q_z=\begin{bmatrix}1&0\\0&0.04\end{bmatrix}
 | 最小 R | 1.01 | 1.01 | 1.01 | 1.01 |
 | 次优 R | 1.81 | 1.81 | 1.81 | 1.81 |
 
-![四种搜索策略的完整距离检验次数](assets/ar/figure_16.png)
+![四种搜索策略的完整距离检验次数](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_16.png)
 
 *图 16 · 固定上界与最近整数优先策略下的完整向量距离检验数（含首次越界）。不代表实测运行时间。*
 

@@ -50,7 +50,7 @@ IR 分别选择每个坐标方向最近的整数，即最小化普通欧氏距�
 
 IB 的思想是“假定一个整数成立，再估计其余参数”。这种方法只沿一条分支走到底，没有回溯，因此速度很快，但依赖固定顺序。如果反过来先取 a₁=2，则条件浮点 a₂=3.60+0.9(2−2.45)=3.195，随后取 a₂=3，得到 (2,3)。所以 IB 的结果不一定等于 ILS。条件估计的推导及其与 Kalman Filter 的关系见 [条件估计与逐层搜索](AR-Conditional-Search)。
 
-![二维整数取整与条件取整路径](assets/ar/figure_01.png)
+![二维整数取整与条件取整路径](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_01.png)
 
 *图 1 · IR 与 IB 的二维路径。IB 给定 a₂=4 后将 a₁ 的条件浮点值修正为 2.81，再取整为 3。*
 
@@ -87,7 +87,7 @@ Q_a^{-1}=\begin{bmatrix}131.578947&-118.421053\\-118.421053&131.578947\end{bmatr
 
 虽然 (2,4) 在欧氏距离意义上最近，但它沿着误差椭圆的短轴偏离很远，因而统计距离很大。对正相关的模糊度而言，两个误差同向变化比反向变化更加符合协方差描述的误差结构。利用第 2 章的投影范围，可以进一步证明 (3,4) 和 (2,3) 是全局最优、次优，而不仅仅是表中四组的最优、次优。
 
-![相同协方差下最优与次优距离椭圆](assets/ar/figure_02.png)
+![相同协方差下最优与次优距离椭圆](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_02.png)
 
 *图 2 · 第一个算例的距离椭圆（实线 R=8.75，虚线 R=10.065789…）。横纵坐标使用相同尺度，最优 ILS 不等于直接取整。*
 
@@ -151,7 +151,7 @@ Ratio Test、Difference Test、GLR 和 VSD 只需要 R₁、R₂，因此通常 
 | 0.40 | [4.10,6.50] | 5、6（2 个） |
 | 0.80 | [2.90,7.70] | 3、4、5、6、7（5 个） |
 
-![不同标准差下的单维整数范围](assets/ar/figure_03.png)
+![不同标准差下的单维整数范围](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_03.png)
 
 *图 3 · 同一浮点值 5.3，±3σ 区间包含的整数数量随标准差变化；这不是 LAMBDA 的固定搜索规则。*
 
@@ -177,7 +177,7 @@ Ratio Test、Difference Test、GLR 和 VSD 只需要 R₁、R₂，因此通常 
 
 这个投影区间包含了椭球内所有可能的整数坐标，但各轴区间的笛卡尔积通常比椭球大得多。对第 1 章的算例，取 C=10.065789…，两个投影半宽约为 0.635，两个轴只包含整数 2、3 和 3、4；表中只有两个格点满足该距离界限（注意边界的舍入误差）。因此最优、次优的排序已得到全局验证。
 
-![距离上界增大时的搜索椭圆](assets/ar/figure_04.png)
+![距离上界增大时的搜索椭圆](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_04.png)
 
 *图 4 · 固定 Q 而扩大 C：整数格不变，椭圆变大，可能包含更多完整候选向量。*
 
@@ -219,7 +219,7 @@ C=F_{\chi_n^2}^{-1}(1-\alpha)
 | 第四个 | 1.01 | 1.01,5 | 5 |
 | 第五个 | 1.81 | 1.01,1.81 | 1.81 |
 
-![保留两个候选时搜索上界的动态收缩](assets/ar/figure_05.png)
+![保留两个候选时搜索上界的动态收缩](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_05.png)
 
 *图 5 · 教学示意：已知两个可行候选后，当前次优距离提供上界。实际候选发现顺序由搜索过程决定。*
 
