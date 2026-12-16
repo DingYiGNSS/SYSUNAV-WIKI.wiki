@@ -38,8 +38,14 @@ Jaqen 曾输出 gnsspos、prnInfoOutput、model/debug、matrix、cycleSlip、NME
 
 2024-08-14 的 Jaqen 状态调试页给出一个 54 维 deltaX 示例，包含位置/速度、钟漂移、对流层、分星座钟差与后续电离层、模糊度和接收机 DCB。部分索引原稿带问号，应对照 measIx2StatesIx 和实际日志判定，尤其应检验没有观测的星座是否还占槽位。另有 2022-09-28 的 SF-PPP 回归记录，可用相同卫星对照几何项与码观测日期，诊断旧版可跑而新版失败的问题。
 
+## 旧版与新版定位差异的首个历元
+
+原稿中一组 SF-PPP 回归对照显示，同一颗 PRN 的无电离层伪距只差数米，计算的几何距离却差约 465 万米。先核对两版是否实际读到同一周内秒、导航记录与卫星 ID，再核对发射时刻、钟差和轨道来源。比较值按同一历元和卫星列成表，避免将不同处理分支的数组索引直接等同。
+
+输出文件名可沿用 YorkU 原记录，包含接收机、日期、权模型、滤波器、星座及组合模式。另存机器可读的实际配置，尤其注明发布版本和输入产品。排查 SYSUNav 时按 Todo List 分开记录接收机 DCB、速度估计与周跳，逐项收敛到最小可复现运行。
+
 ## OneNote 来源
 
-- **Software.docx** → 「York U」「10.19 merge后的问题」「Jaqen」「ConfigurationsController」「潜在问题总结」
+- **Software.docx** → 「York U」「10.19 merge后的问题」「Jaqen」「ConfigurationsController」「潜在问题总结」「Todo List」
 - **Jaqen.docx** → 「Jaqen (smartphone RTK/PPP/IMU) 代码研究」「Output 文件」「York Jaqen HAS深度debug总结」「2024-8-14 debug」
 - **PPP equations.docx** → 「Jaqun 1028会议之前的一些程序」「2022/09/28 debug」

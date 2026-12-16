@@ -34,6 +34,12 @@ EU project 的早期实现以 -EUproject:SSI 开启解析，用 -input:ssi 指�
 
 SSI 记录中实现文件为 SSIread.cpp、SSIreader.h，接口原型将卫星产品、SSI 轨道块与 SP3 钟差块交给 reader；版本日期为 2021-04-19。可先验证 reader 能读出数值与记录数，再核对处理端能否按历元找回同一数据。第二步依赖产品存储的版本，不应从读文件成功推断已接通 PPP。
 
+## 从输入配置追到轨道与钟缓冲
+
+原稿用 `-input:ssi` 传入 SSI 文件，用 `-EUproject:SSI` 打开处理选项。路径和启用状态分别进入 `sopt.ssiFile` 与 `options.SSI`。仅两个条件满足才进入 ftSSI 识别和 `C_SSI::readSSI`。先写一个只含少量历元的读取对照，记录每块的开始时刻、PRN、字段数、单位和错误行；然后检查每块是否落到 `SSIorbitBlock` 和 `SP3clockBlock` 的预期位置。
+
+SSRZ 重放先核对 Z2GRP、Z2MD 与 Z2GRD，再验证高低更新率消息是否匹配同组与同版本。主动截短一个末尾记录、去掉一个元数据块或引入一个旧历元，验证程序如何标明改正缺失、等待或过期。
+
 ## OneNote 来源
 
 - **EU project.docx** → 「SSRZ output」「SSI reader编写过程」

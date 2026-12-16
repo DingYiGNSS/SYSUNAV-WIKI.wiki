@@ -18,7 +18,17 @@
 <a name="sidebar-ppp-and-estimation"></a>
 <ol>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-Observation-Models-and-SLS">PPP 观测模型与 SLS</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-and-Adaptive-Stochastic-Models">EKF 与自适应随机模型</a></li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-and-Adaptive-Stochastic-Models">EKF 与自适应随机模型</a></summary>
+<a name="ekf-chapters"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-Kalman-Derivation">2.1 随机状态模型、创新与最优增益</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-YorkU-Implementation">2.2 从 KF 到 EKF 与 YorkUPPP 矩阵</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-IAE-and-Diagnostics">2.3 创新自适应估计与 MI8 调参记录</a>
+</p>
+</details>
+</li>
 <li>
 <details open>
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR">GNSS 模糊度固定与 LAMBDA</a></summary>

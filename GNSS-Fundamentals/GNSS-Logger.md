@@ -50,6 +50,12 @@ t_{\mathrm{rx},\mathrm{GPS,ns}}=\mathrm{TimeNanos}+\mathrm{TimeOffsetNanos}-\mat
 
 比较 MI 8、MI 11 或不同日志应用时，先匹配同一星座、信号码和时间段，再统计实际存在的 `C`、`L`、`D`、`S` 观测，以及载波连续段和失锁次数。原稿的 GEO++ 与 GNSS Logger 对比用到了 RINEX 文件截图。读相位时须结合文件头、固定列宽和 LLI，以免将空字段或相邻标记误读为有效相位。
 
+## 从 Android 时间戳得到可用伪距
+
+以 API 的硬件钟与接收信号状态为起点。先对接收时间应用单条量测的偏移，再按星座把接收与发射时刻转换至相同时间基准和周期。GPS 的整周、GLONASS 的日内秒及 Galileo 的时标须分别识别。计算完传播时间后做合理距离检查，防止把跨周或跨日误差乘以光速。
+
+码观测质量检查应打印 `ReceivedSvTimeUncertaintyNanos` 和同步状态位，相位质量检查用 `AccumulatedDeltaRangeState`。发生接收机硬件钟重置或 ADR 滑移时，切断对应时间序列或相位弧段。比较 MI8、MI11 或采集 App 时，同步记录 Android 版本、用到的星座、有效相位频点和连续历元数，避免把 App 转换损失归因于手机硬件。
+
 ## OneNote 来源
 
 - **GNSSlogger** → 「GNSS logger learning」

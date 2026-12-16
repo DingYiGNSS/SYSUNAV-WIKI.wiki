@@ -31,6 +31,12 @@ NET_DIFF 旧笔记在 Obs Type/Path 选择 RINEX 所在目录，再指定 rover 
 
 Ginan 旧记录中 PEA 接收 --config 参数，使用样例 YAML 检查电离层开关，然后从 mainOncePerEpoch 跟踪到逐星与逐站处理。项目配置键以运行版本为准。记录二进制、YAML 和工作目录，确认读取的是真正用于当前测试的产品与配置。
 
+## 把外部程序设成可比的对照
+
+NET_DIFF 原记录的 Obs type/path 选择 RINEX 所在目录，再在 Rover 项选择文件。对照试验需明确 Static/Kinematic、使用的双频码及加载的 ORBIT/CLOCK/BSX。历史记录中 KF 可运行，LS 没有形成同等对照。比较多个软件时，记下实际生效的滤波器。
+
+Ginan 的 PEA 原稿从 YAML 的 Ionosphere 开关进入，随后沿每历元、每卫星、每站的入口核对观测行与状态。Inertial Explorer 的对照先固定基站坐标、IMU 格式和杆臂，再挑出真值可用历元。RTKLIB 对照保存基线站、所用频段、固定模式和结果的质量标志。
+
 ## OneNote 来源
 
 - **Software.docx** → 「GINAN」「PEA」「NET_DIFF」「IE」「Modified RTKlib」

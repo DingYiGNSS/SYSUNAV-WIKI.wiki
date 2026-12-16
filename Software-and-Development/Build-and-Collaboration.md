@@ -26,6 +26,12 @@
 
 SourceTree 记录区分 GitHub 与 Bitbucket 仓库入口。合并前获取远端并核对源与目标分支；解决冲突后重看有效的观测码映射、产品读取和配置默认值这些易改变结果的部分。使用前、后两个版本在同一短数据上比较日志，经验证后再更新实验记录。
 
+## 复核 Windows 与 Linux 的同一配置
+
+历史工程记录同时涉及 Visual Studio 解决方案、CMake、动态库和 Linux 构建。依次核对目标架构、编译器和运行库、头文件目录、链接库路径、运行时库搜索目录。遇到 Windows 构建故障时，先从完整配置重现，再判断是工程包含路径、预处理宏还是链接输入。
+
+历史合并记录用 GitExtensions 与 KDiff3 处理冲突。处理后查看合并差异，特别关注配置解析和观测模型中同一参数两边都改动的行。构建 Debug 和发布配置，并运行一个已知输入的小样本，确认加载的是当前提交生成的二进制和库。
+
 ## OneNote 来源
 
 - **Software.docx** → 「SourceTree-github」「SourceTree-bitbucket」「Linux」「VS studio」「Lib and dll」「Create a soln」「Cmake」「Exe and Lib」「VS CODE」「Code merge」

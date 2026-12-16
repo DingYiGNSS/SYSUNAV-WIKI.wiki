@@ -108,7 +108,7 @@ BIE 与仅输出一个 ILS 最优整数向量不同。在高斯模型下，可�
 \hat{\boldsymbol a}_{\mathrm{BIE}}=\frac{\sum_{\boldsymbol a_i\in\mathbb Z^n}\boldsymbol a_i\exp(-R_i/2)}{\sum_{\boldsymbol a_i\in\mathbb Z^n}\exp(-R_i/2)}
 ```
 
-实际通常使用有限候选集进行近似，权重归一化后求加权平均。为避免数值下溢，可以等价地使用 exp[−(Rᵢ−R₁)/2] 计算权重。输出不一定是整数。
+实际通常使用有限候选集进行近似，权重归一化后求加权平均。为避免数值下溢，可以等价地使用 $`\exp[-(R_i-R_1)/2]`$ 计算权重。输出不一定是整数。
 
 用[第 2 章](AR-Integer-Estimation)的假设距离 R=[1.5,4.2,5.8,7.3,8.5] 比较截断的影响。表中分别保留 2、3、5 个候选，再归一化权重。
 

@@ -41,6 +41,17 @@ York/PPP debug、prnInfoOutput 和 range-error 文件支持分析只有伪距的
 
 如果速度由前后位置差分得出，单独记录差分区间、时间间隔和缺历元处理，不与程序直接估出的速度混用。同一组对照至少保存各算法原始可用率和共同掩码误差两种结果，避免共同历元筛选隐藏某算法频繁失效。
 
+## 将历史脚本绑定到输入与结果
+
+| 原脚本 | 对照内容 |
+| --- | --- |
+| `process_pos_ppp_IMU` | 2020-09-08 手机 PPP 和手机/Xsens PPP/INS，用 OEM7 RTK 比较整段、停车场与郊区的水平误差。 |
+| `process_pos_ppp_differentApps` | 2021-04-09 对比 Geo++ 与 GNSS/IMU Logger，另可与 NET_DIFF 结果核对。 |
+| `process_pos_smartphoneKinematicEKF` | 2021-04-09 对读 SLS 和 EKF 的水平误差，留存先验状态、验后状态和速度。历史记录将脚本标为未完成。 |
+| `process_pos_20210602` | 比较有无静态起步段时 SLS、EKF-only 和 EKF-integration 的结果。 |
+
+运行同一批试验时，为每条曲线另存绝对时标、轨迹参考点与掩码。按真值共同有效区间计算误差，同时报告各模式的有效率，避免丢失历元掩盖误差。标注遮挡、静态和运动区间后再算分段统计。
+
 ## OneNote 来源
 
 - **Software.docx** → 「Matlab」「Static」「Kinematic」「Python (Ding)」「main」「functions」「papers」

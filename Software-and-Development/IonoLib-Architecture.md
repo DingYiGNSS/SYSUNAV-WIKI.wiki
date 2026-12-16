@@ -33,6 +33,12 @@ OneNote 的 issues 讨论了卫星 DCB 零和、参考站 RDCB 固定和跨历�
 
 原配置结构列出 Configs、Docs、Src 与 IonoLib.sln，规划功能还含经验模型 Klobuchar、NeQuick-G、BDGIM 及 CCL/PPP 两路。验收时明确模型只作为先验、用于改正，还是被用于独立输出。网络实时模式还需测试缺星时列映射及参考站中断后 datum 的连续性。
 
+## 实时模式先检查基准约束与状态映射
+
+原开发笔记包括多站网络和单站用户模式，区域和全球地图，PPP 与载波平滑路线，以及按星座和频点组织的接收机、卫星 DCB。先用一星座小网络验证偏差状态的可观性，再加入新星座和观测类型。将观测行、偏差列、电离层列和附加约束分别标 ID，并检查卫星进出时先验协方差是否正确继承。
+
+把固定 datum 的约束与描述时间变化的动态模型分别配置。测试卫星零和或参考接收机两种基准时，先检查设计矩阵的零空间。若接收机偏差和电离层常数项仍在当前观测几何下高度相关，可加有来源的先验并报告敏感性。用同一组历元比较实时估计和 M_GIM 分时段批处理，先看两者能共同解释的观测，再看 IONEX 的网格和时间分辨率。
+
 ## OneNote 来源
 
 - **Software.docx** → 「IONOLIB」「github」「Functionality」「Structure」「ConfigurationsController」「issues」「Mosgim2」「Equations」「Regional」「GLOBAL」「Changes」「PPP method」

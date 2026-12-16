@@ -20,6 +20,12 @@
 
 按共同历元分别报告水平和三维误差、速度误差、恢复时间、观测数、拒绝数和参考解状态。定位误差的对照需将设备输出转换至同一参考点。[批处理、坐标转换与结果评估](Batch-Processing-and-Evaluation)
 
+## 2021-11-30 Track 3 k 的九种组合
+
+原稿的 RINEX 名称为 `MI8_1130_track3k.21o`。产品年份及年积日为 2021/334，包含 GBM 的 5 分钟 SP3 与 30 秒 CLK、CAS DCB、`esrg3340.21i` 和 IGS14 ANTEX。九种运行是 SF、DF、SFDF 各配 GNSS-only、MI8 IMU、Xsens IMU。原记录为 GIM2 非组合，保存各配置的实际观测频点，尤其区分 DF 与将单频卫星并入解算的 SFDF。
+
+中断历史记录对 MI8 时间做过约 2 s 的调整，Xsens 另有姿态和零偏干预。按参考时钟对齐后再比较三种 IMU 条件，分别记录 GNSS 恢复、重置与数据截短。历史记录中的人工变更要随结果标注，以便区分基线与复盘分支。
+
 ## OneNote 来源
 
 - **PPP equations.docx** → 「2021 RS投稿文章处理数据 （1130track3k）」「其他数据处理」「0630meeting」「0707 meeting」「0714 meeting」
