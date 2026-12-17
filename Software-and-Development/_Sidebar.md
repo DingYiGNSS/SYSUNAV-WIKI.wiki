@@ -60,10 +60,19 @@
 <a name="sidebar-real-time-products-and-ionosphere"></a>
 <ol>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Real-Time-PPP-and-RTCM">实时 PPP 数据流与 RTCM</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Ionosphere-Constraints-and-Estimation">电离层约束与估计</a></li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Ionosphere-Constraints-and-Estimation">电离层约束与估计</a></summary>
+<a name="ionosphere-methods"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Ionosphere-Constraints-and-Estimation">2.1 PPP-IC 电离层约束定位</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/M-GIM-CCL-and-VTEC">2.2 M_GIM 的 CCL 与 VTEC 建图</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-AR-and-STEC-Estimation">2.3 PPP-AR 与 STEC 提取</a>
+</p>
+</details>
+</li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Augmentation-HAS-GDGPS-CLAS-MADOCA-PPP-B2b">GNSS 高精度增强服务与改正数获取指南</a></li>
 
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Smartphone-Ionosphere-Map-Reproduction">手机电离层地图复现</a></li>
 </ol>
 </details>
 
