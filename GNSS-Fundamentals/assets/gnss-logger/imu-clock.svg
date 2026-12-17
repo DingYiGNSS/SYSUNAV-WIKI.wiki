@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="550" viewBox="0 0 1160 550" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>把 IMU 采样时刻映射到 GPS 时间</title><desc>演示数据  ·  同一台设备、同一次开机，假定局部时间尺度比为 1。图中显示 40 ms 的窗口。</desc>
+<rect x="0" y="0" width="1160" height="550" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">把 IMU 采样时刻映射到 GPS 时间</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">演示数据  ·  同一台设备、同一次开机，假定局部时间尺度比为 1。图中显示 40 ms 的窗口。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   03</text>
+<text x="37" y="208" fill="#175793" font-size="23" font-weight="700" text-anchor="start">设备开机时间</text>
+<path d="M254 201 L1102 201" fill="none" stroke="#175793" stroke-width="3"/>
+<path d="M1102 201 l-13.0 -6.0 l-0.0 12.0Z" fill="#175793"/>
+<path d="M285.0 194 L285.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<text x="285.0" y="172" fill="#175793" font-size="19" font-weight="600" text-anchor="middle">500.000 s</text>
+<path d="M363.0 194 L363.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M441.0 194 L441.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M519.0 194 L519.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<text x="519.0" y="172" fill="#175793" font-size="19" font-weight="600" text-anchor="middle">500.012 s</text>
+<path d="M597.0 194 L597.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M675.0 194 L675.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M753.0 194 L753.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M831.0 194 L831.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M909.0 194 L909.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M987.0 194 L987.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<path d="M1065.0 194 L1065.0 208" fill="none" stroke="#175793" stroke-width="2"/>
+<text x="1065.0" y="172" fill="#175793" font-size="19" font-weight="600" text-anchor="middle">500.040 s</text>
+<text x="37" y="382" fill="#00756d" font-size="23" font-weight="700" text-anchor="start">GPS 周内时间</text>
+<path d="M254 375 L1102 375" fill="none" stroke="#00756d" stroke-width="3"/>
+<path d="M1102 375 l-13.0 -6.0 l-0.0 12.0Z" fill="#00756d"/>
+<path d="M285.0 368 L285.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<text x="285.0" y="421" fill="#00756d" font-size="19" font-weight="600" text-anchor="middle">180140.000 s</text>
+<path d="M363.0 368 L363.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M441.0 368 L441.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M519.0 368 L519.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<text x="519.0" y="421" fill="#00756d" font-size="19" font-weight="600" text-anchor="middle">180140.012 s</text>
+<path d="M597.0 368 L597.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M675.0 368 L675.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M753.0 368 L753.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M831.0 368 L831.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M909.0 368 L909.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M987.0 368 L987.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<path d="M1065.0 368 L1065.0 382" fill="none" stroke="#00756d" stroke-width="2"/>
+<text x="1065.0" y="421" fill="#00756d" font-size="19" font-weight="600" text-anchor="middle">180140.040 s</text>
+<path d="M285.0 206 L285.0 260" fill="none" stroke="#112d47" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M285.0 300 L285.0 367" fill="none" stroke="#112d47" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="285.0" cy="201" r="9" fill="#112d47" stroke="white" stroke-width="2"/>
+<circle cx="285.0" cy="375" r="9" fill="#112d47" stroke="white" stroke-width="2"/>
+<path d="M519.0 206 L519.0 260" fill="none" stroke="#a04c14" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M519.0 300 L519.0 367" fill="none" stroke="#a04c14" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="519.0" cy="201" r="9" fill="#a04c14" stroke="white" stroke-width="2"/>
+<circle cx="519.0" cy="375" r="9" fill="#a04c14" stroke="white" stroke-width="2"/>
+<text x="285.0" y="285" fill="#112d47" font-size="18" font-weight="600" text-anchor="middle">GNSS 锚点</text>
+<text x="519.0" y="285" fill="#a04c14" font-size="18" font-weight="600" text-anchor="middle">IMU 样本</text>
+<rect x="635" y="240" width="465" height="95" rx="10" fill="#fff1e3"/>
+<text x="867" y="277" fill="#a04c14" font-size="20" font-weight="600" text-anchor="middle">采样间隔  +12 ms</text>
+<text x="867" y="313" fill="#a04c14" font-size="20" font-weight="600" text-anchor="middle">180140.000 + 0.012 = 180140.012 s</text>
+<text x="580" y="505" fill="#112d47" font-size="19" font-weight="500" text-anchor="middle">原始 G01 截图的 ChipsetElapsedRealtimeNanos 为空，不能单靠该行建立图中的时间锚点。</text>
+</svg>

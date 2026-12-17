@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="555" viewBox="0 0 1160 555" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>同一份日志，怎样数清历元、卫星和信号？</title><desc>示意数据  ·  一个 GNSS 时钟事件中，G01 同时跟踪 L1、L5，E04 只跟踪 E1。</desc>
+<rect x="0" y="0" width="1160" height="555" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">同一份日志，怎样数清历元、卫星和信号？</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">示意数据  ·  一个 GNSS 时钟事件中，G01 同时跟踪 L1、L5，E04 只跟踪 E1。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   01</text>
+<text x="152" y="144" fill="#415c71" font-size="23" font-weight="600" text-anchor="middle">1 个时钟事件</text>
+<text x="483" y="144" fill="#415c71" font-size="23" font-weight="600" text-anchor="middle">2 颗卫星</text>
+<text x="913" y="144" fill="#415c71" font-size="23" font-weight="600" text-anchor="middle">3 条 Raw 记录</text>
+<rect x="33" y="253" width="238" height="76" rx="8" fill="#f1f6f9"/>
+<text x="152.0" y="298.0" fill="#112d47" font-size="20" font-weight="600" text-anchor="middle">同一 TimeNanos</text>
+<rect x="382" y="204" width="202" height="66" rx="8" fill="#e9f2ff"/>
+<text x="483.0" y="244.0" fill="#175793" font-size="20" font-weight="600" text-anchor="middle">GPS   G01</text>
+<path d="M272 291 L379 237" fill="none" stroke="#175793" stroke-width="3"/>
+<path d="M379 237 l-14.309066736884438 0.5006087488122839 l5.406574487172662 10.713027224582866Z" fill="#175793"/>
+<rect x="382" y="349" width="202" height="66" rx="8" fill="#e1f5f1"/>
+<text x="483.0" y="389.0" fill="#00756d" font-size="20" font-weight="600" text-anchor="middle">Galileo   E04</text>
+<path d="M272 291 L379 382" fill="none" stroke="#00756d" stroke-width="3"/>
+<path d="M379 382 l-6.015796910495097 -12.992697469412489 l-7.774260622793664 9.141163589438705Z" fill="#00756d"/>
+<path d="M584 237 L711 194" fill="none" stroke="#175793" stroke-width="3"/>
+<path d="M711 194 l-14.237549281565261 -1.5139981687573325 l3.8483894338856337 11.366173444266872Z" fill="#175793"/>
+<rect x="713" y="164" width="400" height="60" rx="8" fill="#e9f2ff"/>
+<text x="913.0" y="201.0" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">G01  ·  L1     1575.420 MHz</text>
+<path d="M584 237 L711 280" fill="none" stroke="#175793" stroke-width="3"/>
+<path d="M711 280 l-10.389159847679629 -9.85217527550954 l-3.8483894338856337 11.366173444266872Z" fill="#175793"/>
+<rect x="713" y="250" width="400" height="60" rx="8" fill="#e9f2ff"/>
+<text x="913.0" y="287.0" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">G01  ·  L5     1176.450 MHz</text>
+<path d="M584 382 L711 382" fill="none" stroke="#00756d" stroke-width="3"/>
+<path d="M711 382 l-13.0 -6.0 l-0.0 12.0Z" fill="#00756d"/>
+<rect x="713" y="352" width="400" height="60" rx="8" fill="#e1f5f1"/>
+<text x="913.0" y="389.0" fill="#00756d" font-size="21" font-weight="600" text-anchor="middle">E04  ·  E1     1575.420 MHz</text>
+<rect x="35" y="458" width="1090" height="72" rx="8" fill="#f1f6f9"/>
+<text x="580" y="502" fill="#112d47" font-size="20" font-weight="500" text-anchor="middle">先按连续时钟段和时钟事件分组，再按星座与 SVID 去重。统计信号时还要保留频段和码属性。</text>
+</svg>

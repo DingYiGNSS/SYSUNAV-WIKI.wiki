@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="546" viewBox="0 0 1160 546" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>一条 G01 观测中的两套状态位</title><desc>蓝色表示同步状态，绿色表示相位状态。灰色为未置位。本图只列样例判读需要的位。</desc>
+<rect x="0" y="0" width="1160" height="546" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">一条 G01 观测中的两套状态位</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">蓝色表示同步状态，绿色表示相位状态。灰色为未置位。本图只列样例判读需要的位。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   02</text>
+<text x="37" y="149" fill="#175793" font-size="25" font-weight="700" text-anchor="start">State = 16431</text>
+<text x="1120" y="149" fill="#175793" font-size="20" font-weight="600" text-anchor="end">周内时已知，可继续计算码伪距</text>
+<rect x="37.0" y="169" width="147.14285714285714" height="87" rx="7" fill="#e9f2ff"/>
+<text x="110.57142857142857" y="202" fill="#175793" font-size="24" font-weight="700" text-anchor="middle">16384</text>
+<text x="110.57142857142857" y="234" fill="#175793" font-size="17" font-weight="500" text-anchor="middle">周内时已知</text>
+<rect x="192.14285714285714" y="169" width="147.14285714285714" height="87" rx="7" fill="#e9f2ff"/>
+<text x="265.7142857142857" y="202" fill="#175793" font-size="24" font-weight="700" text-anchor="middle">32</text>
+<text x="265.7142857142857" y="234" fill="#175793" font-size="17" font-weight="500" text-anchor="middle">符号同步</text>
+<rect x="347.2857142857143" y="169" width="147.14285714285714" height="87" rx="7" fill="#eff2f5"/>
+<text x="420.85714285714283" y="202" fill="#415c71" font-size="24" font-weight="700" text-anchor="middle">16</text>
+<text x="420.85714285714283" y="234" fill="#415c71" font-size="17" font-weight="500" text-anchor="middle">整毫秒模糊</text>
+<rect x="502.42857142857144" y="169" width="147.14285714285714" height="87" rx="7" fill="#e9f2ff"/>
+<text x="576.0" y="202" fill="#175793" font-size="24" font-weight="700" text-anchor="middle">8</text>
+<text x="576.0" y="234" fill="#175793" font-size="17" font-weight="500" text-anchor="middle">周内时已解</text>
+<rect x="657.5714285714286" y="169" width="147.14285714285714" height="87" rx="7" fill="#e9f2ff"/>
+<text x="731.1428571428571" y="202" fill="#175793" font-size="24" font-weight="700" text-anchor="middle">4</text>
+<text x="731.1428571428571" y="234" fill="#175793" font-size="17" font-weight="500" text-anchor="middle">子帧同步</text>
+<rect x="812.7142857142857" y="169" width="147.14285714285714" height="87" rx="7" fill="#e9f2ff"/>
+<text x="886.2857142857142" y="202" fill="#175793" font-size="24" font-weight="700" text-anchor="middle">2</text>
+<text x="886.2857142857142" y="234" fill="#175793" font-size="17" font-weight="500" text-anchor="middle">比特同步</text>
+<rect x="967.8571428571429" y="169" width="147.14285714285714" height="87" rx="7" fill="#e9f2ff"/>
+<text x="1041.4285714285716" y="202" fill="#175793" font-size="24" font-weight="700" text-anchor="middle">1</text>
+<text x="1041.4285714285716" y="234" fill="#175793" font-size="17" font-weight="500" text-anchor="middle">码锁定</text>
+<text x="37" y="309" fill="#00756d" font-size="24" font-weight="700" text-anchor="start">AccumulatedDeltaRangeState = 17</text>
+<text x="1120" y="309" fill="#00756d" font-size="20" font-weight="600" text-anchor="end">ADR 有效，半周未解</text>
+<rect x="37.0" y="329" width="209.2" height="87" rx="7" fill="#e1f5f1"/>
+<text x="141.6" y="362" fill="#00756d" font-size="24" font-weight="700" text-anchor="middle">16</text>
+<text x="141.6" y="394" fill="#00756d" font-size="17" font-weight="500" text-anchor="middle">已报告半周状态</text>
+<rect x="254.2" y="329" width="209.2" height="87" rx="7" fill="#eff2f5"/>
+<text x="358.79999999999995" y="362" fill="#415c71" font-size="24" font-weight="700" text-anchor="middle">8</text>
+<text x="358.79999999999995" y="394" fill="#415c71" font-size="17" font-weight="500" text-anchor="middle">半周已解</text>
+<rect x="471.4" y="329" width="209.2" height="87" rx="7" fill="#eff2f5"/>
+<text x="576.0" y="362" fill="#415c71" font-size="24" font-weight="700" text-anchor="middle">4</text>
+<text x="576.0" y="394" fill="#415c71" font-size="17" font-weight="500" text-anchor="middle">周跳</text>
+<rect x="688.5999999999999" y="329" width="209.2" height="87" rx="7" fill="#eff2f5"/>
+<text x="793.1999999999999" y="362" fill="#415c71" font-size="24" font-weight="700" text-anchor="middle">2</text>
+<text x="793.1999999999999" y="394" fill="#415c71" font-size="17" font-weight="500" text-anchor="middle">复位</text>
+<rect x="905.8" y="329" width="209.2" height="87" rx="7" fill="#e1f5f1"/>
+<text x="1010.4" y="362" fill="#00756d" font-size="24" font-weight="700" text-anchor="middle">1</text>
+<text x="1010.4" y="394" fill="#00756d" font-size="17" font-weight="500" text-anchor="middle">ADR 有效</text>
+<rect x="37" y="452" width="1080" height="64" rx="8" fill="#fff1e3"/>
+<text x="577" y="493" fill="#a04c14" font-size="20" font-weight="600" text-anchor="middle">同一个位值 16，在 State 中代表整毫秒模糊，在 ADR 状态中代表硬件报告了半周状态。</text>
+</svg>

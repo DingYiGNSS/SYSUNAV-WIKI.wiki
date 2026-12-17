@@ -1,0 +1,38 @@
+﻿index,field,unit,description_zh,example_as_text
+0,Raw,标签,记录类型,Raw
+1,utcTimeMillis,ms,与此 GNSS 时钟事件关联的 Unix 毫秒。适合粗对时，不能替代硬件钟,1638237721999
+2,TimeNanos,ns,GNSS 接收机内部硬件时钟。同次事件通常由多颗星共享,4101917000000
+3,LeapSecond,s,该时钟使用的 GPS 与 UTC 闰秒偏移。缺失时查观测日期,
+4,TimeUncertaintyNanos,ns,硬件钟读数的 1σ 不确定度,
+5,FullBiasNanos,ns,硬件时间减去自 GPS 起点开始的时间的主要偏差，常为大负整数,-1322268838082589871
+6,BiasNanos,ns,对 FullBias 的细化，可带小数。与 FullBias 一并从硬件钟中减去,0.0
+7,BiasUncertaintyNanos,ns,FullBias 与 Bias 之和的 1σ 不确定度,5.507750085774466
+8,DriftNanosPerSecond,ns/s,时钟偏差对时间的变化率，可辅助估计接收机钟漂,
+9,DriftUncertaintyNanosPerSecond,ns/s,钟漂估计的 1σ 不确定度,
+10,HardwareClockDiscontinuityCount,计数,硬件时钟不连续计数。数值变化时重建时钟段,0
+11,Svid,编号,系统内部的卫星标识，与第 28 列共同解释,1
+12,TimeOffsetNanos,ns,这条信号相对 TimeNanos 的测量偏移，计算接收时间时取加号,0.0
+13,State,位掩码,码、比特、帧与时刻同步情况，决定第 14 列的含义,16431
+14,ReceivedSvTimeNanos,ns,接收到的信号所携带的卫星时间。起点和有效范围随星座、信号与状态变化,180139927177794
+15,ReceivedSvTimeUncertaintyNanos,ns,第 14 列的 1σ 不确定度，可换算成部分码测量误差,23
+16,Cn0DbHz,dB-Hz,天线端载噪密度比 C/N₀。可用于信号质量统计和 RINEX S 观测,32.0776443814453
+17,PseudorangeRateMetersPerSecond,m/s,未校正接收机和卫星钟漂的伪距率。远离为正,-523.9419749421068
+18,PseudorangeRateUncertaintyMetersPerSecond,m/s,伪距率 1σ 不确定度，可传播到多普勒,0.004265178926289082
+19,AccumulatedDeltaRangeState,位掩码,累积相位距离的有效、重置、周跳和半周标志,17
+20,AccumulatedDeltaRangeMeters,m,累积距离 ADR。连续跟踪段内可用于相位及历元差分,-1606251.8589153525
+21,AccumulatedDeltaRangeUncertaintyMeters,m,ADR 的 1σ 不确定度，除以波长换算到周,0.002132589463144541
+22,CarrierFrequencyHz,Hz,跟踪信号的载频。用于识别频段和确定波长,1.57542003E9
+23,CarrierCycles,周,旧接口的完整载波周数，常为空,
+24,CarrierPhase,周,旧接口的射频相位小数部分，符号与 ADR 的距离约定相反,
+25,CarrierPhaseUncertainty,周,旧载波相位的 1σ 不确定度,
+26,MultipathIndicator,枚举,0 未知，1 检出多路径，2 未检出。未检出也不能证明是直达信号,0
+27,SnrInDb,dB,相关积分后的信噪比，不能直接当成 C/N₀,
+28,ConstellationType,枚举,GNSS 星座。与第 11、22、35 列共同识别信号,1
+29,AgcDb,dB,旧版自动增益控制读数，部分设备改在独立 Agc 行记录,52.750877380371094
+30,BasebandCn0DbHz,dB-Hz,基带端载噪密度比，受接收链路影响，应与第 16 列分开保存,
+31,FullInterSignalBiasNanos,ns,相对参考信号的完整信号间偏差，可能含接收机端和空间段,
+32,FullInterSignalBiasUncertaintyNanos,ns,完整信号间偏差的 1σ 不确定度,
+33,SatelliteInterSignalBiasNanos,ns,信号间偏差的空间段部分，可能已包含于第 31 列,
+34,SatelliteInterSignalBiasUncertaintyNanos,ns,空间段信号间偏差的 1σ 不确定度,
+35,CodeType,字符串,跟踪属性，如 C、Q、X 或 UNKNOWN。单独使用不能确定信号,
+36,ChipsetElapsedRealtimeNanos,ns,与本次 GNSS 钟事件关联的开机单调时间，可与同设备传感器事件对齐,
