@@ -9,4 +9,4 @@
 1. <a name="topic-signals-and-rinex"></a>[多星座信号与 RINEX](GNSS-Signals-and-RINEX#user-content-sidebar-gnss-fundamentals)
 2. <a name="topic-broadcast-ephemeris-and-corrections"></a>[广播星历与观测改正](GNSS-Broadcast-Ephemeris-and-Corrections#user-content-sidebar-gnss-fundamentals)
 3. <a name="topic-gnss-logger"></a>[手机原始观测与 GNSS Logger](GNSS-Logger#user-content-sidebar-gnss-fundamentals)
-4. <a name="topic-cycle-slips-and-quality-control"></a>[周跳与观测质量控制](GNSS-Cycle-Slips-and-Quality-Control#user-content-sidebar-gnss-fundamentals)
+4. <a name="topic-cycle-slips-and-quality-control"></a>[GNSS 周跳](GNSS-Cycle-Slips#user-content-sidebar-gnss-fundamentals)

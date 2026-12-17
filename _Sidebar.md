@@ -9,7 +9,7 @@
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Signals-and-RINEX">多星座信号与 RINEX</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Broadcast-Ephemeris-and-Corrections">广播星历与观测改正</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Logger">手机原始观测与 GNSS Logger</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Cycle-Slips-and-Quality-Control">周跳与观测质量控制</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Cycle-Slips">GNSS 周跳</a></li>
 </ol>
 </details>
 

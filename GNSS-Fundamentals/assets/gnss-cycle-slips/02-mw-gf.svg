@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="628" viewBox="0 0 1160 628" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>相同的周跳，在 MW 和 GF 中有多大？</title><desc>GPS L1/L2 理想响应。横条向右为正，向左为负。两栏单位不同，长度只能在同一栏内比较。</desc>
+<rect x="0" y="0" width="1160" height="628" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">相同的周跳，在 MW 和 GF 中有多大？</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">GPS L1/L2 理想响应。横条向右为正，向左为负。两栏单位不同，长度只能在同一栏内比较。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   02</text>
+<rect x="35" y="116" width="1090" height="53" rx="7" fill="#112d47"/>
+<text x="118" y="151" fill="white" font-size="21" font-weight="600" text-anchor="middle">跳量（周）</text>
+<text x="405" y="151" fill="white" font-size="21" font-weight="600" text-anchor="middle">MW 变化（宽巷周）</text>
+<text x="866" y="151" fill="white" font-size="21" font-weight="600" text-anchor="middle">GF 变化（mm）</text>
+<text x="118" y="214" fill="#112d47" font-size="22" font-weight="600" text-anchor="middle">(1, 0)</text>
+<path d="M380 181 L380 233" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="380" y="198" width="73" height="18" rx="1" fill="#175793"/>
+<text x="465" y="214" fill="#175793" font-size="20" font-weight="700" text-anchor="start">+1</text>
+<path d="M870 181 L870 233" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="870" y="198" width="121.78795059095351" height="18" rx="1" fill="#00756d"/>
+<text x="1003.7879505909535" y="214" fill="#00756d" font-size="20" font-weight="700" text-anchor="start">+190.29</text>
+<text x="118" y="270" fill="#112d47" font-size="22" font-weight="600" text-anchor="middle">(0, 1)</text>
+<path d="M380 237 L380 289" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="307" y="254" width="73" height="18" rx="1" fill="#175793"/>
+<text x="295" y="270" fill="#175793" font-size="20" font-weight="700" text-anchor="end">-1</text>
+<path d="M870 237 L870 289" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="713.7054634082763" y="254" width="156.2945365917237" height="18" rx="1" fill="#00756d"/>
+<text x="701.7054634082763" y="270" fill="#00756d" font-size="20" font-weight="700" text-anchor="end">-244.21</text>
+<rect x="35" y="293" width="1090" height="52" rx="5" fill="#e1f5f1"/>
+<text x="118" y="326" fill="#112d47" font-size="22" font-weight="600" text-anchor="middle">(1, 1)</text>
+<path d="M380 293 L380 345" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<text x="392" y="326" fill="#175793" font-size="20" font-weight="700" text-anchor="start">0</text>
+<path d="M870 293 L870 345" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="835.4934139992298" y="310" width="34.50658600077016" height="18" rx="1" fill="#00756d"/>
+<text x="823.4934139992298" y="326" fill="#00756d" font-size="20" font-weight="700" text-anchor="end">-53.92</text>
+<text x="118" y="382" fill="#112d47" font-size="22" font-weight="600" text-anchor="middle">(2, 2)</text>
+<path d="M380 349 L380 401" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<text x="392" y="382" fill="#175793" font-size="20" font-weight="700" text-anchor="start">0</text>
+<path d="M870 349 L870 401" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="800.9868279984597" y="366" width="69.01317200154033" height="18" rx="1" fill="#00756d"/>
+<text x="788.9868279984597" y="382" fill="#00756d" font-size="20" font-weight="700" text-anchor="end">-107.83</text>
+<text x="118" y="438" fill="#112d47" font-size="22" font-weight="600" text-anchor="middle">(5, 4)</text>
+<path d="M380 405 L380 457" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="380" y="422" width="73" height="18" rx="1" fill="#175793"/>
+<text x="465" y="438" fill="#175793" font-size="20" font-weight="700" text-anchor="start">+1</text>
+<path d="M870 405 L870 457" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="853.7616065878728" y="422" width="16.238393412127152" height="18" rx="1" fill="#00756d"/>
+<text x="841.7616065878728" y="438" fill="#00756d" font-size="20" font-weight="700" text-anchor="end">-25.37</text>
+<rect x="35" y="461" width="1090" height="52" rx="5" fill="#e1f5f1"/>
+<text x="118" y="494" fill="#112d47" font-size="22" font-weight="600" text-anchor="middle">(9, 7)</text>
+<path d="M380 461 L380 513" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="380" y="478" width="146" height="18" rx="1" fill="#175793"/>
+<text x="538" y="494" fill="#175793" font-size="20" font-weight="700" text-anchor="start">+2</text>
+<path d="M870 461 L870 513" fill="none" stroke="#415c71" stroke-width="1.6"/>
+<rect x="870" y="478" width="2.029799176515894" height="18" rx="1" fill="#00756d"/>
+<text x="884.0297991765159" y="494" fill="#00756d" font-size="20" font-weight="700" text-anchor="start">+3.17</text>
+<path d="M215 170 L215 514" fill="none" stroke="#cbd9e4" stroke-width="2"/>
+<path d="M605 170 L605 514" fill="none" stroke="#cbd9e4" stroke-width="2"/>
+<rect x="35" y="536" width="1090" height="67" rx="10" fill="#f1f6f9"/>
+<text x="580" y="577" fill="#112d47" font-size="22" font-weight="600" text-anchor="middle">(1, 1) 在 MW 中完全抵消，(9, 7) 在 GF 中仅剩约 3.17 mm。</text>
+</svg>
