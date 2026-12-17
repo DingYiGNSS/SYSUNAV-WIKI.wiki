@@ -50,6 +50,7 @@
 </details>
 </li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-AR-Decoupled-Clock">PPP-AR 解耦钟模型与 YorkU 实现</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Augmentation-HAS-GDGPS-CLAS-MADOCA-PPP-B2b">GNSS 高精度增强服务与改正数获取指南</a></li>
 </ol>
 </details>
 
