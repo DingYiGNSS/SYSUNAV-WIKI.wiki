@@ -1,6 +1,6 @@
 # HAS 产品和低成本接收机对照实验
 
-[返回数据集与实验复现](Datasets-and-Reproduction) · [Galileo HAS 接收、解码与数据索引](Galileo-HAS-Decoding)
+[返回数据集与实验复现](Datasets-and-Reproduction) · [GNSS 高精度增强服务与改正数获取指南](GNSS-Augmentation-HAS-GDGPS-CLAS-MADOCA-PPP-B2b#3-galileo-has)
 
 比较 OEM7、Mosaic 等接收机时，应分开检查设备观测、HAS 解码覆盖和定位建模。不同轨迹和不同产品窗口下的误差不能直接归因于硬件性能。
 
@@ -18,7 +18,7 @@
 
 1. 对照原记录的 OEM7 Track 2、OEM7 Track 3 和 Mosaic Track 3，标注哪些数据确实同步、同轨迹。接收机横向比较优先使用共同的 Track 3。
 2. 核对天线型号、ARP/PCO、杆臂、固件、观测码和原始日志完整性。
-3. 留一组共用参考产品的基线，再比较 HAS 和 SP3。先对齐 COM/APC、卫星钟与信号偏差。[HAS、SP3 与多源 SSR 一致性](HAS-SP3-SSR-Consistency)
+3. 留一组共用参考产品的基线，再比较 HAS 和 SP3。先对齐 COM/APC、卫星钟与信号偏差。[产品基准与单星输出核对](GNSS-Augmentation-HAS-GDGPS-CLAS-MADOCA-PPP-B2b#93-多产品基准与单星输出核对)
 4. 逐星逐历元比较改正状态与验前/验后残差。对同一参考轨迹报告误差、收敛、相位连续率、改正覆盖和掉线恢复。
 5. 归档解码器、处理程序与配置、逐星改正清单、观测与真值索引。原稿只保存了部分结果对照图，缺少可复算输入的结果应标明出处和条件。
 

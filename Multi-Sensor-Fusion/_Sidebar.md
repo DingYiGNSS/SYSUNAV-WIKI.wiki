@@ -51,7 +51,7 @@
 </details>
 </li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-AR-Decoupled-Clock">PPP-AR 解耦钟模型与 YorkU 实现</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Augmentation-HAS-GDGPS-CLAS-MADOCA-PPP-B2b">GNSS 高精度增强服务与改正数获取指南</a></li>
+
 </ol>
 </details>
 
@@ -60,10 +60,9 @@
 <a name="sidebar-real-time-products-and-ionosphere"></a>
 <ol>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Real-Time-PPP-and-RTCM">实时 PPP 数据流与 RTCM</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SSRZ-and-SSI">SSRZ 解码与 SSI 读入</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Galileo-HAS-Decoding">Galileo HAS 接收、解码与数据索引</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/HAS-SP3-SSR-Consistency">HAS、SP3 与多源 SSR 一致性</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Ionosphere-Constraints-and-Estimation">电离层约束与估计</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Augmentation-HAS-GDGPS-CLAS-MADOCA-PPP-B2b">GNSS 高精度增强服务与改正数获取指南</a></li>
+
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Smartphone-Ionosphere-Map-Reproduction">手机电离层地图复现</a></li>
 </ol>
 </details>
