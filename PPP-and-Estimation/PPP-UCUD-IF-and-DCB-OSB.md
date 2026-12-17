@@ -12,7 +12,6 @@
 | 怎样用 DSB 恢复指定钟基准下的 OSB？ | [5　从 DSB 到 OSB](#5-从-dsb-到-osb) |
 | 手机的 GPS L1/L5 怎么配 L1/L2 参考钟？ | [6　GPS 实例](#6-gps-实例) |
 | 如何对照 CODE、HAS、GDGPS 并复核程序？ | [7　产品与钟基准](#7-产品与钟基准) · [8　数值检验](#8-数值检验) |
-| 如何将 GIM 作为带权约束？ | [9　GIM 电离层约束与观测质量检查](#9-gim-电离层约束与观测质量检查) |
 
 ## 1 原始观测与符号
 
@@ -531,18 +530,9 @@ for signal, osb_ns in O.items():
     print(f"{signal}  OSB={osb_ns:+.6f} ns  K={-osb_ns*0.299792458:+.6f} m")
 ```
 
-## 9 GIM 电离层约束与观测质量检查
+<a name="9-gim-电离层约束与观测质量检查"></a>
 
-IF 组合已经消去一阶电离层项。UCUD 模型若保留逐星斜电离层状态，可用 GIM 提供带权伪观测。令 $`I_{\mathrm{GIM}}`$ 为 GIM 给出的斜路径延迟，$`I_s`$ 为该星电离层状态，$`\sigma_{\mathrm{GIM}}`$ 为对应标准差。使用约束前，要把 GIM 转换到状态采用的参考频率和偏差基准。
-
-```math
-I_s-I_{\mathrm{GIM}}=\varepsilon_{\mathrm{GIM}},\qquad
-w_{\mathrm{GIM}}=\frac{1}{\sigma_{\mathrm{GIM}}^2}.
-```
-
-这条伪观测为电离层状态增加一行约束。若同一份 GIM 已用于修正观测或建立先验，应检查是否重复计权。要检查设计矩阵中的电离层列、约束残差、权值单位和卫星映射是否一致。权值过强会把 GIM 误差传到接收机钟差、位置及模糊度。原程序记录提到 formMisclosureMatrix 和 formDesignMatrixP1L1P2L2Measurements，应按运行版本确认残差、设计矩阵和 GIM2 选项是否走相同分支。
-
-验收 UCUD、IF 与 GIM 约束时，用相同的码信号、产品、截止高度角、时段及参考解。记录每类观测行数、有效卫星、先验方差、GIM 权重、验前和验后残差、剔除与复位历元。对照结果时分开报告无约束 UCUD、GIM 约束 UCUD 和 IF 解，以辨认组合噪声与外部电离层先验的影响。
+对非组合 PPP 施加外部电离层先验时，参见 [GIM 电离层约束与观测质量检查](Ionosphere-Constraints-and-Estimation#gim-电离层约束与观测质量检查)。
 
 ## 参考资料与适用范围
 

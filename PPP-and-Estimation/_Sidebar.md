@@ -61,7 +61,7 @@
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SSRZ-and-SSI">SSRZ 解码与 SSI 读入</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Galileo-HAS-Decoding">Galileo HAS 接收、解码与数据索引</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/HAS-SP3-SSR-Consistency">HAS、SP3 与多源 SSR 一致性</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Code-Biases-and-Ionosphere">DCB、OSB 与电离层估计</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Ionosphere-Constraints-and-Estimation">电离层约束与估计</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Smartphone-Ionosphere-Map-Reproduction">手机电离层地图复现</a></li>
 </ol>
 </details>
