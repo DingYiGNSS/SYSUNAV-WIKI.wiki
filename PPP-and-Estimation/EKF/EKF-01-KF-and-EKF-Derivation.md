@@ -101,8 +101,8 @@ P^-&=\mathbb E[(Fe+Gw)(Fe+Gw)^{\mathsf T}]\\
 ```math
 \begin{aligned}
 \nu&=z-H\hat x^-=He^-+v,\\
-S&=\operatorname{Cov}(\nu)=HP^-H^{\mathsf T}+R,\\
-C&=\operatorname{Cov}(e^-,\nu)=P^-H^{\mathsf T}.
+S&=\mathrm{Cov}(\nu)=HP^-H^{\mathsf T}+R,\\
+C&=\mathrm{Cov}(e^-,\nu)=P^-H^{\mathsf T}.
 \end{aligned}
 ```
 
@@ -127,20 +127,20 @@ P^+(K)&=(I-KH)P^-(I-KH)^{\mathsf T}+KRK^{\mathsf T}\\
 
 ### 3.3 对迹求导，并证明是最小值
 
-令 $`J=\operatorname{tr}P^+(K)`$。利用迹的循环性质和 $`S=S^{\mathsf T}`$，
+令 $`J=\mathrm{tr}\,P^+(K)`$。利用迹的循环性质和 $`S=S^{\mathsf T}`$，
 
 ```math
 \begin{aligned}
-J&=\operatorname{tr}P^- -2\operatorname{tr}(KC^{\mathsf T})
-+\operatorname{tr}(KSK^{\mathsf T}),\\
-\mathrm dJ&=-2\operatorname{tr}(\mathrm dK\,C^{\mathsf T})
-+\operatorname{tr}(\mathrm dK\,S K^{\mathsf T})
-+\operatorname{tr}(KS\,\mathrm dK^{\mathsf T})\\
-&=2\operatorname{tr}[(KS-C)^{\mathsf T}\mathrm dK].
+J&=\mathrm{tr}\,P^- -2\mathrm{tr}(KC^{\mathsf T})
++\mathrm{tr}(KSK^{\mathsf T}),\\
+\mathrm dJ&=-2\mathrm{tr}(\mathrm dK\,C^{\mathsf T})
++\mathrm{tr}(\mathrm dK\,S K^{\mathsf T})
++\mathrm{tr}(KS\,\mathrm dK^{\mathsf T})\\
+&=2\mathrm{tr}[(KS-C)^{\mathsf T}\mathrm dK].
 \end{aligned}
 ```
 
-由 $`\mathrm dJ=\operatorname{tr}[(\nabla_K J)^{\mathsf T}\mathrm dK]`$，令梯度为零，可得
+由 $`\mathrm dJ=\mathrm{tr}[(\nabla_K J)^{\mathsf T}\mathrm dK]`$，令梯度为零，可得
 
 ```math
 K_* S=C,\qquad
@@ -215,7 +215,7 @@ H_k=\left.\frac{\partial h_k}{\partial x}\right|_{\hat x_k^-}.
 
 ### 5.2 二维非线性测距
 
-固定信标在原点，水平状态 $`x=[p_x,p_y]^{\mathsf T}`$，观测 $`h(x)=\sqrt{p_x^2+p_y^2}`$。预测位置为 $`[3,4]^{\mathsf T}`$ m，预测协方差为 $`\operatorname{diag}(4,1)`$ m²，实测距离 6 m，$`R=1`$ m²。
+固定信标在原点，水平状态 $`x=[p_x,p_y]^{\mathsf T}`$，观测 $`h(x)=\sqrt{p_x^2+p_y^2}`$。预测位置为 $`[3,4]^{\mathsf T}`$ m，预测协方差为 $`\mathrm{diag}(4,1)`$ m²，实测距离 6 m，$`R=1`$ m²。
 
 ```math
 \begin{aligned}
