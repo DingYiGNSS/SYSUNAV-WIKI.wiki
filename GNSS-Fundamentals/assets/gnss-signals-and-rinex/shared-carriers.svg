@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="549" viewBox="0 0 1160 549" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>同一载频上，各系统跟踪什么信号？</title><desc>以常见伪距码为例。每格先列信号名，再列 RINEX 观测码。</desc>
+<rect x="0" y="0" width="1160" height="549" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">同一载频上，各系统跟踪什么信号？</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">以常见伪距码为例。每格先列信号名，再列 RINEX 观测码。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   01</text>
+<text x="120" y="141" fill="#415c71" font-size="21" font-weight="600" text-anchor="middle">载频 (MHz)</text>
+<text x="350" y="141" fill="#415c71" font-size="21" font-weight="600" text-anchor="middle">GPS  ·  G</text>
+<text x="584" y="141" fill="#415c71" font-size="21" font-weight="600" text-anchor="middle">Galileo  ·  E</text>
+<text x="816" y="141" fill="#415c71" font-size="21" font-weight="600" text-anchor="middle">北斗  ·  C</text>
+<text x="1040" y="141" fill="#415c71" font-size="21" font-weight="600" text-anchor="middle">QZSS  ·  J</text>
+<rect x="26" y="158" width="1108" height="51" rx="4" fill="#f1f6fa"/>
+<text x="120" y="191" fill="#112d47" font-size="21" font-weight="600" text-anchor="middle">1575.420</text>
+<rect x="244" y="161" width="212" height="45" rx="6" fill="#dfebff"/>
+<text x="350" y="191" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">L1 C/A   C1C</text>
+<rect x="478" y="161" width="212" height="45" rx="6" fill="#dfebff"/>
+<text x="584" y="191" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">E1-C   C1C</text>
+<text x="816" y="191" fill="#00756d" font-size="21" font-weight="600" text-anchor="middle">B1C 导频   C1P</text>
+<text x="1040" y="191" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">L1 C/A   C1C</text>
+<rect x="26" y="212" width="1108" height="51" rx="4" fill="#fafbfc"/>
+<text x="120" y="245" fill="#112d47" font-size="21" font-weight="600" text-anchor="middle">1561.098</text>
+<text x="350" y="245" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<text x="584" y="245" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<rect x="710" y="215" width="212" height="45" rx="6" fill="#daefed"/>
+<text x="816" y="245" fill="#00756d" font-size="21" font-weight="600" text-anchor="middle">B1I   C2I</text>
+<text x="1040" y="245" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<rect x="26" y="266" width="1108" height="51" rx="4" fill="#f1f6fa"/>
+<text x="120" y="299" fill="#112d47" font-size="21" font-weight="600" text-anchor="middle">1227.600</text>
+<text x="350" y="299" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">L2C   C2X</text>
+<text x="584" y="299" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<text x="816" y="299" fill="#00756d" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<text x="1040" y="299" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">L2C   C2X</text>
+<rect x="26" y="320" width="1108" height="51" rx="4" fill="#fafbfc"/>
+<text x="120" y="353" fill="#112d47" font-size="21" font-weight="600" text-anchor="middle">1207.140</text>
+<text x="350" y="353" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<text x="584" y="353" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">E5b-Q   C7Q</text>
+<rect x="710" y="323" width="212" height="45" rx="6" fill="#daefed"/>
+<text x="816" y="353" fill="#00756d" font-size="21" font-weight="600" text-anchor="middle">B2b 数据   C7D</text>
+<text x="1040" y="353" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<rect x="26" y="374" width="1108" height="51" rx="4" fill="#f1f6fa"/>
+<text x="120" y="407" fill="#112d47" font-size="21" font-weight="600" text-anchor="middle">1191.795</text>
+<text x="350" y="407" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<text x="584" y="407" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">E5   C8X</text>
+<text x="816" y="407" fill="#00756d" font-size="21" font-weight="600" text-anchor="middle">B2a+b   C8X</text>
+<text x="1040" y="407" fill="#9aafbf" font-size="21" font-weight="400" text-anchor="middle">—</text>
+<rect x="26" y="428" width="1108" height="51" rx="4" fill="#fafbfc"/>
+<text x="120" y="461" fill="#112d47" font-size="21" font-weight="600" text-anchor="middle">1176.450</text>
+<text x="350" y="461" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">L5-Q   C5Q</text>
+<text x="584" y="461" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">E5a-Q   C5Q</text>
+<text x="816" y="461" fill="#00756d" font-size="21" font-weight="600" text-anchor="middle">B2a 导频   C5P</text>
+<text x="1040" y="461" fill="#175793" font-size="21" font-weight="600" text-anchor="middle">L5-Q   C5Q</text>
+<text x="32" y="522" fill="#415c71" font-size="19" font-weight="400" text-anchor="start">同码异义：GPS C1C 跟踪 C/A 码，Galileo C1C 跟踪 E1-C 导频。空格中的短横线表示本图未列举。</text>
+</svg>

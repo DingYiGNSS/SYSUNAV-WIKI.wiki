@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="514" viewBox="0 0 1160 514" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>Galileo 的 E5a、E5b 与全带 E5</title><desc>横轴按实际频率绘制。色条宽度取自 Galileo OS SIS ICD 2.1 的接收机参考带宽。</desc>
+<rect x="0" y="0" width="1160" height="514" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">Galileo 的 E5a、E5b 与全带 E5</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">横轴按实际频率绘制。色条宽度取自 Galileo OS SIS ICD 2.1 的接收机参考带宽。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   02</text>
+<rect x="250.0" y="157" width="1.6" height="265" rx="0" fill="#cbd9e4"/>
+<text x="250.0" y="143" fill="#415c71" font-size="19" font-weight="600" text-anchor="middle">1166.220</text>
+<rect x="421.8640000000003" y="157" width="1.6" height="265" rx="0" fill="#cbd9e4"/>
+<text x="421.8640000000003" y="143" fill="#415c71" font-size="19" font-weight="600" text-anchor="middle">1176.450</text>
+<rect x="679.6600000000008" y="157" width="1.6" height="265" rx="0" fill="#cbd9e4"/>
+<text x="679.6600000000008" y="143" fill="#415c71" font-size="19" font-weight="600" text-anchor="middle">1191.795</text>
+<rect x="937.4560000000013" y="157" width="1.6" height="265" rx="0" fill="#cbd9e4"/>
+<text x="937.4560000000013" y="143" fill="#415c71" font-size="19" font-weight="600" text-anchor="middle">1207.140</text>
+<rect x="1109.319999999998" y="157" width="1.6" height="265" rx="0" fill="#cbd9e4"/>
+<text x="1109.319999999998" y="143" fill="#415c71" font-size="19" font-weight="600" text-anchor="middle">1217.370</text>
+<text x="35" y="199" fill="#175793" font-size="24" font-weight="700" text-anchor="start">E5a</text>
+<text x="35" y="225" fill="#415c71" font-size="18" font-weight="400" text-anchor="start">20.460 MHz</text>
+<rect x="250.0" y="178" width="343.728" height="56" rx="6" fill="#175793"/>
+<text x="421.8640000000003" y="214" fill="white" font-size="22" font-weight="600" text-anchor="middle">C5I   C5Q   C5X</text>
+<text x="35" y="283" fill="#00756d" font-size="24" font-weight="700" text-anchor="start">E5b</text>
+<text x="35" y="309" fill="#415c71" font-size="18" font-weight="400" text-anchor="start">20.460 MHz</text>
+<rect x="765.5920000000009" y="262" width="343.728" height="56" rx="6" fill="#00756d"/>
+<text x="937.4560000000013" y="298" fill="white" font-size="22" font-weight="600" text-anchor="middle">C7I   C7Q   C7X</text>
+<text x="35" y="367" fill="#112d47" font-size="24" font-weight="700" text-anchor="start">E5 全带</text>
+<text x="35" y="393" fill="#415c71" font-size="18" font-weight="400" text-anchor="start">51.150 MHz</text>
+<rect x="250.0" y="346" width="859.32" height="56" rx="6" fill="#112d47"/>
+<text x="679.6600000000008" y="382" fill="white" font-size="22" font-weight="600" text-anchor="middle">C8I   C8Q   C8X</text>
+<rect x="250" y="420" width="860" height="2" rx="0" fill="#415c71"/>
+<text x="1110" y="454" fill="#415c71" font-size="18" font-weight="500" text-anchor="end">载频 (MHz)</text>
+<text x="35" y="486" fill="#112d47" font-size="21" font-weight="500" text-anchor="start">全带观测由接收机联合跟踪获得。C5Q 和 C7Q 两列不能直接合成为 C8Q。</text>
+</svg>

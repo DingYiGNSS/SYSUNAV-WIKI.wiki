@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="580" viewBox="0 0 1160 580" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>北斗换号后，C38 还是同一颗卫星吗？</title><desc>按航天器编号 SVN 追踪。横轴为 2026 年 4 月，时间采用 UTC。</desc>
+<rect x="0" y="0" width="1160" height="580" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">北斗换号后，C38 还是同一颗卫星吗？</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">按航天器编号 SVN 追踪。横轴为 2026 年 4 月，时间采用 UTC。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   03</text>
+<rect x="270" y="151" width="1.4" height="283" rx="0" fill="#cbd9e4"/>
+<text x="270" y="139" fill="#415c71" font-size="18" font-weight="500" text-anchor="middle">7 日</text>
+<rect x="423" y="151" width="1.4" height="283" rx="0" fill="#cbd9e4"/>
+<text x="423" y="139" fill="#415c71" font-size="18" font-weight="500" text-anchor="middle">10 日</text>
+<rect x="576" y="151" width="1.4" height="283" rx="0" fill="#cbd9e4"/>
+<text x="576" y="139" fill="#415c71" font-size="18" font-weight="500" text-anchor="middle">13 日</text>
+<rect x="729" y="151" width="1.4" height="283" rx="0" fill="#cbd9e4"/>
+<text x="729" y="139" fill="#415c71" font-size="18" font-weight="500" text-anchor="middle">16 日</text>
+<rect x="882" y="151" width="1.4" height="283" rx="0" fill="#cbd9e4"/>
+<text x="882" y="139" fill="#415c71" font-size="18" font-weight="500" text-anchor="middle">19 日</text>
+<rect x="1035" y="151" width="1.4" height="283" rx="0" fill="#cbd9e4"/>
+<text x="1035" y="139" fill="#415c71" font-size="18" font-weight="500" text-anchor="middle">22 日</text>
+<rect x="1137" y="151" width="1.4" height="283" rx="0" fill="#cbd9e4"/>
+<text x="1137" y="139" fill="#415c71" font-size="18" font-weight="500" text-anchor="middle">24 日</text>
+<text x="37" y="199" fill="#a04c14" font-size="25" font-weight="700" text-anchor="start">C005</text>
+<text x="37" y="227" fill="#415c71" font-size="18" font-weight="400" text-anchor="start">BDS-2  IGSO</text>
+<rect x="270" y="180" width="178.5" height="53" rx="5" fill="#a04c14"/>
+<text x="359.25" y="215" fill="white" font-size="24" font-weight="700" text-anchor="middle">C06</text>
+<text x="466.5" y="214" fill="#a04c14" font-size="19" font-weight="500" text-anchor="start">原 C06 结束使用</text>
+<text x="37" y="291" fill="#00756d" font-size="25" font-weight="700" text-anchor="start">C220</text>
+<text x="37" y="319" fill="#415c71" font-size="18" font-weight="400" text-anchor="start">BDS-3  IGSO</text>
+<rect x="270" y="272" width="178.5" height="53" rx="5" fill="#00756d"/>
+<text x="359.25" y="307" fill="white" font-size="24" font-weight="700" text-anchor="middle">C38</text>
+<rect x="457.0" y="272" width="680.0" height="53" rx="5" fill="#00756d"/>
+<text x="797.0" y="307" fill="white" font-size="24" font-weight="700" text-anchor="middle">C06</text>
+<text x="37" y="383" fill="#175793" font-size="25" font-weight="700" text-anchor="start">C226</text>
+<text x="37" y="411" fill="#415c71" font-size="18" font-weight="400" text-anchor="start">BDS-3  MEO</text>
+<rect x="270" y="364" width="679.9999999999999" height="53" rx="5" fill="#175793"/>
+<text x="610.0" y="399" fill="white" font-size="24" font-weight="700" text-anchor="middle">C43</text>
+<rect x="958.5" y="364" width="178.5" height="53" rx="5" fill="#175793"/>
+<text x="1047.75" y="399" fill="white" font-size="24" font-weight="700" text-anchor="middle">C38</text>
+<rect x="31" y="451" width="1097" height="103" rx="8" fill="#eff5f8"/>
+<text x="53" y="491" fill="#112d47" font-size="22" font-weight="600" text-anchor="start">4 月 10 日 12:00 至 4 月 20 日 12:00，C38 在 IGS 分配表中有 10 天空档。</text>
+<text x="53" y="530" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">原 C38 随 C220 改用 C06。之后接替 C38 的是原 C43（C226），轨道类型也随之改变。</text>
+</svg>
