@@ -321,7 +321,7 @@ Jaqen 学习笔记记录了按频率检查 LLI，以及 GF、CMC、MW 和多普�
 
 ## 7 资料来源
 
-同目录的 [check_examples.py](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/GNSS-Fundamentals/scripts/gnss-cycle-slips/check_examples.py) 可用 Python 3 直接运行，复算第 1、3、4 节的 LLI 掩码、GPS 双频组合与多普勒示例，无需安装额外依赖。
+配套脚本 [check_examples.py](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/GNSS-Fundamentals/scripts/gnss-cycle-slips/check_examples.py) 可用 Python 3 直接运行，复算第 1、3、4 节的 LLI 掩码、GPS 双频组合与多普勒示例，无需安装额外依赖。
 
 ### OneNote 学习记录
 

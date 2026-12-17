@@ -6,7 +6,7 @@
 
 各一级目录按编号列出主题，每个主题有独立页面。
 
-- [GNSS 定位基础](GNSS-Fundamentals) · 卫星信号、RINEX、观测改正、手机原始观测与质量控制。
+- [GNSS 定位基础](GNSS-Fundamentals) · 卫星信号、RINEX、观测改正、手机原始观测与周跳。
 - [PPP 与参数估计](PPP-and-Estimation) · PPP 观测模型、最小二乘、EKF、整数模糊度固定与 PPP-AR 实现。
 - [实时产品与电离层](Real-Time-Products-and-Ionosphere) · RTCM 与 SSR 数据流、Galileo HAS、产品基准、码偏差和电离层建模。
 - [多传感器融合](Multi-Sensor-Fusion) · IMU 机械编排、GNSS/INS 组合、航位推算与 FAST-LIVO2-RTK。
