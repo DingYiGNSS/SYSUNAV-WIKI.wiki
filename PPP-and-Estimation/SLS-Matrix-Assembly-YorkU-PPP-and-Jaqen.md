@@ -377,7 +377,7 @@ print(dx, v, Cplus, sep="\n")
 
 若两种写法不一致，先查 `w` 的正负号和 `P_x` 是否误用了协方差，再查线性化点、信号到列号的映射和本历元的重算次数。若两者都一致但位置仍异常，再看观测几何、先验可信度和具体行的残差。
 
-[下一章 · EKF 与自适应随机模型](EKF-and-Adaptive-Stochastic-Models)
+[下一章 · EKF、自适应估计与粒子滤波](EKF-01-KF-and-EKF-Derivation)
 
 ## 资料与版本依据
 

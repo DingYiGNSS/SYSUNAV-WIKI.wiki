@@ -21,12 +21,13 @@
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SLS-Matrix-Assembly-YorkU-PPP-and-Jaqen">SLS 矩阵组装与历元更新</a></li>
 <li>
 <details open>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-and-Adaptive-Stochastic-Models">EKF 与自适应随机模型</a></summary>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-01-KF-and-EKF-Derivation">EKF、自适应估计与粒子滤波</a></summary>
 <a name="ekf-chapters"></a>
 <p>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-Kalman-Derivation">3.1 随机状态模型、创新与最优增益</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-YorkU-Implementation">3.2 从 KF 到 EKF 与 YorkUPPP 矩阵</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-IAE-and-Diagnostics">3.3 创新自适应估计与 MI8 调参记录</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-01-KF-and-EKF-Derivation">3.1 KF 与 EKF 推导</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-02-SLS-and-YorkU-PPP">3.2 SLS 与 YorkU PPP</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-03-IAE-and-Diagnostics">3.3 IAE 与随机模型诊断</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-04-Particle-Filter-vs-EKF">3.4 粒子滤波与 EKF</a>
 </p>
 </details>
 </li>
