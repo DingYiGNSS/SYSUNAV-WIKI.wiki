@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="554" viewBox="0 0 1160 554" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>从 HAS 和精密轨道得到同一个 L1 相位中心</title><desc>图中数值是沿接收机指向卫星方向的投影，单位为 m。假定两种轨道表示同一位置。</desc>
+<rect x="0" y="0" width="1160" height="554" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">从 HAS 和精密轨道得到同一个 L1 相位中心</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">图中数值是沿接收机指向卫星方向的投影，单位为 m。假定两种轨道表示同一位置。</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   03</text>
+<rect x="39" y="145" width="258" height="88" rx="10" fill="#e9f2ff"/>
+<text x="168.0" y="180" fill="#175793" font-size="22" font-weight="700" text-anchor="middle">HAS 改正后</text>
+<text x="168.0" y="213" fill="#175793" font-size="19" font-weight="500" text-anchor="middle">IF APC   −1.045427</text>
+<rect x="39" y="314" width="258" height="88" rx="10" fill="#f1f6f9"/>
+<text x="168.0" y="349" fill="#112d47" font-size="22" font-weight="700" text-anchor="middle">精密轨道示例</text>
+<text x="168.0" y="382" fill="#112d47" font-size="19" font-weight="500" text-anchor="middle">COM   0.000000</text>
+<rect x="461" y="230" width="204" height="88" rx="10" fill="#f1f6f9"/>
+<text x="563.0" y="265" fill="#112d47" font-size="22" font-weight="700" text-anchor="middle">卫星质心</text>
+<text x="563.0" y="298" fill="#112d47" font-size="19" font-weight="500" text-anchor="middle">COM   0.000000</text>
+<rect x="872" y="230" width="249" height="88" rx="10" fill="#e1f5f1"/>
+<text x="996.5" y="265" fill="#00756d" font-size="22" font-weight="700" text-anchor="middle">L1 相位中心</text>
+<text x="996.5" y="298" fill="#00756d" font-size="19" font-weight="500" text-anchor="middle">APC   −1.200000</text>
+<path d="M297 189 L459 253" fill="none" stroke="#175793" stroke-width="3"/>
+<path d="M459 253 l-9.886108189532175 -10.356875246176564 l-4.409135359791353 11.160623879471864Z" fill="#175793"/>
+<path d="M297 358 L459 295" fill="none" stroke="#112d47" stroke-width="3"/>
+<path d="M459 295 l-14.290738296966536 -0.8802266342334457 l4.3493551338593806 11.18405605849555Z" fill="#112d47"/>
+<text x="386" y="151" fill="#175793" font-size="19" font-weight="600" text-anchor="middle">移除 IF 偏移</text>
+<text x="387" y="178" fill="#175793" font-size="19" font-weight="500" text-anchor="middle">+1.045427</text>
+<text x="381" y="375" fill="#415c71" font-size="19" font-weight="500" text-anchor="middle">无需移除</text>
+<path d="M665 274 L869 274" fill="none" stroke="#00756d" stroke-width="3"/>
+<path d="M869 274 l-13.0 -6.0 l-0.0 12.0Z" fill="#00756d"/>
+<text x="766" y="231" fill="#00756d" font-size="20" font-weight="600" text-anchor="middle">加入 L1 偏移</text>
+<text x="766" y="257" fill="#00756d" font-size="19" font-weight="500" text-anchor="middle">−1.200000</text>
+<rect x="39" y="432" width="1082" height="89" rx="10" fill="#fff1e3"/>
+<text x="580" y="467" fill="#a04c14" font-size="23" font-weight="700" text-anchor="middle">HAS → L1 的净改正为  −0.154573 m</text>
+<text x="580" y="502" fill="#a04c14" font-size="20" font-weight="500" text-anchor="middle">若在 IF APC 上直接加入完整 L1 偏移，模型距离会多减 1.045427 m。</text>
+</svg>

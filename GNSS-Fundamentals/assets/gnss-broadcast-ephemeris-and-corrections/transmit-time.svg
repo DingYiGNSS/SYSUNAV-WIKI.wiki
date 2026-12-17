@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="536" viewBox="0 0 1160 536" font-family="Segoe UI, Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>同一个发射事件，为什么有两个时间读数？</title><desc>G06 教学算例  ·  GPS 周内秒  ·  接收机钟差设为零，时间轴局部放大</desc>
+<rect x="0" y="0" width="1160" height="536" rx="0" fill="#ffffff"/>
+<rect x="30" y="29" width="7" height="65" rx="3" fill="#00756d"/>
+<text x="54" y="54" fill="#112d47" font-size="31" font-weight="700" text-anchor="start">同一个发射事件，为什么有两个时间读数？</text>
+<text x="54" y="89" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">G06 教学算例  ·  GPS 周内秒  ·  接收机钟差设为零，时间轴局部放大</text>
+<text x="1126" y="52" fill="#00756d" font-size="18" font-weight="700" text-anchor="end">GNSS   /   01</text>
+<path d="M168 163 L168 210" fill="none" stroke="#a04c14" stroke-width="1.4" stroke-dasharray="7 6"/>
+<path d="M168 267 L168 331" fill="none" stroke="#a04c14" stroke-width="1.4" stroke-dasharray="7 6"/>
+<path d="M460 163 L460 210" fill="none" stroke="#00756d" stroke-width="1.4" stroke-dasharray="7 6"/>
+<path d="M460 267 L460 331" fill="none" stroke="#00756d" stroke-width="1.4" stroke-dasharray="7 6"/>
+<path d="M981 163 L981 210" fill="none" stroke="#175793" stroke-width="1.4" stroke-dasharray="7 6"/>
+<path d="M981 267 L981 331" fill="none" stroke="#175793" stroke-width="1.4" stroke-dasharray="7 6"/>
+<text x="168" y="141" fill="#a04c14" font-size="22" font-weight="700" text-anchor="middle">卫星钟读数</text>
+<text x="168" y="258" fill="#a04c14" font-size="22" font-weight="600" text-anchor="middle">409999.931177</text>
+<text x="460" y="141" fill="#00756d" font-size="22" font-weight="700" text-anchor="middle">系统发射时刻</text>
+<text x="460" y="258" fill="#00756d" font-size="22" font-weight="600" text-anchor="middle">409999.932017</text>
+<text x="981" y="141" fill="#175793" font-size="22" font-weight="700" text-anchor="middle">系统接收时刻</text>
+<text x="981" y="258" fill="#175793" font-size="22" font-weight="600" text-anchor="middle">410000.000000</text>
+<path d="M45 215 L1111 215" fill="none" stroke="#112d47" stroke-width="2"/>
+<path d="M1111 215 l-13.0 -6.0 l-0.0 12.0Z" fill="#112d47"/>
+<circle cx="168" cy="215" r="9" fill="#a04c14" stroke="white" stroke-width="2"/>
+<circle cx="460" cy="215" r="9" fill="#00756d" stroke="white" stroke-width="2"/>
+<circle cx="981" cy="215" r="9" fill="#175793" stroke="white" stroke-width="2"/>
+<path d="M974 184 L175 184" fill="none" stroke="#175793" stroke-width="3"/>
+<path d="M175 184 l13.0 6.0 l-0.0 -12.0Z" fill="#175793"/>
+<rect x="417" y="164" width="310" height="37" rx="8" fill="white"/>
+<text x="572" y="190" fill="#175793" font-size="19" font-weight="600" text-anchor="middle">反推卫星钟读数  68.822905 ms</text>
+<path d="M173 308 L455 308" fill="none" stroke="#a04c14" stroke-width="3"/>
+<path d="M455 308 l-13.0 -6.0 l-0.0 12.0Z" fill="#a04c14"/>
+<path d="M467 308 L976 308" fill="none" stroke="#00756d" stroke-width="3"/>
+<path d="M976 308 l-13.0 -6.0 l-0.0 12.0Z" fill="#00756d"/>
+<text x="314" y="349" fill="#a04c14" font-size="19" font-weight="600" text-anchor="middle">减卫星钟差  +0.839706 ms</text>
+<text x="720" y="349" fill="#00756d" font-size="20" font-weight="600" text-anchor="middle">几何传播时间  67.983199 ms</text>
+<rect x="33" y="397" width="1094" height="108" rx="9" fill="#f1f6f9"/>
+<text x="60" y="439" fill="#112d47" font-size="22" font-weight="600" text-anchor="start">P / c 含有钟差。图中卫星钟慢了约 0.840 ms，换算到系统时后，发射时刻向右移。</text>
+<text x="60" y="479" fill="#415c71" font-size="20" font-weight="400" text-anchor="start">先用发射时刻求卫星位置，再以几何传播时间旋转坐标轴。两步使用的时间差不同。</text>
+</svg>
