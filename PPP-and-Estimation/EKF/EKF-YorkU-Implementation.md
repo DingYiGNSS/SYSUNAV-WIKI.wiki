@@ -1,6 +1,6 @@
-# 2.2 从 KF 到 EKF 与 YorkUPPP 矩阵
+# 3.2 从 KF 到 EKF 与 YorkUPPP 矩阵
 
-[返回 EKF 导读](EKF-and-Adaptive-Stochastic-Models) · [2.1 KF 推导](EKF-Kalman-Derivation) · [2.3 IAE 与噪声调参](EKF-IAE-and-Diagnostics)
+[返回 EKF 导读](EKF-and-Adaptive-Stochastic-Models) · [3.1 KF 推导](EKF-Kalman-Derivation) · [3.3 IAE 与噪声调参](EKF-IAE-and-Diagnostics)
 
 ## 线性化点与残差符号
 

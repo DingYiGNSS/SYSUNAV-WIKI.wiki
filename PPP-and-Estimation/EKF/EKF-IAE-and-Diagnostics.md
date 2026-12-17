@@ -1,6 +1,6 @@
-# 2.3 创新自适应估计与 MI8 调参记录
+# 3.3 创新自适应估计与 MI8 调参记录
 
-[返回 EKF 导读](EKF-and-Adaptive-Stochastic-Models) · [2.2 YorkUPPP 矩阵](EKF-YorkU-Implementation) · [YorkU 数据索引](YorkU-Smartphone-Multi-Sensor-Data)
+[返回 EKF 导读](EKF-and-Adaptive-Stochastic-Models) · [3.2 YorkUPPP 矩阵](EKF-YorkU-Implementation) · [YorkU 数据索引](YorkU-Smartphone-Multi-Sensor-Data)
 
 ## 从创新二阶矩反推 R
 

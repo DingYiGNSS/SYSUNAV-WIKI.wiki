@@ -8,9 +8,9 @@
 
 | 章节 | 内容 |
 | --- | --- |
-| [2.1 随机状态模型、创新与最优增益](EKF-Kalman-Derivation) | 高斯白噪声、预测误差、创新与互协方差、Joseph 形式、迹最小化和手算。 |
-| [2.2 从 KF 到 EKF 与 YorkUPPP 矩阵](EKF-YorkU-Implementation) | 非线性线性化、量测行、状态列、48 与 50 个公共槽位的差异，以及验后残差。 |
-| [2.3 创新自适应估计与 MI8 调参记录](EKF-IAE-and-Diagnostics) | IAE、MMAE、加速度 PSD、静态和动态切换、两种初始化的历史对照。 |
+| [3.1 随机状态模型、创新与最优增益](EKF-Kalman-Derivation) | 高斯白噪声、预测误差、创新与互协方差、Joseph 形式、迹最小化和手算。 |
+| [3.2 从 KF 到 EKF 与 YorkUPPP 矩阵](EKF-YorkU-Implementation) | 非线性线性化、量测行、状态列、48 与 50 个公共槽位的差异，以及验后残差。 |
+| [3.3 创新自适应估计与 MI8 调参记录](EKF-IAE-and-Diagnostics) | IAE、MMAE、加速度 PSD、静态和动态切换、两种初始化的历史对照。 |
 
 ## OneNote 来源
 

@@ -1,6 +1,6 @@
 # GNSS/INS 松组合与 RTK、PPP 紧组合
 
-[返回多传感器融合](Multi-Sensor-Fusion) · [PPP 观测模型与 SLS](PPP-Observation-Models-and-SLS)
+[返回多传感器融合](Multi-Sensor-Fusion) · [UCUD 与 IF PPP 观测模型](PPP-UCUD-IF-and-DCB-OSB)
 
 松组合使用独立 GNSS 位置/速度解，紧组合直接使用 GNSS 码、相位或多普勒观测。RTK/INS 紧组合还要处理载波模糊度，PPP/INS 则需精密轨道钟差和偏差基准。
 

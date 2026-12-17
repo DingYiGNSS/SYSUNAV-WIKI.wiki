@@ -17,15 +17,16 @@
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-and-Estimation">PPP 与参数估计</a></summary>
 <a name="sidebar-ppp-and-estimation"></a>
 <ol>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-Observation-Models-and-SLS">PPP 观测模型与 SLS</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-UCUD-IF-and-DCB-OSB">UCUD PPP 与 IF PPP、DCB 与 OSB</a></li>
+<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SLS-Matrix-Assembly-YorkU-PPP-and-Jaqen">SLS 矩阵组装与历元更新</a></li>
 <li>
 <details>
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-and-Adaptive-Stochastic-Models">EKF 与自适应随机模型</a></summary>
 <a name="ekf-chapters"></a>
 <p>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-Kalman-Derivation">2.1 随机状态模型、创新与最优增益</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-YorkU-Implementation">2.2 从 KF 到 EKF 与 YorkUPPP 矩阵</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-IAE-and-Diagnostics">2.3 创新自适应估计与 MI8 调参记录</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-Kalman-Derivation">3.1 随机状态模型、创新与最优增益</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-YorkU-Implementation">3.2 从 KF 到 EKF 与 YorkUPPP 矩阵</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/EKF-IAE-and-Diagnostics">3.3 创新自适应估计与 MI8 调参记录</a>
 </p>
 </details>
 </li>
@@ -34,17 +35,17 @@
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR">GNSS 模糊度固定与 LAMBDA</a></summary>
 <a name="ar-chapters"></a>
 <p>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-01">3.1 模糊度固定的基本原理与经典方法</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-02">3.2 ILS 整数搜索与搜索范围确定</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-03">3.3 条件估计与加权平方距离的严格推导</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-04">3.4 逐层搜索、剪枝与搜索顺序</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-05">3.5 LAMBDA 整数去相关的数学原理</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-06">3.6 LDL 分解与高维条件距离的数学基础</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-07">3.7 Z 矩阵的构造：Integer Gauss 与 Permutation</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Example#chapter-08">3.8 LAMBDA 完整数值算例：Reduction 到 Search</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-09">3.9 模糊度检验：Ratio、GLR 与 VSD</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-10">3.10 PAR、BIE 与固定后位置更新</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-RTKLIB#chapter-11">3.11 RTKLIB 源码学习与参考资料</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-01">4.1 模糊度固定的基本原理与经典方法</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-02">4.2 ILS 整数搜索与搜索范围确定</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-03">4.3 条件估计与加权平方距离的严格推导</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-04">4.4 逐层搜索、剪枝与搜索顺序</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-05">4.5 LAMBDA 整数去相关的数学原理</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-06">4.6 LDL 分解与高维条件距离的数学基础</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-07">4.7 Z 矩阵的构造：Integer Gauss 与 Permutation</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Example#chapter-08">4.8 LAMBDA 完整数值算例：Reduction 到 Search</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-09">4.9 模糊度检验：Ratio、GLR 与 VSD</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-10">4.10 PAR、BIE 与固定后位置更新</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-RTKLIB#chapter-11">4.11 RTKLIB 源码学习与参考资料</a>
 </p>
 </details>
 </li>

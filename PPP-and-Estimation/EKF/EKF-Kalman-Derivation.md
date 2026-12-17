@@ -1,6 +1,6 @@
-# 2.1 随机状态模型、创新与最优增益
+# 3.1 随机状态模型、创新与最优增益
 
-[返回 EKF 导读](EKF-and-Adaptive-Stochastic-Models) · [2.2 从 KF 到 EKF 与 YorkUPPP 矩阵](EKF-YorkU-Implementation)
+[返回 EKF 导读](EKF-and-Adaptive-Stochastic-Models) · [3.2 从 KF 到 EKF 与 YorkUPPP 矩阵](EKF-YorkU-Implementation)
 
 ## 状态模型与白噪声假设
 
