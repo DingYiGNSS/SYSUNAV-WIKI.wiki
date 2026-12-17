@@ -88,7 +88,7 @@ Z^T=\begin{bmatrix}2&0\\0&1\end{bmatrix},\quad z_1=2a_1,\ z_2=a_2
 
 新的格点 (5,3) 反变换得到 (2.5,3)，不满足原问题的整数约束。除非额外限制 $`z_1`$ 必须是偶数，否则会引入无效候选。LAMBDA 要在整个整数格搜索，所以采用幺模变换。
 
-![幺模变换与非幺模变换后的整数格](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_09.png)
+![幺模变换与非幺模变换后的整数格](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_09.png)
 
 *图 9 · 幺模变换覆盖整个整数格；$`\mathrm{diag}(2,1)`$ 只覆盖偶数列，红叉对应反变换后非整数的无效候选。*
 
@@ -149,7 +149,7 @@ Z^T=\begin{bmatrix}1&-1\\0&1\end{bmatrix},\quad \hat{\boldsymbol z}=\begin{bmatr
 \rho_z=\frac{-0.004}{\sqrt{0.008\times0.040}}\approx-0.223607
 ```
 
-![整数变换前后的协方差椭圆](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_10.png)
+![整数变换前后的协方差椭圆](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_10.png)
 
 *图 10 · 第一算例变换前后误差椭圆：相同尺度、相同 $`C=4`$、中心平移至原点。面积严格相同。*
 
@@ -185,7 +185,7 @@ Z^T=\begin{bmatrix}1&0\\-\mu&1\end{bmatrix},\quad Q_z=\begin{bmatrix}1&10-\mu\\1
 | 11 | 1.04 | −0.980581 |
 | 12 | 4.04 | −0.995037 |
 
-![整数 Gauss 系数和新模糊度方差的关系](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_11.png)
+![整数 Gauss 系数和新模糊度方差的关系](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_11.png)
 
 *图 11 · 整数系数 $`\mu`$ 对新模糊度方差的影响；$`\mu=10`$ 时达到最小值 0.04。*
 
@@ -223,7 +223,7 @@ Z^T=\begin{bmatrix}1&0\\-\mu&1\end{bmatrix},\quad Q_z=\begin{bmatrix}1&10-\mu\\1
 
 所以 $`z_1=1,2,3`$，反变换 $`a_1=z_1`$、$`a_2=z_2+10z_1`$，得到原空间同样的三个整数向量。
 
-![约化前后三个有效整数点的一一对应](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_12.png)
+![约化前后三个有效整数点的一一对应](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_12.png)
 
 *图 12 · 同一 $`C=4`$ 下三个有效点一一对应。两图坐标显示比例不同，视觉面积不可直接比较；数学面积相同。*
 
@@ -422,7 +422,7 @@ D=\mathrm{diag}(0.25,0.4,0.09)
 | 第二层 $`d_1`$ | 0.000399840064 | 0.04 | 1 |
 | 乘积 | 0.04 | 0.04 | 0.04 |
 
-![三种搜索顺序的条件方差](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_13.png)
+![三种搜索顺序的条件方差](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_13.png)
 
 *图 13 · 条件方差结构决定剪枝在哪一层发生。方差乘积保持 0.04，但外层方差可大幅下降。*
 
@@ -649,7 +649,7 @@ Z=P G P=\begin{bmatrix}1&-10\\0&1\end{bmatrix},\qquad Z^T\boldsymbol a=(a_1,a_2-
 
 这里 P 是交换矩阵，G 是第一次置换后选出的 IGT。四个阶段有效完整整数候选始终为 3；40 → 4 → 4 → 1 是外层区间内整数数，不含首次越界检验，也不代表实测运行时间。
 
-![主算例的四个约化阶段](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_14.png)
+![主算例的四个约化阶段](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_14.png)
 
 *图 14 · 与下一篇完整算例共用。各面板显示比例不同；合法整数变换保持相同上界下的理论椭圆面积。*
 

@@ -157,7 +157,7 @@ L_3=I_2,\quad D_3=Q_z=\begin{bmatrix}1&0\\0&0.04\end{bmatrix}
 
 核对：两个置换矩阵行列式均为 −1，Gauss 矩阵行列式为 1，所以最终 Z 的行列式为 1。各阶段 D 对角元素乘积均为 0.04，与 det(Qa) 相同。这是很方便的手算检查，但单独检查行列式相同不足以证明整个矩阵分解正确，还应检查上述协方差恒等式。
 
-![主算例的四个约化阶段](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_14.png)
+![主算例的四个约化阶段](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_14.png)
 
 *图 14 · 主算例四个约化阶段。各面板按各自坐标范围显示，便于观察；同一 $`C`$ 下理论面积不变。*
 
@@ -193,7 +193,7 @@ R=\frac{(z_2-0.2)^2}{0.04}+\frac{(z_1-2.1)^2}{1}\le4
 
 因为 $`z_1=4`$ 已经是下一个最近整数且越界，不需要继续尝试 $`z_1=0`$、$`z_1=5`$ 等。回溯至第一层，$`z_2=1`$ 产生 $`16\gt4`$，后续更远的 $`z_2`$ 都不满足界限。最终保留三个完整整数向量。
 
-![约化后从外层到叶层的搜索树](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_15.png)
+![约化后从外层到叶层的搜索树](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_15.png)
 
 *图 15 · 固定 $`C=4`$ 的搜索树：第一层 2 次检验（含越界），第二层 4 次完整向量检验，保留 3 个候选。*
 
@@ -236,7 +236,7 @@ R_a=\frac{(-1.2)^2}{100.04}+\frac{[-0.1-(10/100.04)(-1.2)]^2}{0.04/100.04}=1.01
 | 最小 $`R`$ | 1.01 | 1.01 | 1.01 | 1.01 |
 | 次优 $`R`$ | 1.81 | 1.81 | 1.81 | 1.81 |
 
-![四种搜索策略的完整距离检验次数](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_16.png)
+![四种搜索策略的完整距离检验次数](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_16.png)
 
 *图 16 · 固定上界与最近整数优先策略下的完整向量距离检验数（含首次越界）。不代表实测运行时间。*
 

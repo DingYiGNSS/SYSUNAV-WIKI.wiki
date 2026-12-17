@@ -124,7 +124,7 @@ R=\frac{(a_1-\hat a_1)^2}{q_{11}}+\frac{\left[a_2-\hat a_2-\dfrac{q_{12}}{q_{11}
 
 取 $`a_1=2`$，得到 $`\hat a_{2\mid1}=20.2`$。原始 $`a_2`$ 的标准差约为 10.002 cycles，给定 $`a_1=2`$ 后则为 0.2 cycles。因为两个模糊度高度相关，给定其中一个时，另一个受到极强的条件约束。
 
-![给定一个整数前后的边缘分布和条件分布](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_06.png)
+![给定一个整数前后的边缘分布和条件分布](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_06.png)
 
 *图 6 · 给定 $`a_1=2`$ 前后的高斯分布形状。两图横轴范围不同以展示窄条件分布；峰值分别归一化。*
 
@@ -186,7 +186,7 @@ R(2,20)=0.01+1=1.01
 
 所以 $`a_1=1,2,3,4`$；$`a_2=2,3,\ldots,41`$。独立枚举两个坐标区间的笛卡尔积有 $`4\times40=160`$ 个完整整数向量。暴力搜索确实需要分别计算 160 个加权平方距离，再保留满足 $`R\le4`$ 的解。实际有效整数向量只有三个。
 
-![二维投影矩形中的 160 个格点和椭圆内的 3 个候选](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_07.png)
+![二维投影矩形中的 160 个格点和椭圆内的 3 个候选](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_07.png)
 
 *图 7 · 暴力枚举的矩形范围包含 160 个完整整数组合，实际椭圆内仅 3 个。为可读性横纵轴使用不同显示比例。*
 
@@ -238,7 +238,7 @@ R_{\mathrm{used}}=\frac{(20-21.2)^2}{100.04}\approx0.014394
 
 该区间没有整数，整个分支可以排除。若采用最近整数试探法，则先试 $`a_1=2`$，完整距离 $`R(2,21)=16.01>4`$，其他整数距离只会更大。此时确实已经形成并检验了一个完整候选向量。
 
-![两个外层选择对应的内层条件搜索范围](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/assets/ar/figure_08.png)
+![两个外层选择对应的内层条件搜索范围](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/assets/ar/figure_08.png)
 
 *图 8 · 先搜索 $`a_2`$ 的两个典型分支：$`a_2=20`$ 有一个可行整数 $`a_1=2`$，$`a_2=21`$ 的条件区间不含任何整数。*
 
