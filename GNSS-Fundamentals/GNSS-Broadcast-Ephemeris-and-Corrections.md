@@ -46,7 +46,7 @@ T_r=t_r+\delta t_r,\qquad T_s=t_s+\delta t_s,
 \boxed{t_s=T_s-\delta t_s(t_s)}.
 ```
 
-卫星钟慢时 $`\delta t_s<0`$，换算到系统时后反而要把时间向前推进。若接收机已对历元和伪距同步做过钟改正，两者可直接配套使用。只改历元、保留原始伪距会破坏这个关系。读文件时检查 `RCV CLOCK OFFS APPL` 和接收机钟偏记录。
+卫星钟慢时 $`\delta t_s\lt 0`$，换算到系统时后反而要把时间向前推进。若接收机已对历元和伪距同步做过钟改正，两者可直接配套使用。只改历元、保留原始伪距会破坏这个关系。读文件时检查 `RCV CLOCK OFFS APPL` 和接收机钟偏记录。
 
 ![G06 的卫星钟读数、系统发射时刻与接收时刻](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/GNSS-Fundamentals/assets/gnss-broadcast-ephemeris-and-corrections/transmit-time.svg)
 
