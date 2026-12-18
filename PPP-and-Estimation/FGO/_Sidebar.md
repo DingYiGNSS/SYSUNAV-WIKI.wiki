@@ -243,8 +243,7 @@
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-setup">2.1 楼顶静态实验与车载实验</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-road">2.2 同一条路上的四类环境</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-log">2.3 2021 至 2024 年采集记录</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-thesis">2.4 从博士论文回查实验</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#has">2.5 与路测配套的 HAS 日志</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#has">2.4 与路测配套的 HAS 日志</a>
 </p>
 </details>
 </li>
