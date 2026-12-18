@@ -2,7 +2,7 @@
 
 [Wiki 首页](Home)
 
-IMU 机械编排、GNSS/INS 组合、航位推算与 FAST-LIVO2-RTK。
+我们的融合笔记从 IMU 机械编排和 GNSS/INS 组合写起，也记录了航位推算与 FAST-LIVO2-RTK。
 
 ## 主题目录
 

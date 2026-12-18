@@ -2,7 +2,7 @@
 
 [返回数据集与实验复现](Datasets-and-Reproduction) · [GNSS 中断与航位推算](GNSS-Outages-and-Dead-Reckoning)
 
-1130track3k 原稿保存了手机 PPP、MI8 惯导和 Xsens 惯导的对照配置。该批次采用 GIM2 非组合模型，九组由三个 GNSS 模式和三种 IMU 条件交叉组成。
+我用 1130track3k 原稿整理手机 PPP、MI8 惯导与 Xsens 惯导的对照配置。该批次采用 GIM2 非组合模型，九组由三个 GNSS 模式和三种 IMU 条件交叉组成。
 
 | GNSS 模式 | 无 IMU | MI8 IMU | Xsens IMU |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@
 
 ## 输入与处理
 
-以 MI8 1130track3k RINEX 为共同 GNSS 输入，将对应批次的 MI8 或 Xsens IMU、ANTEX、SP3、CLK、DCB/BSX 和 IONEX 放入实验清单。原稿列出观测文件 MI8_1130_track3k.21o、DOY 334 的 GBM 轨道/钟、CAS 偏差及 ESRG IONEX。使用前核对产品时间、钟/偏差信号、观测码和连续弧段。统一静态初始化、配置、解算时段及参考轨迹。
+我以 MI8 1130track3k RINEX 为共同 GNSS 输入，将对应批次的 MI8 或 Xsens IMU、ANTEX、SP3、CLK、DCB/BSX 和 IONEX 放入实验清单。原稿列出观测文件 MI8_1130_track3k.21o、DOY 334 的 GBM 轨道/钟、CAS 偏差及 ESRG IONEX。使用前核对产品时间、钟/偏差信号、观测码和连续弧段。统一静态初始化、配置、解算时段及参考轨迹。
 
 ## Outage B
 

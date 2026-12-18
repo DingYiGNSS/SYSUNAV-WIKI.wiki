@@ -2,7 +2,7 @@
 
 [返回 GNSS 定位基础](GNSS-Fundamentals#user-content-sidebar-gnss-fundamentals) · 2026-12-17 修订 · 观测码按 RINEX 4.02 编排，兼顾 3.05 与早期北斗数据
 
-**读一条观测，先分清两个问题。** “哪颗卫星在发射”要用观测历元和卫星号查，“接收机跟踪了什么”要用 RINEX 版本、系统和完整观测码查。以 `C06 C1P` 为例，`C06` 是北斗卫星号，`C1P` 是 B1C 导频伪距。从 2026 年 4 月 10 日 16:00 UTC 起，原先使用 `C38` 的北斗三号 IGSO 卫星接替了 `C06`。用旧程序的 `PRN < 19` 条件筛选北斗二号，会把这条观测分错组。
+我读一条观测时，先用观测历元和卫星号查发射卫星，再用 RINEX 版本、星座和完整观测码确定接收机跟踪的信号。以 `C06 C1P` 为例，`C06` 是北斗卫星号，`C1P` 是 B1C 导频伪距。从 2026 年 4 月 10 日 16:00 UTC 起，原先使用 `C38` 的北斗三号 IGSO 卫星接替了 `C06`。用旧程序的 `PRN < 19` 条件筛选北斗二号，会把这条观测分错组。
 
 **按系统查表**　[GPS](#gps) · [GLONASS](#glonass) · [Galileo](#galileo) · [北斗](#北斗) · [QZSS](#qzss) · [NavIC](#navic) · [SBAS](#sbas)
 
@@ -137,7 +137,7 @@ E5a 与 E5b 的中心相距 30.690 MHz。接收机既可以分别跟踪两个子
 | B3（含 B3I） | 1268.520 | I / Q / I+Q | `C6I` `C6Q` `C6X` | `L6I` `L6Q` `L6X` |
 | B3A | 1268.520 | 数据 / 导频 / 数据+导频 | `C6D` `C6P` `C6Z` | `L6D` `L6P` `L6Z` |
 
-### 如何区分 B1、B2 和 B3 信号
+### B1、B2 和 B3 信号区分
 
 | 查到的观测 | 信号与用途 | 解读要点 |
 |---|---|---|
@@ -151,7 +151,7 @@ E5a 与 E5b 的中心相距 30.690 MHz。接收机既可以分别跟踪两个子
 
 **信号与电文也要分开。** 按[北斗公开服务性能规范，表 5-1](https://www.beidou.gov.cn/xt/gfxz/202105/P020210526216231136238.pdf#page=18)，B1I、B3I 的传统导航电文在 MEO、IGSO 上为 D1，在 GEO 上为 D2。北斗三号 MEO、IGSO 的 B1C、B2a、B2b 分别对应 B-CNAV1、B-CNAV2、B-CNAV3。GEO 可利用 B2b 播发 [PPP-B2b 改正](https://www.beidou.gov.cn/xt/gfxz/202008/P020200803362062482940.pdf)。`C7D` 对应以米计的观测量，PPP-B2b 则是需要另行解码的服务。
 
-### 哪些观测可用于判断代际
+### 观测码与北斗代际判别
 
 - 存档数据中的北斗二号通常可见 B1I、B2I、B3I。按[2026 年升级研究](https://www.mdpi.com/1424-8220/26/22/7343)，保留的两颗北斗二号 IGSO 升级后只播发 B1I 和 B3I。原来依赖 B1I+B2I 的算法需重新选频，并检查新组合的钟差和码偏差基准。
 - 北斗三号 MEO、IGSO 可重点检查 B1C、B2a、B2b 以及 B1I、B3I。若实际记录中有有效的 `C1P` 和 `C5P`，可辅助识别现代信号。若只看到 `C2I` 和 `C6I`，两代都可能，尤其要查接收机的跟踪配置。
@@ -216,7 +216,7 @@ E5a 与 E5b 的中心相距 30.690 MHz。接收机既可以分别跟踪两个子
 
 **如何查任意历元**　把观测时间转换到与分配表一致的时标。读取 `SATELLITE/PRN` 块，以 `PRN` 和 `start ≤ t < end` 选取唯一有效的 SVN。`0000:000:00000` 作为结束值表示尚未给出终止时刻。再用 `SATELLITE/IDENTIFIER` 和 MGEX 星座表核对卫星型号与轨道。若没有唯一匹配，记录异常并暂缓使用该星。
 
-不要把存档 OBS 里的旧号直接批量替换成新号。匹配 SP3、CLK、ANTEX、BSX 等文件时，先保留观测历元和原 PRN，再核对产品适用期和卫星身份。对跨换号的滤波器，遇到同一 PRN 更换 SVN 要断开相位弧段，清除该星的模糊度、周跳检测历史和已缓存改正。旧固件还可能沿用按 PRN 区分代际的跟踪规则，例见 [IGSSTATION-9178](https://lists.igs.org/pipermail/igsstation/2026/008293.html)。
+我保留存档 OBS 里的原卫星号。匹配 SP3、CLK、ANTEX、BSX 等文件时，先保留观测历元和原 PRN，再核对产品适用期和卫星身份。对跨换号的滤波器，遇到同一 PRN 更换 SVN 要断开相位弧段，清除该星的模糊度、周跳检测历史和已缓存改正。旧固件还可能沿用按 PRN 区分代际的跟踪规则，例见 [IGSSTATION-9178](https://lists.igs.org/pipermail/igsstation/2026/008293.html)。
 
 ## QZSS
 
@@ -266,7 +266,7 @@ E5a 与 E5b 的中心相距 30.690 MHz。接收机既可以分别跟踪两个子
 | 早期 BDS-3e 试验数据 | 旧试验表可见把 `C1I`、`C5I`、`C7B` 分配给 B1C、B2a、B2b 的写法。不能脱离试验说明直接套用，更不能把未知分量统一改成导频 |
 | RINEX 3.05 与 4.02 | 两版北斗映射一致。4.02 表中另有 GPS `1R / 2R`、QZSS `1E`、NavIC L1。3.05 的 QZSS L1Sb 列 `1B`，4.02 将其归入 SBAS 处理 |
 
-### 如何使用 Orekit 10.1
+### Orekit 10.1 的观测码处理
 
 [Orekit 10.1 的 ObservationType](https://www.orekit.org/site-orekit-10.1/apidocs/org/orekit/gnss/ObservationType.html)（[同版本镜像](https://test.orekit.org/site-orekit-10.1/apidocs/org/orekit/gnss/ObservationType.html)）把 `C1C`、`L5Q` 等表示为枚举。阅读代码时可按以下顺序排查。
 
@@ -297,7 +297,7 @@ E5a 与 E5b 的中心相距 30.690 MHz。接收机既可以分别跟踪两个子
 
 若 CodeType 缺失或为 `CODE_TYPE_UNKNOWN`，保留未知状态，不能只按频率猜成 `X`。目标码只说明列名。手机的累积距离变化量 ADR 以米记录，转换相位前还需检查有效、复位、周跳和半周状态，并统一符号与单位。
 
-### 先按系统建列索引
+### 按星座建立观测列索引
 
 OBS 记录接收机观测，NAV 记录导航电文和星历等信息。先查 `RINEX VERSION / TYPE`、`TIME OF FIRST OBS` 和时间系统，再查 `SYS / # / OBS TYPES`。同一文件中各系统独立排列，超过一行时要读到声明的项数为止。以下为教学示例。
 

@@ -2,7 +2,7 @@
 
 [返回软件与开发](Software-and-Development)
 
-构建说明应让实验室成员在干净目录重现同一个二进制。OneNote 记录了 CMake、VS Code、Visual Studio、Linux、库链接和 SourceTree 工作流。
+我把 OneNote 中的 CMake、VS Code、Visual Studio、Linux、库链接和 SourceTree 记录集中起来，用干净目录重现同一个二进制作为构建核对目标。
 
 ## 构建清单
 
@@ -18,7 +18,7 @@
 
 ## Git 协作
 
-提交前检查分支、diff 和忽略文件，排除观测数据、产品文件、缓存、日志、凭据及大型中间结果。合并后确认冲突修改和回归结果，再推送目标分支。SourceTree 与命令行应看到同一工作区和 commit。
+提交前我核对分支、diff 和忽略文件，排除观测数据、产品文件、缓存、日志、凭据及大型中间结果。合并后确认冲突修改和回归结果，再推送目标分支。SourceTree 与命令行应看到同一工作区和 commit。
 
 ## 区分编译、链接和运行故障
 

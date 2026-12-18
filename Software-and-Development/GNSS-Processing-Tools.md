@@ -2,7 +2,7 @@
 
 [返回软件与开发](Software-and-Development) · [RTKLIB LAMBDA](AR-RTKLIB#chapter-11)
 
-OneNote 记录了 Ginan/PEA、NET_DIFF、Inertial Explorer 和 RTKLIB 的使用与调试入口。结果只有在观测、产品、处理模式、坐标框架和参考点一致时才可直接比较。
+我把 OneNote 里的 Ginan/PEA、NET_DIFF、Inertial Explorer 和 RTKLIB 使用与调试入口汇总在这里。跨工具比较用相同的观测、产品、处理模式、坐标框架和参考点。
 
 ## 工具入口
 
@@ -27,11 +27,11 @@ OneNote 的 NET_DIFF 静/动态对比只代表当时页面、软件版本和数�
 
 ## 从界面和日志复核实际配置
 
-NET_DIFF 旧笔记在 Obs Type/Path 选择 RINEX 所在目录，再指定 rover 文件。注意其 L1/L3 等界面标签需由实际配置和信号码解释。IE 旧流程在 Tools → Download Service Data 选择处理时段及广播星历，结果可用 Geographic 模式导出。先从短段检查输入、输出高程类型和基准，之后再扩大测试。
+NET_DIFF 旧笔记在 Obs Type/Path 选择 RINEX 所在目录，再指定 rover 文件。注意其 L1/L3 等界面标签需由实际配置和信号码解释。IE 旧流程在 Tools → Download Service Data 选择处理时段及广播星历，结果可用 Geographic 模式导出。我从一小段数据核对输入、输出高程类型和基准，之后再扩大测试范围。
 
 Ginan 旧记录中 PEA 接收 --config 参数，使用样例 YAML 检查电离层开关，然后从 mainOncePerEpoch 跟踪到逐星与逐站处理。项目配置键以运行版本为准。记录二进制、YAML 和工作目录，确认读取的是真正用于当前测试的产品与配置。
 
-## 把外部程序设成可比的对照
+## 外部程序的对照配置
 
 NET_DIFF 原记录的 Obs type/path 选择 RINEX 所在目录，再在 Rover 项选择文件。对照试验需明确 Static/Kinematic、使用的双频码及加载的 ORBIT/CLOCK/BSX。历史记录中 KF 可运行，LS 没有形成同等对照。比较多个软件时，记下实际生效的滤波器。
 
