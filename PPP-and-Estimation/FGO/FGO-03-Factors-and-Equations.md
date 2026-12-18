@@ -184,12 +184,8 @@ J=&
 假设观测噪声服从高斯分布，那么某一个观测值出现的概率密度为
 
 ```math
-p(\mathbf{y}_i|\mathbf{X}_i)
-\propto
-\exp\left(
--\frac{1}{2}
-\mathbf{r}_i^T\mathbf{R}_i^{-1}\mathbf{r}_i
-\right)
+p(\mathbf{y}_i\mid\mathbf{X}_i)\propto
+\exp\bigg(-\frac{1}{2}\,\mathbf{r}_i^T\mathbf{R}_i^{-1}\mathbf{r}_i\bigg)
 ```
 
 根据贝叶斯公式，后验概率可写成
