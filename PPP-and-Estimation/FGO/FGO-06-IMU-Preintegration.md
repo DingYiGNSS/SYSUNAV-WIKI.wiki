@@ -1,168 +1,379 @@
-# 4.6 IMU 预积分与紧组合
+[上一篇 4.5](FGO-05-PPP-IMU-Example) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.7](FGO-07-Sliding-Window)
 
-[PPP 与参数估计](PPP-and-Estimation) · [第 4 章 因子图优化（FGO）](FGO-Home) · [上一篇 4.5](FGO-05-PPP-IMU-Example) · [下一篇 4.7](FGO-07-Sliding-Window)
+# 8. 真正的 IMU Preintegration（预积分）是什么？
 
-我用每秒一次 GNSS 和每秒约 100 组 IMU 数据的情形推导预积分。两个 GNSS 历元之间的角速度和比力都参与递推，因子连接两个整秒的导航状态。
+前面我们直接假设 IMU 可以告诉我们移动了 10 m。
 
-## 4.6.1 初速度与加速度积分的位移贡献
+但是你非常清楚，真实的 IMU 只能直接测量比力和角速度。
 
-一辆车以 10 m/s 匀速直行一秒，姿态保持不变，水平加速度为零。它走了 10 m，但水平方向的加速度二次积分为零。那 10 m 来自初速度项 $`v_iT`$。
+那么，怎么从 100 Hz 的加速度计、陀螺仪数据建立历元间的约束？
 
-因此，预积分得到的 $`\Delta\mathbf p_{ij}`$ 一般不能直接当作车辆从 $`i`$ 到 $`j`$ 的位移。还要加上初速度和重力的贡献，并把增量转到正确的坐标系。
+这就需要 IMU Preintegration。
 
-## 4.6.2 坐标系与旋转约定
+## 8.1 为什么需要预积分？
 
-采用短时间、固定局部导航系 $`n`$，$`\mathbf R_k`$ 将载体系 $`b_k`$ 的向量旋转到 $`n`$ 系，$`\mathbf g`$ 是 $`n`$ 系中的重力向量。若选 ENU，重力向下。为突出预积分原理，这里忽略地球自转、导航系旋转、重力变化、圆锥和划桨等效应。长时间或高精度实现要按选定的惯导模型补齐。
+假设 GNSS 为 1 Hz，IMU 为 100 Hz。
 
-陀螺仪测角速度，加速度计测比力。定义去零偏的读数
+两个 GNSS 历元之间有 100 个 IMU 采样间隔。
 
-```math
-\boldsymbol\omega_k=\tilde{\boldsymbol\omega}_k-\bar{\mathbf b}_g,
-\qquad \mathbf f_k=\tilde{\mathbf f}_k-\bar{\mathbf b}_a.
-```
+如果每一个 IMU 时刻都建立一组位置、速度、姿态、零偏参数，那么仅仅一秒钟，就可能额外增加约 1500 个状态自由度。
 
-横线表示这次预积分使用的零偏近似值。加速度计静止时通常也有读数，因为导航系加速度为 $`\mathbf R_k\mathbf f_k+\mathbf g`$，静止时两项应相互抵消。
+计算量很大。
 
-## 4.6.3 由机械编排推导相对运动量
+因此我们希望将这一秒钟内的 IMU 测量值提前进行积分，得到三个相对运动量。
 
-用 $`\tau_k`$ 表示单个 IMU 采样间隔，用 $`T=t_j-t_i`$ 表示整个关键帧间隔。采用每个小间隔起点的姿态和比力近似，先忽略噪声。
+| 预积分结果 | 含义 |
+|---|---|
+| $`\Delta\mathbf{R}_{ij}`$ | 相对姿态变化 |
+| $`\Delta\mathbf{v}_{ij}`$ | 比力积分产生的速度增量 |
+| $`\Delta\mathbf{p}_{ij}`$ | 比力二次积分产生的位置增量 |
 
-```math
-\begin{aligned}
-\mathbf R_{k+1}&=\mathbf R_k\mathrm{Exp}(\boldsymbol\omega_k\tau_k),\\
-\mathbf v_{k+1}&=\mathbf v_k+(\mathbf g+\mathbf R_k\mathbf f_k)\tau_k,\\
-\mathbf p_{k+1}&=\mathbf p_k+\mathbf v_k\tau_k
-+\tfrac12(\mathbf g+\mathbf R_k\mathbf f_k)\tau_k^2.
-\end{aligned}
-```
-
-$`\mathrm{Exp}`$ 把三维旋转向量转为旋转矩阵。现在把速度更新从 $`i`$ 累加到 $`j-1`$，中间的速度项相消，得到
-
-```math
-\mathbf v_j-\mathbf v_i-\mathbf gT
-=\sum_{k=i}^{j-1}\mathbf R_k\mathbf f_k\tau_k.
-```
-
-两边左乘 $`\mathbf R_i^T`$，令 $`\Delta\mathbf R_{ik}=\mathbf R_i^T\mathbf R_k`$，于是
-
-```math
-\underbrace{\mathbf R_i^T(\mathbf v_j-\mathbf v_i-\mathbf gT)}_{\text{from states}}
-=\underbrace{\sum_{k=i}^{j-1}\Delta\mathbf R_{ik}\mathbf f_k\tau_k}_{\text{from IMU}}.
-```
-
-左边用的是待估状态，右边只需要相对旋转、去偏后的比力和时间。**把右边提前算好，迭代时就可以反复修改左边的起点和终点。** 对姿态和位置做同样的整理，得到三组预积分量。
-
-## 4.6.4 100 组 IMU 数据的递推
-
-从 $`\Delta\mathbf R_{ii}=\mathbf I`$、$`\Delta\mathbf v_{ii}=\Delta\mathbf p_{ii}=\mathbf 0`$ 开始。每次使用更新前的增量计算下一步。写代码时可按位置、速度、姿态的顺序更新，避免误用刚更新的速度或姿态。
-
-```math
-\begin{aligned}
-\Delta\mathbf p_{i,k+1}
-&=\Delta\mathbf p_{ik}+\Delta\mathbf v_{ik}\tau_k
-+\tfrac12\Delta\mathbf R_{ik}\mathbf f_k\tau_k^2,\\
-\Delta\mathbf v_{i,k+1}
-&=\Delta\mathbf v_{ik}+\Delta\mathbf R_{ik}\mathbf f_k\tau_k,\\
-\Delta\mathbf R_{i,k+1}
-&=\Delta\mathbf R_{ik}\mathrm{Exp}(\boldsymbol\omega_k\tau_k).
-\end{aligned}
-```
-
-真实手机数据要按时间戳积分。若 GNSS 时刻落在两条 IMU 数据之间，需要切分边界间隔或采用与积分方法匹配的插值。检查 $`\sum_k\tau_k=T`$，不要默认取 100 行就一定是一秒。
-
-**简单验算**　若无旋转，水平比力恒为 $`2\ \mathrm{m/s^2}`$，$`T=1`$ s，则水平预积分速度增量为 2 m/s，位置增量为 1 m。若起点速度为 10 m/s，真实水平位移为 11 m。
-
-## 4.6.5 预积分因子的残差
-
-记带帽的量为由 IMU 计算、并按当前零偏修正后的预积分测量。令三个残差均表示状态给出的相对运动与测量之间的差。
-
-```math
-\begin{aligned}
-\mathbf r_R&=\mathrm{Log}
-(\widehat{\Delta\mathbf R}_{ij}^{\,T}\mathbf R_i^T\mathbf R_j),\\
-\mathbf r_v&=\mathbf R_i^T(\mathbf v_j-\mathbf v_i-\mathbf gT)
--\widehat{\Delta\mathbf v}_{ij},\\
-\mathbf r_p&=\mathbf R_i^T(\mathbf p_j-\mathbf p_i-\mathbf v_iT-\tfrac12\mathbf gT^2)
--\widehat{\Delta\mathbf p}_{ij}.
-\end{aligned}
-```
-
-$`\mathrm{Log}`$ 将旋转误差矩阵变成三个旋转误差分量。若两边旋转一致，括号里的矩阵是单位阵，残差为零。可以用右扰动 $`\mathbf R\leftarrow\mathbf R\mathrm{Exp}(\delta\boldsymbol\theta)`$ 更新姿态。求导、预积分和状态更新要统一扰动约定。
-
-位置残差对几个变量的偏导很直观
-
-```math
-\frac{\partial\mathbf r_p}{\partial\mathbf p_i}=-\mathbf R_i^T,\quad
-\frac{\partial\mathbf r_p}{\partial\mathbf p_j}=\mathbf R_i^T,\quad
-\frac{\partial\mathbf r_p}{\partial\mathbf v_i}=-T\mathbf R_i^T.
-```
-
-这三块就是第 4.5 篇 $`[-1,1,-T]`$ 对应的三维形式。完整实现还要对姿态、零偏等求导。
-
-## 4.6.6 零偏修正与协方差传播
-
-预积分时使用 $`\bar{\mathbf b}`$，优化后得到 $`\mathbf b_i`$。若变化很小，令 $`\delta\mathbf b=\mathbf b_i-\bar{\mathbf b}`$，以速度为例，
-
-```math
-\widehat{\Delta\mathbf v}_{ij}\approx
-\Delta\bar{\mathbf v}_{ij}
-+\mathbf J_{v,a}\delta\mathbf b_a+\mathbf J_{v,g}\delta\mathbf b_g.
-```
-
-位置有类似修正。旋转通常通过 $`\Delta\bar{\mathbf R}_{ij}\mathrm{Exp}(\mathbf J_{R,g}\delta\mathbf b_g)`$ 修正。偏离线性化点过大时重新积分。
-
-若零偏按随机游走，残差为 $`\mathbf b_{a,j}-\mathbf b_{a,i}`$ 和 $`\mathbf b_{g,j}-\mathbf b_{g,i}`$。常见组织方式有两种。
-
-| 实现 | 残差 | 注意事项 |
-|---|---|---|
-| 9 维运动因子加零偏因子 | 旋转、速度、位置各 3 维，零偏另建 6 维约束 | 明确采用的噪声近似 |
-| 15 维联合因子 | 同时放入运动和零偏 | 使用与残差顺序匹配的联合协方差，避免再加同一份零偏信息 |
-
-预积分协方差传播的基本结构与 EKF 相似。若误差递推为 $`\delta\mathbf z_{k+1}=\mathbf F_k\delta\mathbf z_k+\mathbf G_k\mathbf n_k`$，离散噪声协方差为 $`\mathbf Q_k`$，则
-
-```math
-\boldsymbol\Sigma_{k+1}
-=\mathbf F_k\boldsymbol\Sigma_k\mathbf F_k^T+
-\mathbf G_k\mathbf Q_k\mathbf G_k^T.
-```
-
-这里传播的是这一段预积分误差。它与起点导航状态本身的不确定性要分开处理。位置和速度来自同一段比力积分，协方差中的非对角块有物理意义。
-
-## 4.6.7 PPP 原始观测与惯性状态组装
-
-每个关键帧保留 $`\mathbf p,\mathbf v,\mathbf R,\mathbf b_a,\mathbf b_g,b,Z,\mathbf I`$。弧段模糊度仍按第 4.4 篇单独管理。设 $`\boldsymbol\ell^b`$ 为从 IMU 中心指向 GNSS 天线的杆臂，在载体系表达。则
-
-```math
-\mathbf p_{\mathrm{ant}}^n=\mathbf p_{\mathrm{IMU}}^n+\mathbf R_k\boldsymbol\ell^b.
-```
-
-若卫星位置在 ECEF 系，先用局部原点和坐标转换将天线位置转到 ECEF，再计算几何距离。例如固定局部框架中，$`\mathbf p_{\mathrm{ant}}^e=\mathbf p_0^e+\mathbf C_n^e\mathbf p_{\mathrm{ant}}^n`$。把这个位置代回第 4.4 篇的逐星伪距和载波方程。
+这三个量构成相邻两个 GNSS 关键帧之间的 IMU 预积分观测。
 
 ```mermaid
 flowchart TB
-    P1["伪距 i"] --- X1(("状态 i"))
-    P2["伪距 j"] --- X2(("状态 j"))
-    X1 --- M["IMU 预积分"] --- X2
-    X1 --- A["大气随机游走"] --- X2
-    X1 --- L1["载波 i"]
-    X2 --- L2["载波 j"]
-    L1 --- B(("弧段 B"))
-    L2 --- B
+    A["历元 i 的导航状态"]
+    B["100 组 IMU 加速度和角速度"]
+    C["IMU 预积分"]
+    D["相对旋转 ΔR<br/>速度增量 Δv<br/>位置增量 Δp<br/>协方差 Σ"]
+    E["IMU Factor"]
+    F["历元 j 的导航状态"]
+    B --> C --> D --> E
+    A --- E --- F
 ```
 
-图中省略了先验。采用联合 IMU 因子、先验统一计入一次时，
+预积分还有另一个重要好处。当 FGO 迭代修改起始位置、速度和姿态时，通常不需要从头重新积分全部 IMU 原始数据。零偏的小幅变化也可以通过 Jacobian 进行一阶修正。[⁵](https://infoscience.epfl.ch/record/221508/files/TRO16_forster.pdf#page=9) [⁶](https://gtsam.org/notes/imu-factor/)
+
+## 8.2 从 IMU 机械编排方程开始推导
+
+先采用局部导航坐标系，并暂时忽略地球自转、导航系旋转等项，方便理解。
+
+假设 $`\mathbf{R}_k`$ 表示载体系到导航系的旋转矩阵。
+
+IMU 的测量模型为
 
 ```math
-J_{\mathrm{total}}=J_{\mathrm{PPP}}
-+\sum_{(i,j)}\mathbf r_{ij}^T\boldsymbol\Sigma_{ij}^{-1}\mathbf r_{ij}.
+\tilde{\boldsymbol{\omega}}_k=
+\boldsymbol{\omega}_k+
+\mathbf{b}_{g,k}+\mathbf{n}_{g,k}
 ```
 
-这就是紧组合。GNSS 端直接使用原始伪距和载波，位置由 IMU 状态和杆臂确定。如果已经使用这批原始观测，再把同源的 PPP 坐标当作独立观测加入，就会重复使用信息。把 PPP 坐标用作数值初值则没有这个问题。
+```math
+\tilde{\mathbf{a}}_k=
+\mathbf{R}_k^T(\mathbf{a}_k-\mathbf{g})
++\mathbf{b}_{a,k}+\mathbf{n}_{a,k}
+```
 
-每秒增加一组导航状态会扩大图的规模。第 4.7 篇沿用第 4.2 篇的数据，消去旧位置并保留它对模糊度的约束。
+忽略噪声项，离散机械编排方程为
 
-延伸阅读可看 Forster 等的 [On-Manifold Preintegration for Real-Time Visual-Inertial Odometry](https://arxiv.org/abs/1512.02363)，重点对照预积分测量模型、零偏修正与残差三部分。
+### 姿态更新
+
+```math
+\mathbf{R}_{k+1}=
+\mathbf{R}_k
+\operatorname{Exp}
+\left[
+(\tilde{\boldsymbol{\omega}}_k-\mathbf{b}_g)\Delta t
+\right]
+```
+
+### 速度更新
+
+```math
+\mathbf{v}_{k+1}=
+\mathbf{v}_k+\mathbf{g}\Delta t+
+\mathbf{R}_k
+(\tilde{\mathbf{a}}_k-\mathbf{b}_a)\Delta t
+```
+
+### 位置更新
+
+```math
+\begin{aligned}
+\mathbf{p}_{k+1}=&
+\mathbf{p}_k+\mathbf{v}_k\Delta t\\
+&+\frac12\mathbf{g}\Delta t^2\\
+&+\frac12\mathbf{R}_k
+(\tilde{\mathbf{a}}_k-\mathbf{b}_a)\Delta t^2
+\end{aligned}
+```
+
+这些方程和你熟悉的 INS 机械编排基本一致。
+
+## 8.3 如何将它们变成预积分量？
+
+关键在于，将这一段时间内的运动表达在起始时刻 $`i`$ 的载体坐标系中。
+
+首先初始化
+
+```math
+\Delta\mathbf{R}_{ii}=\mathbf{I}
+```
+
+```math
+\Delta\mathbf{v}_{ii}=\mathbf{0}
+```
+
+```math
+\Delta\mathbf{p}_{ii}=\mathbf{0}
+```
+
+然后对每一组 IMU 数据进行递推。
+
+```math
+\Delta\mathbf{R}_{i,k+1}
+=\Delta\mathbf{R}_{ik}
+\operatorname{Exp}
+[(\tilde{\boldsymbol{\omega}}_k-\mathbf{b}_g)\Delta t]
+```
+
+```math
+\Delta\mathbf{v}_{i,k+1}
+=\Delta\mathbf{v}_{ik}
++
+\Delta\mathbf{R}_{ik}
+(\tilde{\mathbf{a}}_k-\mathbf{b}_a)\Delta t
+```
+
+```math
+\begin{aligned}
+\Delta\mathbf{p}_{i,k+1}
+=&\Delta\mathbf{p}_{ik}
++\Delta\mathbf{v}_{ik}\Delta t\\
+&+\frac12\Delta\mathbf{R}_{ik}
+(\tilde{\mathbf{a}}_k-\mathbf{b}_a)\Delta t^2
+\end{aligned}
+```
+
+经过 100 次递推以后，就得到了
+
+```math
+\Delta\mathbf{R}_{ij},\quad
+\Delta\mathbf{v}_{ij},\quad
+\Delta\mathbf{p}_{ij}
+```
+
+注意，以上预积分计算不需要知道起始时刻的绝对位置、速度和姿态，只需要相应的零偏线性化值。
+
+这就是预积分中“预”的含义。
+
+## 8.4 如何建立 IMU Factor？
+
+现在我们已经通过 IMU 获得了一组相对运动观测量。
+
+与此同时，FGO 中也有两个历元的待估位置、速度、姿态。
+
+我们完全可以通过这两组待估参数反算出相对运动量，再与 IMU 预积分结果进行比较。
+
+### ① 姿态残差
+
+```math
+\boxed{
+\mathbf{r}_R=
+\operatorname{Log}
+\left(
+\Delta\mathbf{R}_{ij}^{T}
+\mathbf{R}_i^T\mathbf{R}_j
+\right)
+}
+```
+
+它代表两个历元估计出来的相对姿态变化，与陀螺仪积分得到的相对姿态变化之间的差异。
+
+这里的 $`\operatorname{Log}`$ 可以暂时理解为将旋转矩阵之间的误差转换成三个旋转误差分量。
+
+### ② 速度残差
+
+```math
+\boxed{
+\mathbf{r}_v=
+\mathbf{R}_i^T
+(\mathbf{v}_j-\mathbf{v}_i-\mathbf{g}\Delta t_{ij})
+-\Delta\mathbf{v}_{ij}
+}
+```
+
+### ③ 位置残差
+
+```math
+\boxed{
+\begin{aligned}
+\mathbf{r}_p=
+\mathbf{R}_i^T
+\bigg(
+&\mathbf{p}_j-\mathbf{p}_i
+-\mathbf{v}_i\Delta t_{ij}\\
+&-\frac12\mathbf{g}\Delta t_{ij}^2
+\bigg)
+-\Delta\mathbf{p}_{ij}
+\end{aligned}
+}
+```
+
+你可以将这三个残差统一理解为：
+
+```math
+\boxed{
+\text{残差}=\text{两个历元状态推算的运动量}-\text{IMU测量的运动量}
+}
+```
+
+除此之外，还需要考虑加速度计和陀螺仪零偏的变化。
+
+### ④ 加速度计零偏残差
+
+```math
+\mathbf{r}_{ba}=
+\mathbf{b}_{a,j}-\mathbf{b}_{a,i}
+```
+
+### ⑤ 陀螺仪零偏残差
+
+```math
+\mathbf{r}_{bg}=
+\mathbf{b}_{g,j}-\mathbf{b}_{g,i}
+```
+
+最终可以组成一组 15 维残差。
+
+```math
+\boxed{
+\mathbf{r}_{IMU}=
+\begin{bmatrix}
+\mathbf{r}_p\\
+\mathbf{r}_v\\
+\mathbf{r}_R\\
+\mathbf{r}_{ba}\\
+\mathbf{r}_{bg}
+\end{bmatrix}
+}
+```
+
+对应代价函数为
+
+```math
+J_{IMU}=
+\mathbf{r}_{IMU}^T
+\boldsymbol{\Sigma}_{IMU}^{-1}
+\mathbf{r}_{IMU}
+```
+
+实际实现时还需要进行预积分协方差传播和零偏修正。也可以采用 9 维预积分因子加独立零偏随机游走因子的形式，具体取决于所采用的噪声模型。
 
 ---
 
-[第 4 章 因子图优化（FGO）](FGO-Home) · [上一篇 4.5](FGO-05-PPP-IMU-Example) · [下一篇 4.7 滑动窗口与边缘化](FGO-07-Sliding-Window)
+# 9. 完整 PPP/IMU-FGO 如何实现？
+
+## 9.1 待估参数
+
+每个历元的待估参数为
+
+```math
+\mathbf{x}_k=
+\begin{bmatrix}
+\mathbf{p}_k\\
+\mathbf{v}_k\\
+\mathbf{R}_k\\
+\mathbf{b}_{a,k}\\
+\mathbf{b}_{g,k}\\
+b_k\\
+Z_k\\
+\mathbf{I}_k
+\end{bmatrix}
+```
+
+加上跨历元共享的模糊度。
+
+```math
+\mathbf{X}=
+\begin{bmatrix}
+\mathbf{x}_1\\
+\mathbf{x}_2\\
+\vdots\\
+\mathbf{x}_n\\
+\mathbf{B}
+\end{bmatrix}
+```
+
+对于车载或者手机实验，还需要考虑 GNSS 天线与 IMU 之间的杆臂。
+
+```math
+\mathbf{p}_{GNSS,k}
+=\mathbf{p}_{IMU,k}
++\mathbf{R}_k\mathbf{l}_{IMU}^{GNSS}
+```
+
+将这个天线位置代入 PPP 几何距离计算。
+
+这样，GNSS 原始观测就可以直接参与 IMU 导航状态的估计。
+
+## 9.2 完整因子图
+
+```mermaid
+flowchart TB
+    G1["PPP 伪距与载波 1"] --- X1(("导航及PPP状态 1"))
+    G2["PPP 伪距与载波 2"] --- X2(("导航及PPP状态 2"))
+    G3["PPP 伪距与载波 3"] --- X3(("导航及PPP状态 3"))
+
+    G1 --- B(("共享模糊度"))
+    G2 --- B
+    G3 --- B
+
+    X1 --- I1["IMU 预积分 1–2"] --- X2
+    X2 --- I2["IMU 预积分 2–3"] --- X3
+
+    X1 --- T1["大气参数约束"] --- X2
+    X2 --- T2["大气参数约束"] --- X3
+
+    PR["先验因子"] --- X1
+
+    style B fill:#fce8bd,stroke:#bc811b,color:#333
+    style I1 fill:#d4edda,stroke:#39874b,color:#333
+    style I2 fill:#d4edda,stroke:#39874b,color:#333
+```
+
+现在三个历元之间建立了多种联系。
+
+| 联系方式 | 作用 |
+|---|---|
+| 共享模糊度 | 利用连续载波相位 |
+| 电离层约束 | 限制电离层的不合理变化 |
+| 对流层约束 | 限制 ZWD 的不合理变化 |
+| IMU 预积分 | 约束位置、速度、姿态变化 |
+| IMU 零偏约束 | 限制传感器零偏漂移 |
+| GNSS 伪距和载波 | 提供绝对定位信息及精密测距信息 |
+
+## 9.3 完整目标函数
+
+其实非常简单。
+
+在之前 PPP 目标函数的基础上增加 IMU 因子即可。
+
+```math
+\boxed{
+J_{PPP/IMU}
+=J_{PPP}
++
+\sum_{k=1}^{n-1}
+\|\mathbf{r}_{IMU,k,k+1}\|_{\boldsymbol{\Sigma}_{IMU,k}}^2
+}
+```
+
+然后统一进行非线性最小二乘优化。
+
+这就是 PPP/IMU 紧组合 FGO 的基本原理。
+
+如果以后你要加入 LiDAR、Camera、UWB，也可以在建立相应观测模型和噪声模型后，继续增加因子。
+
+```math
+\begin{aligned}
+J_{total}=&J_{prior}+J_{GNSS}+J_{IMU}\\
+&+J_{LiDAR}+J_{Camera}+J_{UWB}
+\end{aligned}
+```
+
+这也是 FGO 在多传感器融合中非常受欢迎的原因。
+
+---
+
+[上一篇 4.5](FGO-05-PPP-IMU-Example) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.7](FGO-07-Sliding-Window)

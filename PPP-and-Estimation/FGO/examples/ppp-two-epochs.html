@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两个历元的位置和模糊度估计</title>
+<style>
+body{margin:0;background:#f6f9fc;color:#162f46;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{background:white;max-width:780px;margin:4vh auto;padding:clamp(10px,3vw,32px);border:1px solid #dde7ef;border-radius:16px}
+h1{font-size:1.25rem;margin:0 0 18px}
+input{accent-color:#16609a;vertical-align:middle}input[type=range]{width:100%;margin:12px 0 16px}
+input[type=checkbox]{height:18px;width:18px}
+label{display:inline-block;margin-right:18px}
+output{color:#165888;font-weight:600}
+svg{display:block;width:100%;margin-top:15px}
+text{font:15px system-ui,"Microsoft YaHei",sans-serif;fill:#162f46;text-anchor:middle}
+circle{fill:#e4f1ff;stroke:#4984ba;stroke-width:1.5}
+path{stroke:#788c9f;stroke-width:2;fill:none}
+rect{fill:#c66b21}
+footer{text-align:center;margin-top:6px}
+</style>
+<main>
+<h1>两个历元的位置和模糊度估计</h1>
+<label for="p2">第 2 历元伪距　<output id="v">12.0 m</output></label>
+<input id="p2" type="range" min="6" max="16" step="0.1" value="12">
+<label><input type="checkbox" id="cut"> 周跳后新开弧段</label>
+<label><input type="checkbox" id="imu"> 加入 IMU 位移约束</label>
+<svg role="img" aria-label="圆形变量和方形观测因子之间的连接关系"></svg>
+<footer aria-live="polite"></footer>
+</main>
+<script>
+function solve(z,cut,imu) {
+ const weight=(cut?0:5000)+(imu?100:0);
+ const x=(z-10)*weight/(1+2*weight), y=z-x;
+ return [x,y,cut?100-x:(210-x-y)/2,cut?110-y:(210-x-y)/2];
+}
+const get=s=>document.querySelector(s),svg=get('svg');
+function draw(){
+ const w=Math.max(320,Math.floor(svg.clientWidth)),c=w/2,a=w*.21,b=w-a;
+ const z=+get('#p2').value,cut=get('#cut').checked,imu=get('#imu').checked;
+ const [x,y,u,v]=solve(z,cut,imu);
+ get('#v').textContent=z.toFixed(1)+' m';
+ svg.setAttribute('viewBox','0 0 '+w+' 356');
+ const line=(x1,y1,x2,y2)=>'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'"/>';
+ const txt=(u,v,s)=>'<text x="'+u+'" y="'+v+'">'+s+'</text>';
+ const factor=(u,v)=>'<rect x="'+(u-6)+'" y="'+(v-6)+'" width="12" height="12"/>';
+ const state=(u,v,k,val)=>'<circle cx="'+u+'" cy="'+v+'" r="49"/>'+txt(u,v-6,k)+txt(u,v+15,val.toFixed(3)+' m');
+ const join=(u,v)=>line(u,107,u,210)+line(u,210,v,300);
+ svg.innerHTML=line(a,33,a,107)+line(b,33,b,107)+join(a,cut?a:c)+join(b,cut?b:c)
+ +txt(a,17,'P₁　0 m')+txt(b,17,'P₂　'+z.toFixed(1)+' m')+factor(a,33)+factor(b,33)
+ +factor(a,210)+factor(b,210)+txt(a+43,190,'L₁　100 m')+txt(b-43,190,'L₂　110 m')
+ +(cut?state(a,300,'B₁',u)+state(b,300,'B₂',v):state(c,300,'共享 B',u))
+ +(imu?line(a,107,b,107)+factor(c,107)+txt(c,80,'IMU')+txt(c,136,'10 m'):'')
+ +state(a,107,'x₁',x)+state(b,107,'x₂',y);
+ get('footer').textContent='两历元位置差　'+(y-x).toFixed(4)+' m';
+}
+document.addEventListener('input',draw);window.addEventListener('resize',draw);draw()
+</script>
+</html>

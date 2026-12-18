@@ -37,13 +37,13 @@
 <a name="sidebar-fgo-chapters"></a>
 <p>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-01-LS-SLS-EKF">4.1 从 LS、SLS 和 EKF 到 FGO</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-02-Two-Epoch-PPP">4.2 两历元 PPP 联合平差</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-03-Factors-and-Equations">4.3 从因子图到法方程</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-04-Uncombined-PPP">4.4 非差非组合 PPP 因子图</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-05-PPP-IMU-Example">4.5 一维运动约束与 PPP/IMU</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-02-Two-Epoch-PPP">4.2 两个历元手算 PPP</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-03-Factors-and-Equations">4.3 因子图与数学推导</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-04-Uncombined-PPP">4.4 PPP 因子与设计矩阵</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-05-PPP-IMU-Example">4.5 PPP/IMU 手算与 KF 对照</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-06-IMU-Preintegration">4.6 IMU 预积分与紧组合</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-07-Sliding-Window">4.7 滑动窗口与边缘化</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-08-Implementation">4.8 代码复现与实验设计</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-08-Implementation">4.8 EKF 对照、代码与学习路线</a>
 </p>
 </details>
 </li>

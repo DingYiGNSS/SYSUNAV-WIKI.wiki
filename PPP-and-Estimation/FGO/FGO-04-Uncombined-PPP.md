@@ -1,140 +1,448 @@
-# 4.4 非差非组合 PPP 因子图
+[上一篇 4.3](FGO-03-Factors-and-Equations) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.5](FGO-05-PPP-IMU-Example)
 
-[PPP 与参数估计](PPP-and-Estimation) · [第 4 章 因子图优化（FGO）](FGO-Home) · [上一篇 4.3](FGO-03-Factors-and-Equations) · [下一篇 4.5](FGO-05-PPP-IMU-Example)
+# 5. 第一个实际案例：如何使用 FGO 做 PPP？
 
-我把第 4.2 篇的一维距离换成卫星到接收机的几何距离。组装矩阵前先记下各状态的有效期，位置通常每秒一份，模糊度通常每个连续弧段一份。
+下面我们进入真正的 GNSS PPP。
 
-## 4.4.1 非差非组合 PPP 观测方程
+我直接采用你比较熟悉的 **Uncombined PPP（非差非组合 PPP）**，先考虑单星座双频浮点解。
 
-这里采用单星座、双频、非差非组合、动态浮点 PPP。假定使用与产品一致的时钟和偏差基准，卫星轨道与钟差、天线、相对论、相位缠绕、干对流层等已妥善处理。其余可吸收的偏差已并入相应参数。用米表示伪距和载波相位。
+## 5.1 建立 PPP 观测方程
 
-```math
-\begin{aligned}
-P_{k,f}^s &= \rho_k^s+b_k+m_k^s Z_k+\alpha_f I_k^s+\varepsilon_P,\\
-L_{k,f}^s &= \rho_k^s+b_k+m_k^s Z_k-\alpha_f I_k^s+B^s_{f,a}+\varepsilon_L.
-\end{aligned}
-```
+假设精密轨道、精密钟差、天线相位中心、相位缠绕、相对论效应等已经进行了相应的改正。
 
-几何项为 $`\rho_k^s=\|\mathbf p_k^s-\mathbf p_k\|`$，$`b_k=c\delta t_k`$，$`Z_k`$ 为天顶湿延迟，$`m_k^s`$ 为湿映射函数，$`I_k^s`$ 为参考频率斜电离层延迟，$`\alpha_f=(f_{\mathrm{ref}}/f)^2`$。$`B^s_{f,a}`$ 是卫星 $`s`$、信号 $`f`$、弧段 $`a`$ 的浮点相位参数。处理真实数据时还要按信号和产品检查接收机偏差、跨系统钟差及秩亏。
-
-## 4.4.2 历元状态与相位弧段的列索引
-
-假设三秒连续跟踪 10 颗双频卫星，没有周跳。把第 $`k`$ 秒独立的参数装进
+伪距观测方程为
 
 ```math
-\mathbf u_k=[\mathbf p_k^T,b_k,Z_k,(\mathbf I_k)^T]^T,\qquad
-\mathbf X=[\mathbf u_1^T,\mathbf u_2^T,\mathbf u_3^T,\mathbf B^T]^T.
+P_{k,f}^s=
+\rho_k^s+
+b_k+
+m_k^sZ_k+
+\alpha_f I_k^s+
+\varepsilon_{P}
 ```
 
-| 参数 | 单历元 EKF 的维数 | 三历元窗口的维数 | 三历元全局列号，从 1 开始 |
-|---|---:|---:|---|
-| 位置 | 3 | 9 | 1–3、16–18、31–33 |
-| 钟差 | 1 | 3 | 4、19、34 |
-| ZWD | 1 | 3 | 5、20、35 |
-| 电离层 | 10 | 30 | 6–15、21–30、36–45 |
-| 双频模糊度 | 20 | 20 | 46–65 |
-| 合计 | 35 | 65 | 每个历元 15 列，另外共享 20 列 |
-
-三个历元一共有 $`3\times10\times2\times2=120`$ 条原始观测。如果对流层和各星电离层都用随机游走，另外有 $`2\times(1+10)=22`$ 条约束。这个例子在加入先验前有 142 行和 65 列。行比列多并不能保证满秩。
-
-## 4.4.3 第二历元 G03 L1 的相位行
-
-令 $`\mathbf e_k^s=(\mathbf p_k^s-\mathbf p_k)/\rho_k^s`$ 为从接收机指向卫星的单位向量。几何距离对接收机坐标的偏导为 $`-(\mathbf e_k^s)^T`$。在一次线性化中固定映射函数等改正项，按 $`[\mathbf p,b,Z,I^s,B_{f,a}^s]`$ 的局部顺序写
+载波相位观测方程为
 
 ```math
-\begin{aligned}
-\mathbf H_P&=[-\mathbf e^T,\ 1,\ m,\ +\alpha_f,\ 0],\\
-\mathbf H_L&=[-\mathbf e^T,\ 1,\ m,\ -\alpha_f,\ 1].
-\end{aligned}
+L_{k,f}^s=
+\rho_k^s+
+b_k+
+m_k^sZ_k-
+\alpha_f I_k^s+
+B_f^s+
+\varepsilon_{L}
 ```
 
-假定卫星顺序为 G01 至 G10，模糊度按 G01 的 L1、L2，再 G02 的 L1、L2 排列。G03 的 L1 为参考频率，$`\alpha_1=1`$。
+其中采用一致的偏差基准，相关硬件偏差已经改正或吸收到相应参数中。
 
-| 第二秒 G03 L1 | 16–18 | 19 | 20 | 23 | 50 | 其他列 |
-|---|---|---|---|---|---|---|
-| 伪距设计行 | $`-\mathbf e^T`$ | 1 | $`m`$ | 1 | 0 | 0 |
-| 相位设计行 | $`-\mathbf e^T`$ | 1 | $`m`$ | −1 | 1 | 0 |
-
-到第三秒，位置列变成 31–33，电离层列变成 38。若载波连续，**模糊度仍填第 50 列**。这就是第 4.2 篇最后一列的两个 1 在真实 PPP 中的对应位置。
-
-## 4.4.4 由 EKF 时间更新得到相邻历元因子
-
-| 旧代码中的假设 | 因子图里怎么实现 |
+| 参数 | 含义 |
 |---|---|
-| 动态位置逐历元独立 | 每个历元单设位置，不加位置差约束 |
-| 钟差按白噪声估计 | 每个历元单设钟差，不强行连相邻钟差 |
-| ZWD 随机游走 | 增加 $`Z_{k+1}-Z_k`$ 的零均值约束 |
-| 逐星电离层随机游走 | 对同一颗星建立 $`I_{k+1}^s-I_k^s`$ 约束 |
-| 模糊度弧内常数 | 同一卫星、同一信号、同一连续弧段共享一个参数 |
+| $`\mathbf{p}_k`$ | 接收机三维位置 |
+| $`b_k`$ | 接收机钟差，单位为米 |
+| $`Z_k`$ | 天顶湿延迟 ZWD |
+| $`m_k^s`$ | 对流层湿映射函数 |
+| $`I_k^s`$ | 参考频率斜电离层延迟 |
+| $`\alpha_f`$ | 电离层频率转换系数 |
+| $`B_f^s`$ | 以米为单位的浮点模糊度参数 |
 
-以 ZWD 为例，若 $`q_Z`$ 是单位时间方差，单位为 $`\mathrm{m^2/s}`$，时间间隔为 $`\Delta t`$，对应代价是
+这些方程和传统 EKF PPP 完全一致。
 
-```math
-J_Z=\frac{(Z_{k+1}-Z_k)^2}{q_Z\Delta t}.
-```
+真正发生变化的是参数组织方式。
 
-观测函数 $`h=Z_{k+1}-Z_k`$ 的两列系数为 $`[-1,1]`$，伪观测为零，因此右端项为 $`0-(Z_{k+1}^{(0)}-Z_k^{(0)})`$。如果配置文件写的是 $`\mathrm{m}/\sqrt{\mathrm s}`$，要先平方再乘时间。数据间隔变成 5 秒时，方差也应随模型改变。
+## 5.2 EKF PPP 如何组织待估参数？
 
-## 4.4.5 三历元窗口的设计矩阵
+假设有 $`n`$ 颗卫星，双频观测。
 
-下图只画一颗卫星的一个信号。$`\mathbf u_k`$ 已含位置、钟差及大气参数。大气约束只读其中的 ZWD 和对应电离层。
-
-```mermaid
-flowchart TB
-    P1["P₁"] --- U1(("u₁"))
-    P2["P₂"] --- U2(("u₂"))
-    P3["P₃"] --- U3(("u₃"))
-    U1 --- D12["大气约束"] --- U2
-    U2 --- D23["大气约束"] --- U3
-    U1 --- L1["L₁"]
-    U2 --- L2["L₂"]
-    U3 --- L3["L₃"]
-    L1 --- B(("同一弧段 B"))
-    L2 --- B
-    L3 --- B
-```
-
-把所有卫星的伪距和相位分别堆成块。$`\mathbf A_k`$ 将相位行映射到相应模糊度列，$`\mathbf D`$ 从历元状态提取大气参数。省略先验行后，
+历元 $`k`$ 的待估参数为
 
 ```math
-\mathbf H=
+\mathbf{x}_k=
 \begin{bmatrix}
-\mathbf H_{P1}&0&0&0\\
-\mathbf H_{L1}&0&0&\mathbf A_1\\
-0&\mathbf H_{P2}&0&0\\
-0&\mathbf H_{L2}&0&\mathbf A_2\\
-0&0&\mathbf H_{P3}&0\\
-0&0&\mathbf H_{L3}&\mathbf A_3\\
--\mathbf D&\mathbf D&0&0\\
-0&-\mathbf D&\mathbf D&0
-\end{bmatrix}.
+\mathbf{p}_k\\
+b_k\\
+Z_k\\
+\mathbf{I}_k\\
+\mathbf{B}_k
+\end{bmatrix}
 ```
 
-这里的 $`\mathbf H_{Lk}`$ 已经去掉模糊度列。各块大量为零，可以稀疏存储。卫星集合发生变化时，前后选择矩阵要分别按卫星编号提取参数，不能直接假定两秒的第三颗星是同一颗。
-
-记 $`r_P=P-h_P`$、$`r_L=L-h_L`$。在观测独立、无其他约束的示例下，
+参数数量为
 
 ```math
-\begin{aligned}
-J_{\mathrm{PPP}}
-&=J_{\mathrm{prior}}
-+\sum_{k,s,f}\left(\frac{r_P^2}{\sigma_P^2}+\frac{r_L^2}{\sigma_L^2}\right)\\
-&\quad+\sum_k\frac{(Z_{k+1}-Z_k)^2}{q_Z\Delta t_k}
-+\sum_{k,s}\frac{(I_{k+1}^s-I_k^s)^2}{q_I^s\Delta t_k}.
-\end{aligned}
+3+1+1+n+2n=5+3n
 ```
 
-每一项只对有效观测或符合模型的历元对求和。若引入 RIM 或 GIM，先统一参考频率、映射和偏差基准，再增加 $`I_k^s-I_{\mathrm{ext},k}^s`$ 因子，并评估它和现有信息的相关性。
+假设有 10 颗卫星，就是 35 个参数。
 
-## 4.4.6 新星、周跳与相位信息的核对
+EKF 每个历元维护一个 35 维状态向量和一个 $`35\times35`$ 的协方差矩阵。
 
-1. **新卫星**。有载波时为新弧段分配新键。只有伪距时只加伪距因子，检查电离层等新参数是否可观。单条伪距同时引入一个完全自由的电离层未知量时，该行可能几乎不提供净位置约束。
-2. **周跳**。先判断连续性，再决定该相位读哪个键。若 G03 L1 第三秒需要重置，可增加第 66 列。前两秒仍使用第 50 列，其他卫星的列保持不变。
-3. **LLI 或疑似周跳**。可比较保持连续与新开弧段两个模型。新模型多了自由度，单看残差下降会偏向开新弧段，需要结合噪声、自由度、检验或独立运动信息。
-4. **载波加 TDCP**。第 4.2 篇相减只是用来理解位移。若已经使用原始相位，又独立加入由相同数据生成的 TDCP，会重复计算信息。应采用一致的观测变换或建模相关性。
+## 5.3 FGO PPP 如何组织待估参数？
 
-在位置和钟差逐历元独立、模糊度分弧、且移除大气历元间约束的情况下，模型的跨历元联系只可能来自其他先验或观测。没有这些信息时，问题按历元解耦。第 4.5 篇通过 IMU 引入历元间联系。
+假设使用三个历元的滑动窗口，并且这三个历元卫星连续跟踪，没有周跳。
+
+我们将每个历元独立变化的参数定义为
+
+```math
+\mathbf{u}_k=
+\begin{bmatrix}
+\mathbf{p}_k\\
+b_k\\
+Z_k\\
+\mathbf{I}_k
+\end{bmatrix}
+```
+
+由于模糊度在连续弧段中保持不变，因此可以只设置一组模糊度参数。
+
+```math
+\boxed{
+\mathbf{X}=
+\begin{bmatrix}
+\mathbf{u}_1\\
+\mathbf{u}_2\\
+\mathbf{u}_3\\
+\mathbf{B}
+\end{bmatrix}
+}
+```
+
+仍然假设有 10 颗双频卫星。
+
+| 参数 | EKF | 三历元 FGO |
+|---|---:|---:|
+| 位置 | 3 | 9 |
+| 钟差 | 1 | 3 |
+| ZWD | 1 | 3 |
+| 电离层 | 10 | 30 |
+| 模糊度 | 20 | 20 |
+| **总计** | **35** | **65** |
+
+这就是 FGO 的一个重要特点。
+
+**哪些参数需要每个历元单独估计，哪些参数可以跨历元共享，由你根据物理模型决定。**
+
+## 5.4 PPP 需要建立哪些 Factor？
+
+### Factor 1：伪距因子 Pseudorange Factor
+
+```math
+r_{P,k,f}^s=
+P_{k,f}^s-
+\left(
+\rho_k^s+b_k+m_k^sZ_k+\alpha_fI_k^s
+\right)
+```
+
+对应权重为
+
+```math
+w_{P,k,f}^s=\frac{1}{(\sigma_{P,k,f}^s)^2}
+```
+
+假设参数顺序为
+
+```math
+[\mathbf{p},b,Z,I,B]
+```
+
+那么观测函数的 Jacobian 为
+
+```math
+\mathbf{H}_P=
+\begin{bmatrix}
+-(\mathbf{e}^s)^T&1&m^s&\alpha_f&0
+\end{bmatrix}
+```
+
+其中 $`\mathbf{e}^s`$ 为接收机指向卫星的单位向量。
+
+### Factor 2：载波相位因子 Carrier Phase Factor
+
+```math
+r_{L,k,f}^s=
+L_{k,f}^s-
+\left(
+\rho_k^s+b_k+m_k^sZ_k-\alpha_fI_k^s+B_f^s
+\right)
+```
+
+对应 Jacobian 为
+
+```math
+\mathbf{H}_L=
+\begin{bmatrix}
+-(\mathbf{e}^s)^T&1&m^s&-\alpha_f&1
+\end{bmatrix}
+```
+
+你应该非常熟悉这两个设计矩阵。
+
+它们和 EKF 中 PPP 观测更新使用的设计矩阵是一致的。
+
+### Factor 3：对流层因子 Troposphere Factor
+
+在 EKF PPP 中，我们通常将 ZWD 设置为 Random Walk。
+
+```math
+Z_{k+1}=Z_k+w_Z
+```
+
+```math
+w_Z\sim N(0,q_Z\Delta t)
+```
+
+在 EKF 中，它体现在时间更新的过程噪声矩阵 $`\mathbf{Q}`$ 中。
+
+在 FGO 中，我们直接把它写成一条伪观测方程。
+
+```math
+0=Z_{k+1}-Z_k+\varepsilon_Z
+```
+
+残差为
+
+```math
+r_Z=Z_{k+1}-Z_k
+```
+
+权重为
+
+```math
+w_Z=\frac{1}{q_Z\Delta t}
+```
+
+对应的设计矩阵为
+
+```math
+\mathbf{H}_Z=
+\begin{bmatrix}
+-1&1
+\end{bmatrix}
+```
+
+这一点非常关键。
+
+**EKF 中的过程噪声 Q，在 FGO 中可以通过带有对应协方差的历元间约束因子体现。**
+
+### Factor 4：电离层因子 Ionosphere Factor
+
+同样，如果电离层采用随机游走模型，
+
+```math
+I_{k+1}^s=I_k^s+w_I
+```
+
+那么可以建立
+
+```math
+r_I^s=I_{k+1}^s-I_k^s
+```
+
+对应的权重为
+
+```math
+w_I^s=\frac{1}{q_I^s\Delta t}
+```
+
+如果你有外部电离层产品，例如自己建立的 RIM 或者 GIM，还可以额外增加一个电离层先验因子。
+
+```math
+r_{I,prior}^s=
+I_{k}^s-I_{RIM,k}^s
+```
+
+根据外部电离层产品的精度进行定权，使用前需要统一偏差基准，并考虑相关性。
+
+### Factor 5：模糊度约束 Ambiguity Factor
+
+这里有两种常见的实现方式。
+
+**方法一，共享模糊度参数。**
+
+没有发生周跳时，
+
+```math
+B_1^s=B_2^s=B_3^s=B^s
+```
+
+因此直接使用同一个模糊度节点。
+
+这种情况下不需要额外增加模糊度连续性因子。
+
+**方法二，每个历元设置独立模糊度参数。**
+
+然后增加约束方程
+
+```math
+r_B=B_{k+1}^s-B_k^s
+```
+
+赋予一个非常小的方差或使用严格等式约束。
+
+对于理想的常数模糊度模型，我更建议初学时采用第一种方法，参数数量更少，也更容易理解。
 
 ---
 
-[第 4 章 因子图优化（FGO）](FGO-Home) · [上一篇 4.3](FGO-03-Factors-and-Equations) · [下一篇 4.5 一维运动约束与 PPP/IMU](FGO-05-PPP-IMU-Example)
+## 5.5 完整的 PPP 因子图是什么样子？
+
+下面为了方便展示，将每个历元的位置、钟差等合并成一个节点，并用一组载波和伪距因子代表多颗卫星的观测。
+
+```mermaid
+flowchart TB
+    P1["伪距因子 P₁"] --- X1(("位置钟差 1"))
+    P2["伪距因子 P₂"] --- X2(("位置钟差 2"))
+    P3["伪距因子 P₃"] --- X3(("位置钟差 3"))
+
+    X1 --- L1["载波因子 L₁"]
+    X2 --- L2["载波因子 L₂"]
+    X3 --- L3["载波因子 L₃"]
+
+    L1 --- B(("共享模糊度 B"))
+    L2 --- B
+    L3 --- B
+
+    P1 --- A1(("ZWD及电离层 1"))
+    P2 --- A2(("ZWD及电离层 2"))
+    P3 --- A3(("ZWD及电离层 3"))
+
+    L1 --- A1
+    L2 --- A2
+    L3 --- A3
+
+    A1 --- R1["随机游走约束"] --- A2
+    A2 --- R2["随机游走约束"] --- A3
+
+    style B fill:#fce8bd,stroke:#bc811b,color:#333
+```
+
+注意观察，即使我们没有给车辆位置增加任何运动模型，三个历元的位置依然可以通过以下参数间接联系起来。
+
+- 连续弧段的模糊度。
+- 对流层随机游走约束。
+- 电离层随机游走约束。
+
+这也是为什么纯 PPP 可以进行多历元联合优化。
+
+## 5.6 PPP-FGO 的完整目标函数
+
+将前面的所有因子放在一起。
+
+```math
+\boxed{
+\begin{aligned}
+J_{PPP}=&
+\underbrace{\|\mathbf{r}_{prior}\|_{\mathbf{R}_{prior}}^2}_{\text{先验信息}}\\
+&+\underbrace{
+\sum_{k,s,f}
+\frac{(r_{P,k,f}^s)^2}{(\sigma_{P,k,f}^s)^2}
+}_{\text{伪距观测}}\\
+&+\underbrace{
+\sum_{k,s,f}
+\frac{(r_{L,k,f}^s)^2}{(\sigma_{L,k,f}^s)^2}
+}_{\text{载波观测}}\\
+&+\underbrace{
+\sum_k\frac{(Z_{k+1}-Z_k)^2}{q_Z\Delta t}
+}_{\text{对流层约束}}\\
+&+\underbrace{
+\sum_{k,s}
+\frac{(I_{k+1}^s-I_k^s)^2}{q_I^s\Delta t}
+}_{\text{电离层约束}}
+\end{aligned}
+}
+```
+
+最后求解
+
+```math
+\hat{\mathbf{X}}=\arg\min_{\mathbf{X}}J_{PPP}
+```
+
+这就是一个基本的非组合 PPP-FGO 数学模型。实际 PPP 还需要根据产品、星座和接收机特性处理 ISB、IFB、硬件偏差及参数秩亏等问题。[³](https://www.mdpi.com/1424-8220/23/21/8874) [⁴](https://arxiv.org/abs/2306.13268)
+
+---
+
+# 6. PPP-FGO 最终的设计矩阵到底长什么样？
+
+我觉得这一部分对于你来说，可能比看几十篇 FGO 文章都有帮助。
+
+因为你已经非常熟悉 PPP 的设计矩阵。
+
+假设只有三个历元，待估参数为
+
+```math
+\delta\mathbf{X}=
+\begin{bmatrix}
+\delta\mathbf{u}_1\\
+\delta\mathbf{u}_2\\
+\delta\mathbf{u}_3\\
+\delta\mathbf{B}
+\end{bmatrix}
+```
+
+整个设计矩阵可以写成
+
+```math
+\boxed{
+\mathbf{H}_{FGO}=
+\begin{bmatrix}
+\mathbf{H}_{P1}&0&0&0\\
+\mathbf{H}_{L1}&0&0&\mathbf{A}_1\\
+0&\mathbf{H}_{P2}&0&0\\
+0&\mathbf{H}_{L2}&0&\mathbf{A}_2\\
+0&0&\mathbf{H}_{P3}&0\\
+0&0&\mathbf{H}_{L3}&\mathbf{A}_3\\
+-\mathbf{D}&\mathbf{D}&0&0\\
+0&-\mathbf{D}&\mathbf{D}&0
+\end{bmatrix}
+}
+```
+
+这里暂时省略先验因子的行。
+
+其中
+
+- $`\mathbf{H}_{Pk}`$ 为历元 $`k`$ 的伪距设计矩阵。
+- $`\mathbf{H}_{Lk}`$ 为历元 $`k`$ 的载波设计矩阵中除模糊度外的部分。
+- $`\mathbf{A}_k`$ 为载波观测对应的模糊度系数矩阵。
+- $`\mathbf{D}`$ 用于提取需要进行随机游走约束的 ZWD 和电离层参数。
+
+你可以仔细观察这个矩阵，有两个非常重要的特点。
+
+### 特点一，大部分元素都是零
+
+因为第一个历元的 GNSS 观测通常只直接涉及第一个历元的状态。
+
+这就是 Sparse Matrix（稀疏矩阵）。
+
+FGO 能够高效处理大量历元的重要原因之一，就是可以利用这种稀疏性进行 Cholesky 分解、QR 分解和变量消元。
+
+### 特点二，不同历元之间存在公共参数或者约束
+
+例如右侧的模糊度矩阵
+
+```math
+\begin{bmatrix}
+\mathbf{A}_1\\
+\mathbf{A}_2\\
+\mathbf{A}_3
+\end{bmatrix}
+```
+
+以及下方的随机游走约束
+
+```math
+\begin{bmatrix}
+-\mathbf{D}&\mathbf{D}&0\\
+0&-\mathbf{D}&\mathbf{D}
+\end{bmatrix}
+```
+
+正是这些非零元素，让不同历元之间产生联系。
+
+如果去掉所有跨历元约束和共享参数，那么即使将 100 个历元放进 FGO，也只相当于同时做了 100 次独立 LS。
+
+**FGO 能够利用历史信息的根本原因，是不同历元之间存在数学上的联系。**
+
+---
+
+[上一篇 4.3](FGO-03-Factors-and-Equations) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.5](FGO-05-PPP-IMU-Example)
