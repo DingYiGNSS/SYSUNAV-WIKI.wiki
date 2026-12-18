@@ -164,12 +164,59 @@
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-and-Development">软件与开发</a></summary>
 <a name="sidebar-software-and-development"></a>
 <ol>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code">VS Code 调试 IonoLib 与 AI 辅助开发</a></summary>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code#dev-code-1">1.1 IonoLib 启动命令与工作目录</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code#dev-code-2">1.2 工程与编译环境</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code#dev-code-3">1.3 构建任务与调试配置</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code#dev-code-4">1.4 从 main 到卫星筛选</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code#dev-code-5">1.5 Linux 与远程调试</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code#dev-code-6">1.6 VS Code 中的 Codex 与 ChatGPT</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-VS-Code#dev-code-7">1.7 Source Control 分支合并</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio">Visual Studio 里的 IonoLib 工程</a></summary>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio#dev-vs-1">2.1 解决方案与三个项目</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio#dev-vs-2">2.2 LIB 和 EXE 项目的创建</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio#dev-vs-3">2.3 头文件、库目录和库名</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio#dev-vs-4">2.4 静态库、导入库与 DLL</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio#dev-vs-5">2.5 项目宏与最终输出路径</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio#dev-vs-6">2.6 F5 启动配置</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Visual-Studio#dev-vs-7">2.7 Visual Studio 分支合并</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions">Git Extensions 分支合并与 KDiff3</a></summary>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions#dev-git-1">3.1 工作区、暂存区与提交</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions#dev-git-2">3.2 master 与 origin/master</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions#dev-git-3">3.3 A 和 B 修改同一行的复现</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions#dev-git-4">3.4 KDiff3 的 A、B、C 与分支对应</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions#dev-git-5">3.5 三种筛选条件的输出对照</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions#dev-git-6">3.6 完成合并、回到主分支与推送</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-Git-Extensions#dev-git-7">3.7 合并错误的恢复</a>
+</p>
+</details>
+</li>
+</ol>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Software-and-Development#software-existing-notes">已有工程与数据处理笔记</a></summary>
+<ul>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Positioning-Engine-Configuration">YorkUPPP、Jaqen 与 SYSUNav 配置和排错</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Processing-Tools">Ginan、NET_DIFF、Inertial Explorer 与 RTKLIB</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/IonoLib-Architecture">IonoLib 代码结构与开发记录</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Build-and-Collaboration">工程构建与协作</a></li>
 <li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Batch-Processing-and-Evaluation">批处理、坐标转换与结果评估</a></li>
-</ol>
+</ul>
+</details>
 </details>
 
 <details open>
