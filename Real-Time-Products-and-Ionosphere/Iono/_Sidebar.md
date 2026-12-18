@@ -83,7 +83,8 @@
 <p>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Ionosphere-Constraints-and-Estimation">2.1 PPP-IC 电离层约束定位</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/M-GIM-CCL-and-VTEC">2.2 M_GIM 的 CCL 与 VTEC 建图</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-AR-and-STEC-Estimation">2.3 PPP-AR 与 STEC 提取</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/PPP-AR-and-STEC-Estimation">2.3 PPP-AR 与 STEC 提取</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/VTEC-Mapping-SH-nonSH-and-POLY">2.4 VTEC 建图（SH、nonSH 与 POLY）</a>
 </p>
 </details>
 </li>

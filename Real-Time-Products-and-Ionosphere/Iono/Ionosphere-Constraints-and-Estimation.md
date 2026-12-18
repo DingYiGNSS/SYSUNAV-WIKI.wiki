@@ -1,10 +1,10 @@
 # 1　PPP-IC 电离层约束精密单点定位
 
-[实时产品与电离层](Real-Time-Products-and-Ionosphere) · **1　PPP-IC** · [2　M_GIM 与 CCL](M-GIM-CCL-and-VTEC) · [3　PPP-AR 与 STEC](PPP-AR-and-STEC-Estimation)
+[实时产品与电离层](Real-Time-Products-and-Ionosphere) · **2.1 PPP-IC 电离层约束定位** · [2.2 M_GIM 的 CCL 与 VTEC 建图](M-GIM-CCL-and-VTEC) · [2.3 PPP-AR 与 STEC 提取](PPP-AR-and-STEC-Estimation) · [2.4 VTEC 建图（SH、nonSH 与 POLY）](VTEC-Mapping-SH-nonSH-and-POLY)
 
 我从电离层图给出的格点垂直总电子含量（VTEC）出发。PPP 状态里对应的是接收机到卫星的斜向延迟，所以先把 VTEC 映射到视线方向，再把延迟写成带权伪观测。这就是这里的 PPP-IC（Ionosphere-Constrained PPP，也写作 IC-PPP）。
 
-我在三篇里沿用同一组 GPS L1/L2 算例，分别记录地图约束、码相位组合和固定模糊度解。三种方法的差别从电离层信息的来源和待估量的定义看得最清楚。
+我在前 3 篇里沿用同一组 GPS L1/L2 算例，分别记录地图约束、码相位组合和固定模糊度解。三种方法的差别从电离层信息的来源和待估量的定义看得最清楚。
 
 | 方法 | 输入 → 输出 | 主要限制 |
 | --- | --- | --- |

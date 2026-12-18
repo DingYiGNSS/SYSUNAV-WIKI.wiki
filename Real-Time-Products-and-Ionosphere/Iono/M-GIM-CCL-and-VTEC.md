@@ -1,6 +1,6 @@
 # 2　M_GIM 中的 CCL、DCB 与 VTEC 联合估计
 
-[实时产品与电离层](Real-Time-Products-and-Ionosphere) · [1　PPP-IC](Ionosphere-Constraints-and-Estimation) · **2　M_GIM 与 CCL** · [3　PPP-AR 与 STEC](PPP-AR-and-STEC-Estimation)
+[实时产品与电离层](Real-Time-Products-and-Ionosphere) · [2.1 PPP-IC 电离层约束定位](Ionosphere-Constraints-and-Estimation) · **2.2 M_GIM 的 CCL 与 VTEC 建图** · [2.3 PPP-AR 与 STEC 提取](PPP-AR-and-STEC-Estimation) · [2.4 VTEC 建图（SH、nonSH 与 POLY）](VTEC-Mapping-SH-nonSH-and-POLY)
 
 我从连续弧段的两类观测出发。载波相位能精确反映电离层的变化，弧起点仍带有未知模糊度。伪距给出绝对水平，但会受到码噪声和多路径影响。CCL（Carrier-to-Code Leveling，载波相位对码定准）用弧内码观测估计偏移，再用相位追踪逐历元变化。偏移若仍含码硬件偏差，建图时要估计或校正 DCB。
 
@@ -138,7 +138,7 @@ V_h(\theta,\ell)=\sum_{k=0}^{K}\sum_{m=0}^{\min(k,M)}
 \left[A_{km,h}\cos(m\ell)+B_{km,h}\sin(m\ell)\right].
 ```
 
-这里 $`\theta`$ 为余纬，$`\ell`$ 为模型经度。若输入纬度，应使用对应的正弦表达。$`m=0`$ 不保留正弦列。区域 nonSH 模型须使用相应区域坐标、非整数次数及归一化约定，不可把全球整数次函数直接替入。下式统计的是截图中的三角截断列布局，设 $`0\le M\le K`$，
+这里 $`\theta`$ 为余纬，$`\ell`$ 为模型经度。若输入纬度，应使用对应的正弦表达。$`m=0`$ 不保留正弦列。区域 nonSH 模型的纬度输入、截断和归一化以所用版本为准。公开版出图函数的 SH 与 nonSH 分支都调用整数次数的勒让德函数，区别见 [2.4 的模型对照](VTEC-Mapping-SH-nonSH-and-POLY#vtec-nonsh)。下式统计的是截图中的三角截断列布局，设 $`0\le M\le K`$，
 
 ```math
 p_c=\sum_{k=0}^K[1+2\min(k,M)]

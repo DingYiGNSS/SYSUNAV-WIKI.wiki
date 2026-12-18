@@ -1,6 +1,6 @@
 # 3　PPP-AR 模糊度固定与斜向电离层提取
 
-[实时产品与电离层](Real-Time-Products-and-Ionosphere) · [1　PPP-IC](Ionosphere-Constraints-and-Estimation) · [2　M_GIM 与 CCL](M-GIM-CCL-and-VTEC) · **3　PPP-AR 与 STEC**
+[实时产品与电离层](Real-Time-Products-and-Ionosphere) · [2.1 PPP-IC 电离层约束定位](Ionosphere-Constraints-and-Estimation) · [2.2 M_GIM 的 CCL 与 VTEC 建图](M-GIM-CCL-and-VTEC) · **2.3 PPP-AR 与 STEC 提取** · [2.4 VTEC 建图（SH、nonSH 与 POLY）](VTEC-Mapping-SH-nonSH-and-POLY)
 
 CCL 用弧内码观测给相位定准。非差非组合 PPP 则把位置、钟差、对流层、电离层和模糊度放进同一个估计系统。PPP-AR（Precise Point Positioning with Ambiguity Resolution）在此基础上恢复可估的整数模糊度，验证候选，再把固定信息传回电离层等实数状态。
 
@@ -280,3 +280,5 @@ I_1=\frac{L_1-L_2-\lambda_1N_1+\lambda_2N_2-(\delta h_1-\delta h_2)}
 - [IGS PPP-AR 工作组](https://www.igs.org/wg/ppp-ar/)与 [CODE 固定钟及相位偏差产品](https://doi.org/10.1007/s00190-021-01521-9)，核对不同产品的钟和偏差一致性。
 - [非组合三频解耦钟用户模型](https://doi.org/10.1007/s00190-021-01510-y)及 [LAMBDA 数值算例](AR-LAMBDA-Example#chapter-08)。
 - [返回第 1 篇，检查地图如何成为 PPP 伪观测](Ionosphere-Constraints-and-Estimation) · [返回第 2 篇，检查 VTEC 与 DCB 联合求解](M-GIM-CCL-and-VTEC)
+
+[下一篇 · 2.4 VTEC 建图（SH、nonSH 与 POLY）](VTEC-Mapping-SH-nonSH-and-POLY)
