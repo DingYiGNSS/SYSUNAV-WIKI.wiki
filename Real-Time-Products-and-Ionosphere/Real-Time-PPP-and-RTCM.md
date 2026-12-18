@@ -205,7 +205,7 @@ IGS-SSR v1.00 用 RTCM 外层消息 `4076`，内部还要读取版本与 IGS 消
 
 **不能把 GPS 的 IODE 与 IOD SSR 直接比较。** 例如 G07 的 IODE 为 42，SSR 轨道指定的 GNSS IOD 为 42，轨道和钟差的 IOD SSR 都为 6。这组编号是相容的。基础钟差消息通常通过配套轨道关联到广播星历，不能单凭卫星号自行选最新版钟参数。
 
-在 [IGS-SSR v1.00](https://files.igs.org/pub/data/format/igs_ssr_v1.pdf) 中，`IDF007` 是 4 bit 的 IOD SSR，`IDF012` 是按星座解释的 8 bit GNSS IOD。例如 Galileo 使用 I/NAV 的 IODnav 低 8 位，北斗按该规范用 $`\operatorname{mod}(t_{oe}/720,240)`$，其中 $`t_{oe}`$ 以秒计。以上规则只针对该版 IGS-SSR，不能直接套用到 RTCM-SSR、HAS 或 PPP-B2b。编号会回绕，必须同时核验星历时间和健康状态。
+在 [IGS-SSR v1.00](https://files.igs.org/pub/data/format/igs_ssr_v1.pdf) 中，`IDF007` 是 4 bit 的 IOD SSR，`IDF012` 是按星座解释的 8 bit GNSS IOD。例如 Galileo 使用 I/NAV 的 IODnav 低 8 位，北斗按该规范用 $`\mathrm{mod}(t_{oe}/720,240)`$，其中 $`t_{oe}`$ 以秒计。以上规则只针对该版 IGS-SSR，不能直接套用到 RTCM-SSR、HAS 或 PPP-B2b。编号会回绕，必须同时核验星历时间和健康状态。
 
 ### 5.2 星历切换时为什么要保留旧版本
 
