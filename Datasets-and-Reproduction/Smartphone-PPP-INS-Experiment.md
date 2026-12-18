@@ -1,6 +1,6 @@
 # 手机 PPP/INS 对照实验
 
-[返回数据集与实验复现](Datasets-and-Reproduction) · [GNSS 中断与航位推算](GNSS-Outages-and-Dead-Reckoning)
+[返回数据集与实验复现](Datasets-and-Reproduction) · [断星 A、B 实测对照](GNSS-INS-Integration#tests)
 
 我用 1130track3k 原稿整理手机 PPP、MI8 惯导与 Xsens 惯导的对照配置。该批次采用 GIM2 非组合模型，九组由三个 GNSS 模式和三种 IMU 条件交叉组成。
 

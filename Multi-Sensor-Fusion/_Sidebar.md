@@ -97,10 +97,66 @@
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Multi-Sensor-Fusion">多传感器融合</a></summary>
 <a name="sidebar-multi-sensor-fusion"></a>
 <ol>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/IMU-Frames-Mechanization-and-Lever-Arm">IMU 坐标系、机械编排与杆臂</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration">GNSS/INS 松组合与 RTK、PPP 紧组合</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Outages-and-Dead-Reckoning">GNSS 中断与航位推算</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Lidar-FAST-LIVO2-RTK">相机、激光雷达与 FAST-LIVO2-RTK</a></li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/IMU-Frames-Mechanization-and-Lever-Arm">坐标系与 IMU 航位推算</a></summary>
+<a name="fusion-1-chapters"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/IMU-Frames-Mechanization-and-Lever-Arm#frames">1.1 坐标系</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/IMU-Frames-Mechanization-and-Lever-Arm#imu">1.2 IMU 测量、对准与机械编排</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/IMU-Frames-Mechanization-and-Lever-Arm#turn">1.2.9 匀速右转算例</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/IMU-Frames-Mechanization-and-Lever-Arm#drift">1.2.10 航位推算误差增长</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration">GNSS 与 IMU 组合导航</a></summary>
+<a name="fusion-2-chapters"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#sync">2.1 时间同步与杆臂</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#error">2.2 误差状态与协方差传播</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#lc">2.3 GNSS/INS 松组合</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#ppptc">2.4 PPP/IMU 紧组合</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#rtktc">2.5 RTK/IMU 紧组合与 PPP/RTK 混合解</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#feedback">2.6 EKF 更新与反馈</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#tests">2.7 手机车载实验</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Projection-and-Visual-Constraints">相机</a></summary>
+<a name="fusion-3-chapters"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Projection-and-Visual-Constraints#camera-projection">3.1 相机坐标与像素投影</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Projection-and-Visual-Constraints#camera-parallax">3.2 由平移视差估计深度</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/LiDAR-Deskew-and-Point-to-Plane">激光雷达</a></summary>
+<a name="fusion-4-chapters"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/LiDAR-Deskew-and-Point-to-Plane#lidar-deskew">4.1 帧内运动与点云去畸变</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/LiDAR-Deskew-and-Point-to-Plane#lidar-plane">4.2 点到平面残差与可观方向</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Lidar-FAST-LIVO2-RTK">FAST-LIO2 与 RTK</a></summary>
+<a name="fusion-5-chapters"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Lidar-FAST-LIVO2-RTK#lio-odometry">5.1 点云配准与局部里程计</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Lidar-FAST-LIVO2-RTK#lio-alignment">5.2 局部轨迹到固定 ENU 的对齐</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Lidar-FAST-LIVO2-RTK#lio-rtk">5.3 初始对齐与持续 RTK 位置约束</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Lidar-FAST-LIVO2-RTK#lio-variants">5.4 FAST-LIO2、FAST-LIVO2 与 RTK 的观测分工</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Camera-Lidar-FAST-LIVO2-RTK#lio-tests">5.5 同一段小车数据的对照</a>
+</p>
+</details>
+</li>
 </ol>
 </details>
 
