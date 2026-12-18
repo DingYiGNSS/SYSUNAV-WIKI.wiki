@@ -1,6 +1,6 @@
 # 2 GNSS 与 IMU 组合导航
 
-[多传感器融合](Multi-Sensor-Fusion) · [上一章 1 坐标系与 IMU 航位推算](IMU-Frames-Mechanization-and-Lever-Arm) · [下一章 3 相机](Camera-Projection-and-Visual-Constraints)
+[多传感器融合](Multi-Sensor-Fusion) · [上一章 1 坐标系与 IMU 航位推算](IMU-Frames-Mechanization-and-Lever-Arm) · [下一节 2.8 TDCP 在 PPP 与 PPP/IMU 中的应用](TDCP-PPP-IMU)
 
 <a name="ms2"></a>
 
@@ -13,6 +13,7 @@
 - [2.5 RTK/IMU 紧组合与 PPP/RTK 混合解](#rtktc)
 - [2.6 EKF 更新与反馈](#feedback)
 - [2.7 手机车载实验](#tests)
+- [2.8 TDCP 在 PPP 与 PPP/IMU 中的应用](TDCP-PPP-IMU)
 
 从论文式（2.38）中的 $`P_{\rm IMU}`$ 和 $`L_{\rm IMU}`$ 算起。IMU 给出角速度和比力，据此传播接收机状态，再由 GNSS 观测模型构造伪距与载波相位的预测值。
 
@@ -490,4 +491,4 @@ OneNote 的 `1130track3k` 调试记录还提到跳过处理序号 915–925，�
 
 ---
 
-[多传感器融合](Multi-Sensor-Fusion) · [上一章 1 坐标系与 IMU 航位推算](IMU-Frames-Mechanization-and-Lever-Arm) · [下一章 3 相机](Camera-Projection-and-Visual-Constraints) · [资料与公式索引](Multi-Sensor-Fusion#fusion-references)
+[多传感器融合](Multi-Sensor-Fusion) · [上一章 1 坐标系与 IMU 航位推算](IMU-Frames-Mechanization-and-Lever-Arm) · [下一节 2.8 TDCP 在 PPP 与 PPP/IMU 中的应用](TDCP-PPP-IMU) · [资料与公式索引](Multi-Sensor-Fusion#fusion-references)

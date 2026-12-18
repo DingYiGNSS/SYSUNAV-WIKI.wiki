@@ -1,6 +1,6 @@
 # 3 相机
 
-[多传感器融合](Multi-Sensor-Fusion) · [上一章 2 GNSS 与 IMU 组合导航](GNSS-INS-Integration) · [下一章 4 激光雷达](LiDAR-Deskew-and-Point-to-Plane)
+[多传感器融合](Multi-Sensor-Fusion) · [上一节 2.8 TDCP 在 PPP 与 PPP/IMU 中的应用](TDCP-PPP-IMU) · [下一章 4 激光雷达](LiDAR-Deskew-and-Point-to-Plane)
 
 <a name="ms3"></a>
 
@@ -52,4 +52,4 @@ u=f_xX/Z+c_x,\qquad v=f_yY/Z+c_y,\qquad Z>0.
 
 ---
 
-[多传感器融合](Multi-Sensor-Fusion) · [上一章 2 GNSS 与 IMU 组合导航](GNSS-INS-Integration) · [下一章 4 激光雷达](LiDAR-Deskew-and-Point-to-Plane) · [资料与公式索引](Multi-Sensor-Fusion#fusion-references)
+[多传感器融合](Multi-Sensor-Fusion) · [上一节 2.8 TDCP 在 PPP 与 PPP/IMU 中的应用](TDCP-PPP-IMU) · [下一章 4 激光雷达](LiDAR-Deskew-and-Point-to-Plane) · [资料与公式索引](Multi-Sensor-Fusion#fusion-references)

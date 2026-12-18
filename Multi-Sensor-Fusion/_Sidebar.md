@@ -122,7 +122,8 @@
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#ppptc">2.4 PPP/IMU 紧组合</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#rtktc">2.5 RTK/IMU 紧组合与 PPP/RTK 混合解</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#feedback">2.6 EKF 更新与反馈</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#tests">2.7 手机车载实验</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-INS-Integration#tests">2.7 手机车载实验</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/TDCP-PPP-IMU">2.8 TDCP 在 PPP 与 PPP/IMU 中的应用</a>
 </p>
 </details>
 </li>

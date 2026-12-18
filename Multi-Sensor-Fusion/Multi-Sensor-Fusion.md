@@ -27,6 +27,7 @@ York 手机车载实验可对照两类路段的结果。同样是把手机 IMU �
    - <a name="rtktc"></a>[2.5 RTK/IMU 紧组合与 PPP/RTK 混合解](GNSS-INS-Integration#rtktc)
    - <a name="feedback"></a>[2.6 EKF 更新与反馈](GNSS-INS-Integration#feedback)
    - <a name="tests"></a>[2.7 手机车载实验](GNSS-INS-Integration#tests)
+   - <a name="tdcp-ppp-imu"></a>[2.8 TDCP 在 PPP 与 PPP/IMU 中的应用](TDCP-PPP-IMU)
 3. <a name="ms3"></a>[相机](Camera-Projection-and-Visual-Constraints)
    - <a name="camera-projection"></a>[3.1 相机坐标与像素投影](Camera-Projection-and-Visual-Constraints#camera-projection)
    - <a name="camera-parallax"></a>[3.2 由平移视差估计深度](Camera-Projection-and-Visual-Constraints#camera-parallax)
