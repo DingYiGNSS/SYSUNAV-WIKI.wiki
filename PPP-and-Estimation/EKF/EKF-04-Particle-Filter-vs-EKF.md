@@ -228,3 +228,5 @@ for label, result in [("grid", ref), ("PF", est)]:
 - [Särkkä 与 Svensson · Bayesian Filtering and Smoothing](https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf)，贝叶斯递推、非线性滤波和粒子近似。
 - [Elfring 等 · Particle Filters: A Hands-On Tutorial](https://pmc.ncbi.nlm.nih.gov/articles/PMC7826670/)，提议分布、重采样与样本贫化。
 - 原始提纲来自 OneNote「粒子滤波」。走廊测距及数值对照为教学构造，未使用实测定位数据。
+
+[下一章 · 因子图优化（FGO）](FGO-Home)

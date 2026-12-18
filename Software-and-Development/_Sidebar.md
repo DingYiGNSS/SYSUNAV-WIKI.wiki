@@ -33,20 +33,36 @@
 </li>
 <li>
 <details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-Home">因子图优化（FGO）</a></summary>
+<a name="sidebar-fgo-chapters"></a>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-01-LS-SLS-EKF">4.1 从 LS、SLS 和 EKF 到 FGO</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-02-Two-Epoch-PPP">4.2 两历元 PPP 联合平差</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-03-Factors-and-Equations">4.3 从因子图到法方程</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-04-Uncombined-PPP">4.4 非差非组合 PPP 因子图</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-05-PPP-IMU-Example">4.5 一维运动约束与 PPP/IMU</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-06-IMU-Preintegration">4.6 IMU 预积分与紧组合</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-07-Sliding-Window">4.7 滑动窗口与边缘化</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-08-Implementation">4.8 代码复现与实验设计</a>
+</p>
+</details>
+</li>
+<li>
+<details>
 <summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR">GNSS 模糊度固定与 LAMBDA</a></summary>
 <a name="ar-chapters"></a>
 <p>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-01">4.1 模糊度固定的基本原理与经典方法</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-02">4.2 ILS 整数搜索与搜索范围确定</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-03">4.3 条件估计与加权平方距离的严格推导</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-04">4.4 逐层搜索、剪枝与搜索顺序</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-05">4.5 LAMBDA 整数去相关的数学原理</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-06">4.6 LDL 分解与高维条件距离的数学基础</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-07">4.7 Z 矩阵的构造：Integer Gauss 与 Permutation</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Example#chapter-08">4.8 LAMBDA 完整数值算例：Reduction 到 Search</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-09">4.9 模糊度检验：Ratio、GLR 与 VSD</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-10">4.10 PAR、BIE 与固定后位置更新</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-RTKLIB#chapter-11">4.11 RTKLIB 源码学习与参考资料</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-01">5.1 模糊度固定的基本原理与经典方法</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Integer-Estimation#chapter-02">5.2 ILS 整数搜索与搜索范围确定</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-03">5.3 条件估计与加权平方距离的严格推导</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Conditional-Search#chapter-04">5.4 逐层搜索、剪枝与搜索顺序</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-05">5.5 LAMBDA 整数去相关的数学原理</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-06">5.6 LDL 分解与高维条件距离的数学基础</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Reduction#chapter-07">5.7 Z 矩阵的构造：Integer Gauss 与 Permutation</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-LAMBDA-Example#chapter-08">5.8 LAMBDA 完整数值算例：Reduction 到 Search</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-09">5.9 模糊度检验：Ratio、GLR 与 VSD</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-Validation#chapter-10">5.10 PAR、BIE 与固定后位置更新</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/AR-RTKLIB#chapter-11">5.11 RTKLIB 源码学习与参考资料</a>
 </p>
 </details>
 </li>
