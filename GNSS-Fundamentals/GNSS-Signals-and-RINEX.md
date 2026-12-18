@@ -2,7 +2,7 @@
 
 [返回 GNSS 定位基础](GNSS-Fundamentals#user-content-sidebar-gnss-fundamentals) · 2026-12-17 修订 · 观测码按 RINEX 4.02 编排，兼顾 3.05 与早期北斗数据
 
-我读一条观测时，先用观测历元和卫星号查发射卫星，再用 RINEX 版本、星座和完整观测码确定接收机跟踪的信号。以 `C06 C1P` 为例，`C06` 是北斗卫星号，`C1P` 是 B1C 导频伪距。从 2026 年 4 月 10 日 16:00 UTC 起，原先使用 `C38` 的北斗三号 IGSO 卫星接替了 `C06`。用旧程序的 `PRN < 19` 条件筛选北斗二号，会把这条观测分错组。
+读取一条观测时，先用观测历元和卫星号查发射卫星，再用 RINEX 版本、星座和完整观测码确定接收机跟踪的信号。以 `C06 C1P` 为例，`C06` 是北斗卫星号，`C1P` 是 B1C 导频伪距。从 2026 年 4 月 10 日 16:00 UTC 起，原先使用 `C38` 的北斗三号 IGSO 卫星接替了 `C06`。用旧程序的 `PRN < 19` 条件筛选北斗二号，会把这条观测分错组。
 
 **按系统查表**　[GPS](#gps) · [GLONASS](#glonass) · [Galileo](#galileo) · [北斗](#北斗) · [QZSS](#qzss) · [NavIC](#navic) · [SBAS](#sbas)
 
@@ -216,7 +216,7 @@ E5a 与 E5b 的中心相距 30.690 MHz。接收机既可以分别跟踪两个子
 
 **如何查任意历元**　把观测时间转换到与分配表一致的时标。读取 `SATELLITE/PRN` 块，以 `PRN` 和 `start ≤ t < end` 选取唯一有效的 SVN。`0000:000:00000` 作为结束值表示尚未给出终止时刻。再用 `SATELLITE/IDENTIFIER` 和 MGEX 星座表核对卫星型号与轨道。若没有唯一匹配，记录异常并暂缓使用该星。
 
-我保留存档 OBS 里的原卫星号。匹配 SP3、CLK、ANTEX、BSX 等文件时，先保留观测历元和原 PRN，再核对产品适用期和卫星身份。对跨换号的滤波器，遇到同一 PRN 更换 SVN 要断开相位弧段，清除该星的模糊度、周跳检测历史和已缓存改正。旧固件还可能沿用按 PRN 区分代际的跟踪规则，例见 [IGSSTATION-9178](https://lists.igs.org/pipermail/igsstation/2026/008293.html)。
+存档 OBS 保留原卫星号。匹配 SP3、CLK、ANTEX、BSX 等文件时，先保留观测历元和原 PRN，再核对产品适用期和卫星身份。对跨换号的滤波器，遇到同一 PRN 更换 SVN 要断开相位弧段，清除该星的模糊度、周跳检测历史和已缓存改正。旧固件还可能沿用按 PRN 区分代际的跟踪规则，例见 [IGSSTATION-9178](https://lists.igs.org/pipermail/igsstation/2026/008293.html)。
 
 ## QZSS
 

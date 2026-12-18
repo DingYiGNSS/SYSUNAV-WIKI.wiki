@@ -2,7 +2,7 @@
 
 [实时产品与电离层](Real-Time-Products-and-Ionosphere) · [2.1 PPP-IC 电离层约束定位](Ionosphere-Constraints-and-Estimation) · **2.2 M_GIM 的 CCL 与 VTEC 建图** · [2.3 PPP-AR 与 STEC 提取](PPP-AR-and-STEC-Estimation) · [2.4 VTEC 建图（SH、nonSH 与 POLY）](VTEC-Mapping-SH-nonSH-and-POLY)
 
-我从连续弧段的两类观测出发。载波相位能精确反映电离层的变化，弧起点仍带有未知模糊度。伪距给出绝对水平，但会受到码噪声和多路径影响。CCL（Carrier-to-Code Leveling，载波相位对码定准）用弧内码观测估计偏移，再用相位追踪逐历元变化。偏移若仍含码硬件偏差，建图时要估计或校正 DCB。
+从连续弧段的两类观测出发。载波相位能精确反映电离层的变化，弧起点仍带有未知模糊度。伪距给出绝对水平，但会受到码噪声和多路径影响。CCL（Carrier-to-Code Leveling，载波相位对码定准）用弧内码观测估计偏移，再用相位追踪逐历元变化。偏移若仍含码硬件偏差，建图时要估计或校正 DCB。
 
 ```mermaid
 flowchart TD
@@ -216,7 +216,7 @@ u=\sum_r A_r^{\mathsf T}W_ry_r .
 
 ## 2.7 实时估计 43 个系数的接收机数量下界
 
-我先在单历元、单系统、单信号对下数观测行。每站共同观测 $`N_s`$ 颗卫星，每条站星链路给一行。模型只有一组 43 个 VTEC 系数，暂不引入时间先验。设 $`n_o`$ 为行数、$`p`$ 为未知数、$`q`$ 为独立硬约束数。受约束满秩的必要条件为 $`n_o\ge p-q`$，有正冗余还要求 $`n_o>p-q`$。
+先在单历元、单系统、单信号对下数观测行。每站共同观测 $`N_s`$ 颗卫星，每条站星链路给一行。模型只有一组 43 个 VTEC 系数，暂不引入时间先验。设 $`n_o`$ 为行数、$`p`$ 为未知数、$`q`$ 为独立硬约束数。受约束满秩的必要条件为 $`n_o\ge p-q`$，有正冗余还要求 $`n_o>p-q`$。
 
 | 条件 | 有效未知数 | 有正冗余的必要计数条件 |
 | --- | ---: | --- |
@@ -246,6 +246,6 @@ T>1+\frac{43}{N_s}.
 | 结果 | `G_R`、`G_S`、`IONC`、`m0`、`NN` | 确认 DCB 符号和单位、系数排序、单位权标准差、`NN` 的实际定义与缩放 |
 | 文件 | 旧记录 `M_Results/nonSH.mat`，公开 GPS 分支示例 `M_Result/nonSH_G<doy>.mat` | 以当前工程保存语句为准，记录版本和年积日 |
 
-我的复现顺序是逐弧段复算、核对一条设计矩阵行，再比较整网结果。评估记录留站 VTEC 偏差与 RMSE、同一基准下的 DCB 差，以及各时间块的有效 IPP 数与条件数。可与 [IonoLib](IonoLib-Architecture) 对照。
+复现顺序为逐弧段复算、核对一条设计矩阵行，再比较整网结果。评估记录留站 VTEC 偏差与 RMSE、同一基准下的 DCB 差，以及各时间块的有效 IPP 数与条件数。可与 [IonoLib](IonoLib-Architecture) 对照。
 
 **资料。** [M_GIM 软件论文](https://doi.org/10.1007/s10291-022-01370-9)及 OneNote「Mosgim2」「Equations」「Regional」「GLOBAL」「Smoothed pesudorange」「issues」。下一篇说明如何用固定模糊度后的 PPP 电离层量替换 CCL 的输入。

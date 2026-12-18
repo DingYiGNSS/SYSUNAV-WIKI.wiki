@@ -1,8 +1,8 @@
 [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.2](FGO-02-Two-Epoch-PPP)
 
-我从已有的 EKF 和序贯最小二乘（Sequential Least Squares，SLS）笔记出发，用最小二乘平差推到因子图优化（Factor Graph Optimization，FGO）。贝叶斯网络、概率图模型、流形和李群李代数先留到各自用到的时候再展开。
+从已有的 EKF 和序贯最小二乘（Sequential Least Squares，SLS）笔记出发，用最小二乘平差推到因子图优化（Factor Graph Optimization，FGO）。贝叶斯网络、概率图模型、流形和李群李代数先留到各自用到的时候再展开。
 
-> 我把多个历元的待估参数放在一起，将 GNSS 观测方程、IMU 递推方程和参数随机游走模型等写成带权方程，再做联合最小二乘平差。迭代时，各个历元的参数都可以更新。
+> 把多个历元的待估参数放在一起，将 GNSS 观测方程、IMU 递推方程和参数随机游走模型等写成带权方程，再做联合最小二乘平差。迭代时，各个历元的参数都可以更新。
 
 以下从普通 LS 推到 SLS、EKF 和 FGO，再分别代入 **PPP 和 PPP/IMU 紧组合**。
 
@@ -10,7 +10,7 @@
 
 # 1. 从 LS、SLS 和 EKF 到 FGO
 
-我先取三个历元的 GNSS 观测值。
+先取三个历元的 GNSS 观测值。
 
 ```math
 \mathbf{y}_1,\quad \mathbf{y}_2,\quad \mathbf{y}_3
@@ -26,7 +26,7 @@
 
 ## 1.1 普通最小二乘 LS
 
-以 SPP 为例，我在每个历元估计四个参数。
+以 SPP 为例，在每个历元估计四个参数。
 
 ```math
 \mathbf{x}_k=
@@ -35,7 +35,7 @@ x_k&y_k&z_k&c\delta t_k
 \end{bmatrix}^{T}
 ```
 
-我为每个历元分别建立观测方程。
+为每个历元分别建立观测方程。
 
 ```math
 \mathbf{l}_k=\mathbf{H}_k\delta\mathbf{x}_k+\boldsymbol{\varepsilon}_k
@@ -74,7 +74,7 @@ flowchart TB
 \mathbf{x}_1=\mathbf{x}_2=\mathbf{x}_3=\mathbf{x}
 ```
 
-我把三个历元的观测方程堆叠起来。
+把三个历元的观测方程堆叠起来。
 
 ```math
 \begin{bmatrix}
@@ -108,7 +108,7 @@ flowchart TB
 
 若有一天的数据，共 86400 个历元，每来一组新观测就重新计算全部历史数据，会重复计算已经形成的法方程项。
 
-我把新历元贡献的项递推加到已有法方程上。
+把新历元贡献的项递推加到已有法方程上。
 
 ```math
 \mathbf{N}_k=
@@ -138,7 +138,7 @@ flowchart TB
 \mathbf{x}_1=\mathbf{x}_2=\mathbf{x}_3
 ```
 
-我用运动模型描述相邻历元的状态关系。
+用运动模型描述相邻历元的状态关系。
 
 ```math
 \mathbf{x}_k=f(\mathbf{x}_{k-1})+\mathbf{w}_k
@@ -223,9 +223,9 @@ flowchart LR
 \end{aligned}
 ```
 
-我把这五组方程一起放进最小二乘平差。
+把这五组方程一起放进最小二乘平差。
 
-此时我的待估参数就是
+此时待估参数就是
 
 ```math
 \boxed{

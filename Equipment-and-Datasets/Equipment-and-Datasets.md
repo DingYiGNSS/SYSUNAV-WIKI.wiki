@@ -2,7 +2,7 @@
 
 [Wiki 首页](Home)
 
-我在约克大学用汽车采集手机 GNSS 和 IMU 数据，回到中山大学后，主要把设备装在学院的无人小车上。两组实验都用到了手机、外接接收机和惯性传感器，安装条件有一个很大的变化。York 后期的手机放在车内仪表台上，中大这组实验把四部手机并排放在小车顶部。
+约克大学实验使用汽车采集手机 GNSS 和 IMU 数据。中山大学实验主要把设备装在学院的无人小车上。两组实验都用到了手机、外接接收机和惯性传感器，安装条件有一个很大的变化。York 后期的手机放在车内仪表台上，中大这组实验把四部手机并排放在小车顶部。
 
 ![中山大学智能网联无人小车](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/Equipment-and-Datasets/assets/equipment/ugv-front.jpeg)
 

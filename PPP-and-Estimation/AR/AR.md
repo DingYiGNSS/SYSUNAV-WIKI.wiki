@@ -8,7 +8,7 @@
 
 ## 学习路线
 
-我把整数搜索、LAMBDA 约化、候选检验和 RTKLIB 复现串成下面 11 章。
+下面 11 章依次梳理整数搜索、LAMBDA 约化、候选检验和 RTKLIB 复现。
 
 1. [模糊度固定的基本原理与经典方法](AR-Integer-Estimation#chapter-01)
 2. [ILS 整数搜索与搜索范围确定](AR-Integer-Estimation#chapter-02)

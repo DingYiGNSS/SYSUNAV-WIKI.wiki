@@ -13,6 +13,6 @@
 | [4.5 PPP/IMU 手算与 KF 对照](FGO-05-PPP-IMU-Example) | 7. 一维运动约束与 PPP/IMU 紧组合 |
 | [4.6 IMU 预积分与紧组合](FGO-06-IMU-Preintegration) | 8. 从 IMU 机械编排到预积分<br>9. PPP/IMU-FGO 的状态、因子与目标函数 |
 | [4.7 滑动窗口与边缘化](FGO-07-Sliding-Window) | 10. 新历元到来时的滑动窗口更新<br>11. 用舒尔补消元得到边缘化先验 |
-| [4.8 EKF 对照、代码与学习路线](FGO-08-Implementation) | 12. EKF 与 FGO 的数学关系<br>13. FGO 定位精度可能改善的条件<br>14. 在已有 PPP 代码中实现多历元平差<br>15. 我的 FGO 学习与复算顺序<br>16. LS、SLS、EKF 与 FGO 的估计过程 |
+| [4.8 EKF 对照、代码与学习路线](FGO-08-Implementation) | 12. EKF 与 FGO 的数学关系<br>13. FGO 定位精度可能改善的条件<br>14. 在已有 PPP 代码中实现多历元平差<br>15. FGO 学习与复算顺序<br>16. LS、SLS、EKF 与 FGO 的估计过程 |
 
 [第 4.2 篇的交互示例](FGO-02-Two-Epoch-PPP#fgo-two-epoch-graph) · [数值复算脚本（Python）](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_check.py)

@@ -2,7 +2,7 @@
 
 [AR 学习路线](AR)
 
-我从最佳两组候选的距离算起，整理 Ratio、GLR 和 VSD，再推到 PAR、BIE 和固定解的位置更新。
+从最佳两组候选的距离算起，整理 Ratio、GLR 和 VSD，再推到 PAR、BIE 和固定解的位置更新。
 
 <a name="chapter-09"></a>
 

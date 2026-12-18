@@ -2,7 +2,7 @@
 
 [AR 学习路线](AR)
 
-我把前几章的矩阵操作对到 RTKLIB 的 lambda.c，再用 Python 枚举复算主算例。
+把前几章的矩阵操作对到 RTKLIB 的 lambda.c，再用 Python 枚举复算主算例。
 
 <a name="chapter-11"></a>
 
@@ -10,11 +10,11 @@
 
 ### 11.1 主算例的代码复现顺序
 
-我的复现从二维 ILS 完整枚举开始。接着在固定 $`C`$ 下做条件搜索并统计节点数，核对两种方法的候选。再加入 LDL、Gauss 和置换，复现主算例 $`Z=PGP`$，最后加入动态 m-best 搜索和 Ratio Test。这样可以先用同一算例核对各步骤，再对照完整 C 源码。
+复现从二维 ILS 完整枚举开始。接着在固定 $`C`$ 下做条件搜索并统计节点数，核对两种方法的候选。再加入 LDL、Gauss 和置换，复现主算例 $`Z=PGP`$，最后加入动态 m-best 搜索和 Ratio Test。这样可以先用同一算例核对各步骤，再对照完整 C 源码。
 
 ### 11.2 RTKLIB 中的主要函数
 
-[RTKLIB lambda.c](https://github.com/tomojitakasu/RTKLIB/blob/master/src/lambda.c) 把约化归于 LAMBDA，把搜索归于 MLAMBDA。以下是我对源码职能的归纳。
+[RTKLIB lambda.c](https://github.com/tomojitakasu/RTKLIB/blob/master/src/lambda.c) 把约化归于 LAMBDA，把搜索归于 MLAMBDA。以下按源码归纳各函数的职责。
 
 | 函数 | 数学对应 | 重点关注 |
 | --- | --- | --- |
