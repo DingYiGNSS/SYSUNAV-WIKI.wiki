@@ -28,4 +28,4 @@
    - <a name="sysunav-rig"></a>[3.2 同一辆小车上的四部手机](SYSUNav-Datasets#sysunav-rig)
    - <a name="sysunav-data"></a>[3.3 一次采集里有哪些数据](SYSUNav-Datasets#sysunav-data)
 
-[下载 YorkU 采集台账 CSV](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/Equipment-and-Datasets/YorkU-Collection-Log.csv) · [查找论文实验样本](YorkU-Datasets#york-thesis)
+[查看 YorkU 采集台账](YorkU-Datasets#york-log) · [查找论文实验样本](YorkU-Datasets#york-thesis)
