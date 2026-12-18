@@ -43,7 +43,9 @@
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-05-PPP-IMU-Example">4.5 PPP/IMU 手算与 KF 对照</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-06-IMU-Preintegration">4.6 IMU 预积分与紧组合</a><br>
 <a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-07-Sliding-Window">4.7 滑动窗口与边缘化</a><br>
-<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-08-Implementation">4.8 EKF 对照、代码与学习路线</a>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-08-Implementation">4.8 EKF 对照、代码与学习路线</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-09-Multi-Epoch-Estimation">4.9 多历元联合平差与卡尔曼滤波</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/FGO-10-Relinearization-and-Experiments">4.10 重新线性化与对照实验</a>
 </p>
 </details>
 </li>

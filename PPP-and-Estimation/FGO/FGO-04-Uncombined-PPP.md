@@ -1,10 +1,18 @@
+# 4.4 PPP 因子与设计矩阵
+
 [上一篇 4.3](FGO-03-Factors-and-Equations) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.5](FGO-05-PPP-IMU-Example)
 
-# 5. 非差非组合 PPP 因子图
+<a name="5-非差非组合-ppp-因子图"></a>
+<a name="fgo-4-4-1"></a>
+
+## 4.4.1 非差非组合 PPP 因子图
 
 把前面的算例扩展到 **Uncombined PPP（非差非组合 PPP）**，先考虑单星座双频浮点解。
 
-## 5.1 建立 PPP 观测方程
+<a name="51-建立-ppp-观测方程"></a>
+<a name="fgo-4-4-1-1"></a>
+
+### 4.4.1.1 建立 PPP 观测方程
 
 假设精密轨道、精密钟差、天线相位中心、相位缠绕、相对论效应等已经进行了相应的改正。
 
@@ -47,7 +55,10 @@ B_f^s+
 
 真正发生变化的是参数组织方式。
 
-## 5.2 EKF PPP 的待估参数
+<a name="52-ekf-ppp-的待估参数"></a>
+<a name="fgo-4-4-1-2"></a>
+
+### 4.4.1.2 EKF PPP 的待估参数
 
 假设有 $`n`$ 颗卫星，双频观测。
 
@@ -74,7 +85,10 @@ Z_k\\
 
 EKF 每个历元维护一个 35 维状态向量和一个 $`35\times35`$ 的协方差矩阵。
 
-## 5.3 FGO PPP 的待估参数
+<a name="53-fgo-ppp-的待估参数"></a>
+<a name="fgo-4-4-1-3"></a>
+
+### 4.4.1.3 FGO PPP 的待估参数
 
 假设使用三个历元的滑动窗口，并且这三个历元卫星连续跟踪，没有周跳。
 
@@ -117,9 +131,15 @@ Z_k\\
 
 **依据物理模型区分逐历元估计的参数和跨历元共享的参数。**
 
-## 5.4 PPP 的观测与约束因子
+<a name="54-ppp-的观测与约束因子"></a>
+<a name="fgo-4-4-1-4"></a>
 
-### Factor 1：伪距因子 Pseudorange Factor
+### 4.4.1.4 PPP 的观测与约束因子
+
+<a name="factor-1伪距因子-pseudorange-factor"></a>
+<a name="fgo-4-4-1-4-1"></a>
+
+#### 4.4.1.4.1 Factor 1：伪距因子 Pseudorange Factor
 
 ```math
 r_{P,k,f}^s=
@@ -152,7 +172,10 @@ w_{P,k,f}^s=\frac{1}{(\sigma_{P,k,f}^s)^2}
 
 其中 $`\mathbf{e}^s`$ 为接收机指向卫星的单位向量。
 
-### Factor 2：载波相位因子 Carrier Phase Factor
+<a name="factor-2载波相位因子-carrier-phase-factor"></a>
+<a name="fgo-4-4-1-4-2"></a>
+
+#### 4.4.1.4.2 Factor 2：载波相位因子 Carrier Phase Factor
 
 ```math
 r_{L,k,f}^s=
@@ -173,7 +196,10 @@ L_{k,f}^s-
 
 这两个设计矩阵与 EKF 中 PPP 观测更新所用的矩阵一致。
 
-### Factor 3：对流层因子 Troposphere Factor
+<a name="factor-3对流层因子-troposphere-factor"></a>
+<a name="fgo-4-4-1-4-3"></a>
+
+#### 4.4.1.4.3 Factor 3：对流层因子 Troposphere Factor
 
 在 EKF PPP 中，沿用 ZWD 的随机游走模型。
 
@@ -216,7 +242,10 @@ w_Z=\frac{1}{q_Z\Delta t}
 
 **EKF 中的过程噪声 Q，在 FGO 中可以通过带有对应协方差的历元间约束因子体现。**
 
-### Factor 4：电离层因子 Ionosphere Factor
+<a name="factor-4电离层因子-ionosphere-factor"></a>
+<a name="fgo-4-4-1-4-4"></a>
+
+#### 4.4.1.4.4 Factor 4：电离层因子 Ionosphere Factor
 
 同样，如果电离层采用随机游走模型，
 
@@ -245,7 +274,10 @@ I_{k}^s-I_{RIM,k}^s
 
 这项先验按外部产品的精度定权，使用前先统一偏差基准，并考虑相关性。
 
-### Factor 5：模糊度约束 Ambiguity Factor
+<a name="factor-5模糊度约束-ambiguity-factor"></a>
+<a name="fgo-4-4-1-4-5"></a>
+
+#### 4.4.1.4.5 Factor 5：模糊度约束 Ambiguity Factor
 
 这里有两种常见的实现方式。
 
@@ -275,7 +307,10 @@ r_B=B_{k+1}^s-B_k^s
 
 ---
 
-## 5.5 三历元 PPP 的完整因子图
+<a name="55-三历元-ppp-的完整因子图"></a>
+<a name="fgo-4-4-1-5"></a>
+
+### 4.4.1.5 三历元 PPP 的完整因子图
 
 画图时，把每个历元的位置、钟差等合并成一个节点，并用一组载波和伪距因子代表多颗卫星的观测。
 
@@ -315,7 +350,10 @@ flowchart TB
 
 这些跨历元的连接让纯 PPP 也可以进行多历元联合优化。
 
-## 5.6 PPP-FGO 的完整目标函数
+<a name="56-ppp-fgo-的完整目标函数"></a>
+<a name="fgo-4-4-1-6"></a>
+
+### 4.4.1.6 PPP-FGO 的完整目标函数
 
 把前面列出的因子写进同一个目标函数。
 
@@ -353,7 +391,10 @@ J_{PPP}=&
 
 ---
 
-# 6. PPP-FGO 的设计矩阵
+<a name="6-ppp-fgo-的设计矩阵"></a>
+<a name="fgo-4-4-2"></a>
+
+## 4.4.2 PPP-FGO 的设计矩阵
 
 沿用 PPP 的设计矩阵写法，展开因子图中每条方程对应的行。
 
@@ -398,7 +439,10 @@ J_{PPP}=&
 
 按历元排好各块后，可以从零块和跨历元的非零块分析这个矩阵。
 
-### 历元内观测与矩阵稀疏性
+<a name="历元内观测与矩阵稀疏性"></a>
+<a name="fgo-4-4-2-1"></a>
+
+### 4.4.2.1 历元内观测与矩阵稀疏性
 
 因为第一个历元的 GNSS 观测通常只直接涉及第一个历元的状态。
 
@@ -406,7 +450,10 @@ J_{PPP}=&
 
 FGO 能够高效处理大量历元的重要原因之一，就是可以利用这种稀疏性进行 Cholesky 分解、QR 分解和变量消元。
 
-### 跨历元共享参数与约束
+<a name="跨历元共享参数与约束"></a>
+<a name="fgo-4-4-2-2"></a>
+
+### 4.4.2.2 跨历元共享参数与约束
 
 例如右侧的模糊度矩阵
 

@@ -1,10 +1,18 @@
+# 4.5 PPP/IMU 手算与 KF 对照
+
 [上一篇 4.4](FGO-04-Uncombined-PPP) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.6](FGO-06-IMU-Preintegration)
 
-# 7. 一维运动约束与 PPP/IMU 紧组合
+<a name="7-一维运动约束与-pppimu-紧组合"></a>
+<a name="fgo-4-5-1"></a>
+
+## 4.5.1 一维运动约束与 PPP/IMU 紧组合
 
 从纯 PPP 转到 PPP/IMU 时，先看 IMU 带来的历元间联系。
 
-## 7.1 EKF 中的 IMU 预测与 GNSS 更新
+<a name="71-ekf-中的-imu-预测与-gnss-更新"></a>
+<a name="fgo-4-5-1-1"></a>
+
+### 4.5.1.1 EKF 中的 IMU 预测与 GNSS 更新
 
 以手机或车载设备采集的数据为例。
 
@@ -26,7 +34,10 @@ flowchart TB
 
 IMU 主要参与时间更新，GNSS 主要参与观测更新。
 
-## 7.2 将 IMU 递推写成历元间约束
+<a name="72-将-imu-递推写成历元间约束"></a>
+<a name="fgo-4-5-1-2"></a>
+
+### 4.5.1.2 将 IMU 递推写成历元间约束
 
 先取一维运动。
 
@@ -68,7 +79,10 @@ v_2-v_1-a\Delta t
 
 ---
 
-## 7.3 手算 PPP/IMU 并对照 KF
+<a name="73-手算-pppimu-并对照-kf"></a>
+<a name="fgo-4-5-1-3"></a>
+
+### 4.5.1.3 手算 PPP/IMU 并对照 KF
 
 假设 GNSS 的位置观测为
 
@@ -158,7 +172,10 @@ p_2
 
 保持相同的观测和条件，再用标准 Kalman Filter 计算一次。
 
-### 用 KF 复算
+<a name="用-kf-复算"></a>
+<a name="fgo-4-5-1-3-1"></a>
+
+#### 4.5.1.3.1 用 KF 复算
 
 第一个历元
 

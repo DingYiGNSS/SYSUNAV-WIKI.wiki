@@ -1,3 +1,5 @@
+# 4.1 从 LS、SLS 和 EKF 到 FGO
+
 [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.2](FGO-02-Two-Epoch-PPP)
 
 从已有的 EKF 和序贯最小二乘（Sequential Least Squares，SLS）笔记出发，用最小二乘平差推到因子图优化（Factor Graph Optimization，FGO）。贝叶斯网络、概率图模型、流形和李群李代数先留到各自用到的时候再展开。
@@ -8,7 +10,8 @@
 
 ---
 
-# 1. 从 LS、SLS 和 EKF 到 FGO
+<a name="1-从-lssls-和-ekf-到-fgo"></a>
+
 
 先取三个历元的 GNSS 观测值。
 
@@ -24,7 +27,10 @@
 
 接下来对照这三组观测在各方法中的用法。
 
-## 1.1 普通最小二乘 LS
+<a name="11-普通最小二乘-ls"></a>
+<a name="fgo-4-1-1"></a>
+
+## 4.1.1 普通最小二乘 LS
 
 以 SPP 为例，在每个历元估计四个参数。
 
@@ -62,7 +68,10 @@ flowchart TB
 
 ---
 
-## 1.2 序贯最小二乘 SLS
+<a name="12-序贯最小二乘-sls"></a>
+<a name="fgo-4-1-2"></a>
+
+## 4.1.2 序贯最小二乘 SLS
 
 换成静态定位后，接收机的位置保持不变。
 
@@ -128,7 +137,10 @@ flowchart TB
 
 ---
 
-## 1.3 扩展卡尔曼滤波 EKF
+<a name="13-扩展卡尔曼滤波-ekf"></a>
+<a name="fgo-4-1-3"></a>
+
+## 4.1.3 扩展卡尔曼滤波 EKF
 
 接下来把模型换成动态 PPP。
 
@@ -152,7 +164,10 @@ flowchart TB
 
 这条关系用于 EKF 的时间更新。
 
-### 状态预测
+<a name="状态预测"></a>
+<a name="fgo-4-1-3-1"></a>
+
+### 4.1.3.1 状态预测
 
 ```math
 \hat{\mathbf{x}}_k^-
@@ -165,7 +180,10 @@ flowchart TB
 \mathbf{F}_k^T+\mathbf{Q}_k
 ```
 
-### 观测更新
+<a name="观测更新"></a>
+<a name="fgo-4-1-3-2"></a>
+
+### 4.1.3.2 观测更新
 
 ```math
 \mathbf{K}_k=
@@ -202,7 +220,10 @@ flowchart LR
 
 ---
 
-## 1.4 多历元联合平差
+<a name="14-多历元联合平差"></a>
+<a name="fgo-4-1-4"></a>
+
+## 4.1.4 多历元联合平差
 
 先列出三个历元的 GNSS 观测方程。
 
