@@ -71,7 +71,7 @@ IMU 的测量模型为
 ```math
 \mathbf{R}_{k+1}=
 \mathbf{R}_k
-\operatorname{Exp}
+\mathrm{Exp}
 \left[
 (\tilde{\boldsymbol{\omega}}_k-\mathbf{b}_g)\Delta t
 \right]
@@ -123,7 +123,7 @@ IMU 的测量模型为
 ```math
 \Delta\mathbf{R}_{i,k+1}
 =\Delta\mathbf{R}_{ik}
-\operatorname{Exp}
+\mathrm{Exp}
 [(\tilde{\boldsymbol{\omega}}_k-\mathbf{b}_g)\Delta t]
 ```
 
@@ -170,7 +170,7 @@ IMU 的测量模型为
 ```math
 \boxed{
 \mathbf{r}_R=
-\operatorname{Log}
+\mathrm{Log}
 \left(
 \Delta\mathbf{R}_{ij}^{T}
 \mathbf{R}_i^T\mathbf{R}_j
@@ -180,7 +180,7 @@ IMU 的测量模型为
 
 它代表两个历元估计出来的相对姿态变化，与陀螺仪积分得到的相对姿态变化之间的差异。
 
-这里的 $`\operatorname{Log}`$ 可以暂时理解为将旋转矩阵之间的误差转换成三个旋转误差分量。
+这里的 $`\mathrm{Log}`$ 可以暂时理解为将旋转矩阵之间的误差转换成三个旋转误差分量。
 
 ### ② 速度残差
 
