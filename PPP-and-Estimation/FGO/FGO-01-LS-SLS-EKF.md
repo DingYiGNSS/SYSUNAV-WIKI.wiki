@@ -1,22 +1,16 @@
 [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.2](FGO-02-Two-Epoch-PPP)
 
-你已经非常熟悉 EKF 和 SLS（Sequential Least Squares，序贯最小二乘），所以我建议你学习 FGO（Factor Graph Optimization，因子图优化）的时候，先把贝叶斯网络、概率图模型、流形、李群李代数这些概念放在一边。
+我从已有的 EKF 和序贯最小二乘（Sequential Least Squares，SLS）笔记出发，用最小二乘平差推到因子图优化（Factor Graph Optimization，FGO）。贝叶斯网络、概率图模型、流形和李群李代数先留到各自用到的时候再展开。
 
-**直接从你最熟悉的最小二乘平差开始理解 FGO。**
+> 我把多个历元的待估参数放在一起，将 GNSS 观测方程、IMU 递推方程和参数随机游走模型等写成带权方程，再做联合最小二乘平差。迭代时，各个历元的参数都可以更新。
 
-如果让我用一句话解释 FGO 的核心思想，我会这样说：
-
-> 把多个历元的待估参数放在一起，把 GNSS 观测方程、IMU 递推方程、参数的随机游走模型等全部写成带有相应权重的观测方程，然后进行一次联合最小二乘平差，并允许反复迭代修改各个历元的参数。
-
-理解了这句话，你就已经理解了相当大一部分 FGO。
-
-下面我从普通 LS 开始，逐步过渡到 SLS、EKF、FGO，最后分别用 **PPP 和 PPP/IMU 紧组合**来讲解。
+以下从普通 LS 推到 SLS、EKF 和 FGO，再分别代入 **PPP 和 PPP/IMU 紧组合**。
 
 ---
 
-# 1. 首先理解 LS、SLS、EKF 和 FGO 的关系
+# 1. 从 LS、SLS 和 EKF 到 FGO
 
-假设现在有三个历元的 GNSS 观测值。
+我先取三个历元的 GNSS 观测值。
 
 ```math
 \mathbf{y}_1,\quad \mathbf{y}_2,\quad \mathbf{y}_3
@@ -28,11 +22,11 @@
 \mathbf{x}_1,\quad \mathbf{x}_2,\quad \mathbf{x}_3
 ```
 
-我们看看不同方法分别是怎么处理的。
+接下来对照这三组观测在各方法中的用法。
 
 ## 1.1 普通最小二乘 LS
 
-以 SPP 为例，每个历元估计四个参数。
+以 SPP 为例，我在每个历元估计四个参数。
 
 ```math
 \mathbf{x}_k=
@@ -41,7 +35,7 @@ x_k&y_k&z_k&c\delta t_k
 \end{bmatrix}^{T}
 ```
 
-每个历元独立建立观测方程。
+我为每个历元分别建立观测方程。
 
 ```math
 \mathbf{l}_k=\mathbf{H}_k\delta\mathbf{x}_k+\boldsymbol{\varepsilon}_k
@@ -70,9 +64,9 @@ flowchart TB
 
 ## 1.2 序贯最小二乘 SLS
 
-假设现在做静态定位，接收机的位置是不变的。
+换成静态定位后，接收机的位置保持不变。
 
-为了方便理解，我们暂时只估计位置，忽略钟差。
+这里先只估计位置，暂时略去钟差。
 
 那么三个历元实际上估计的是同一个参数。
 
@@ -80,7 +74,7 @@ flowchart TB
 \mathbf{x}_1=\mathbf{x}_2=\mathbf{x}_3=\mathbf{x}
 ```
 
-你完全可以将三个历元的观测方程堆叠起来。
+我把三个历元的观测方程堆叠起来。
 
 ```math
 \begin{bmatrix}
@@ -98,7 +92,7 @@ flowchart TB
 \boldsymbol{\varepsilon}
 ```
 
-进行一次整体平差。
+这三组观测一起做整体平差。
 
 对应的法方程为
 
@@ -112,9 +106,9 @@ flowchart TB
 }_{\mathbf{u}_3}
 ```
 
-但如果有一天的数据，86400 个历元，每次来一个新的历元，都重新计算全部历史数据，显然没有必要。
+若有一天的数据，共 86400 个历元，每来一组新观测就重新计算全部历史数据，会重复计算已经形成的法方程项。
 
-因此可以递推更新。
+我把新历元贡献的项递推加到已有法方程上。
 
 ```math
 \mathbf{N}_k=
@@ -128,7 +122,7 @@ flowchart TB
 \mathbf{H}_k^T\mathbf{P}_k\mathbf{l}_k
 ```
 
-这就是 SLS 最直观的理解。上述形式假设使用相同的线性化基准。
+这里的 SLS 递推以相同的线性化基准为前提。
 
 **历史观测信息被保存在法方程中，或者等价地保存在参数估计值和协方差矩阵中。**
 
@@ -136,7 +130,7 @@ flowchart TB
 
 ## 1.3 扩展卡尔曼滤波 EKF
 
-现在考虑动态 PPP。
+接下来把模型换成动态 PPP。
 
 车辆在运动，接收机的位置不断变化，所以不能再假设
 
@@ -144,7 +138,7 @@ flowchart TB
 \mathbf{x}_1=\mathbf{x}_2=\mathbf{x}_3
 ```
 
-但我们可以通过一个运动模型来描述相邻历元之间的关系。
+我用运动模型描述相邻历元的状态关系。
 
 ```math
 \mathbf{x}_k=f(\mathbf{x}_{k-1})+\mathbf{w}_k
@@ -156,9 +150,9 @@ flowchart TB
 \mathbf{w}_k\sim N(\mathbf{0},\mathbf{Q}_k)
 ```
 
-这就引入了 EKF 中非常熟悉的时间更新。
+这条关系用于 EKF 的时间更新。
 
-### 第一步，预测
+### 状态预测
 
 ```math
 \hat{\mathbf{x}}_k^-
@@ -171,7 +165,7 @@ flowchart TB
 \mathbf{F}_k^T+\mathbf{Q}_k
 ```
 
-### 第二步，观测更新
+### 观测更新
 
 ```math
 \mathbf{K}_k=
@@ -197,22 +191,20 @@ flowchart LR
     G3["GNSS 3"] --> X3
 ```
 
-你可以把标准 EKF 理解为：
+按历元写开，状态和协方差的传递过程如下。
 
 - 第一个历元计算完，得到参数及协方差。
 - 第二个历元利用第一个历元的信息进行预测和更新。
 - 第三个历元利用第二个历元的信息进行预测和更新。
 - 历史信息通过状态和协方差不断向后传递。
 
-当状态转移矩阵为单位阵、过程噪声为零、待估参数保持不变，并采用一致的线性化条件时，EKF 就退化为我们前面讨论的 SLS。
+当状态转移矩阵为单位阵、过程噪声为零、待估参数保持不变，并采用一致的线性化条件时，EKF 就退化为前面写出的 SLS。
 
 ---
 
-## 1.4 那么 FGO 到底做了什么？
+## 1.4 多历元联合平差
 
-现在我们换一种思路。
-
-既然我知道三个历元的 GNSS 观测方程，
+先列出三个历元的 GNSS 观测方程。
 
 ```math
 \begin{aligned}
@@ -222,7 +214,7 @@ flowchart LR
 \end{aligned}
 ```
 
-同时也知道相邻历元之间的状态转移方程，
+再列出相邻历元之间的状态转移方程。
 
 ```math
 \begin{aligned}
@@ -231,7 +223,7 @@ flowchart LR
 \end{aligned}
 ```
 
-那么，我为什么不能把这五组方程全部放在一起进行一次最小二乘平差？
+我把这五组方程一起放进最小二乘平差。
 
 此时我的待估参数就是
 
@@ -246,8 +238,6 @@ flowchart LR
 }
 ```
 
-这就是典型的多历元 FGO 思路。
-
 ```mermaid
 flowchart TB
     G1["GNSS 观测 1"] --- X1(("状态 1"))
@@ -259,7 +249,7 @@ flowchart TB
 
 当第三个历元的 GNSS 观测到来时，它可以通过运动约束，同时修改第二个历元和第一个历元的估计结果。
 
-这就是我们经常在 FGO 文章中看到的 **Smoothing（平滑）**。
+历史状态随新观测一起更新，对应 FGO 中的 **Smoothing（平滑）**。
 
 从数学上，卡尔曼滤波也可以通过因子图中的变量消元得到，而固定滞后平滑则保留更多历史状态参与估计。[¹](https://borglab.github.io/gtsam/kalmanfilteringandsmoothing/) [²](https://www.cs.cmu.edu/~kaess/pub/Dellaert17fnt.pdf#page=76)
 
