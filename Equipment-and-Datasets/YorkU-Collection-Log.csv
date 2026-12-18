@@ -1,0 +1,36 @@
+﻿序号,采集日,时间标记,时段原文,Mi 8,S21+,Xsens,Mosaic,备注原文,备注整理
+1,2021-07-23,Local time,T1: 4.04 pm - 4.48 pm T2: 5.00 pm - 5.16 pm T3: 5.20 pm -,1,0,1,1,T1: SPAN crushed MI11 failed T2: SPAN crushed and restarted Car top,T1 SPAN 异常、Mi 11 失败，T2 SPAN 重启。车顶
+2,2021-07-25,Local time,T1: 1.54 pm - 2.17 pm T2: 3.00 pm -3.24 pm T3: 3.31 pm - 4.10 pm,1,0,1,1,T1: MI11 failed T2: vehicle stop once in the midway Car top,T1 Mi 11 失败，T2 中途停车。车顶
+3,2021-07-30,Local time,T1: 8.48 pm - 9.12 pm T2: 9.22 -9.45 pm,1,1,1,1,T1: Xsens failed Car top,T1 Xsens 失败。车顶，T2 起点按同段 pm 整理
+4,2021-08-08,Local time,T1: 9.15 pm - 9.40 pm T2: 9.50 pm -,1,1,1,1,T1: car top T2: dashboard,T1 车顶，T2 仪表台
+5,2021-08-20,Local time,T1: 8.08 pm - 8.33 pm T2: 8.35 pm -,1,1,1,1,"From this on, all dashboard",此后备注为仪表台
+6,2021-09-23,Local time,T1: 10.00 am - 10.50 am,1,1,1,1,T1: 10.15 am started moving,10:15 起步
+7,2021-09-28,Local time,T1: 8.02 pm -8.29 pm,1,1,1,1,,—
+8,2021-09-29,Local time,T1: 8.58 am - 9.29 am T2: 9.31 am -10.00 am,1,1,1,1,T1: MI 8 gnsslogger failed,T1 Mi 8 GnssLogger 失败
+9,2021-10-12,Local time,T1: 8.18 pm - 8.42 pm T2: 8.44 pm -9.01 pm T3: 9.03 pm -9.19 pm Urban T1: 9.37 pm - 9.47 pm Urban T2: 9.54 pm - 10.03 pm Urban T3: 10.04 pm -10.13 pm,1,1,1,1,T1: 8.23 pm- 8.25 pm: stop to tie the cord Urban test: in North York short test,T1 中途停车固定线缆。另有 North York 短测
+10,2021-11-05,Local time,T1: 8.25 pm - 9.23 pm T2: 9.25 pm -9.46 pm,1,1,1,1,T1: long track including north york area 8.33 pm highway 8.38 pm out of highway into urban 8.51 pm xsens failed 8.53 stop and restart xsens,高速转城区，20:51 Xsens 异常，20:53 重启
+11,2021-11-27,Local time,Static: 4.33 pm - 5.20 pm T1: 5.26 pm - 6.10 pm T2: 6.23 pm - 6.52 pm,1,1,1,1,T2: mi8 imufailed Data stored in Nov29_2021,T2 Mi 8 IMU 失败，归在 Nov29_2021
+12,2021-11-28,Local time,Urban T1: 7.15 pm -7.31 pm,1,1,1,1,Data stored in Nov29_2021,归在 Nov29_2021
+13,2021-11-29,Local time,T1: 11.26 am - 11.53 am T2: 11.55 am - 12.26 am Urban T1: 12.49 pm - 13.07 pm,1,1,1,1,T1: mi8 imu failed,T1 Mi 8 IMU 失败，T2 结束时刻的 am 标记存疑
+14,2021-11-30,Local time,T1: 7.55 pm - 8.23 pm T2: 8.26 pm - 8.58 pm T3: 9.03 pm - 9.28 pm,1,1,1,1,T1: xsens failed T2: last 4 mins crushed,T1 Xsens 失败，T2 末 4 分钟异常
+15,2022-04-26,Local time,T1: 4.45 pm - 5.25 pm T2: 5.26 pm - 5.57 pm,1,,1,1,T1: moving at 4.52 pm Data missing (probably april 11?),T1 16:52 起步，原表注明缺失且日期存疑
+16,2022-04-28,Local time,T1: 10.42 am - 11.14 am T2: 11.15 am- 11.35 am Urban T1 : 12.05 am -12.53 am,1,0,1,1,,Urban T1 的 am 标注待核
+17,2022-07-04,Local time,T1: 20.49 pm -21.17 pm T2: 21.24 pm - 21.46 pm,1,1,1,1,T1: three phones (Pixel 6),T1 另有 Pixel 6
+18,2022-08-05,Local time,T1: 12.00 pm - 12.52 pm T2: 1.06 pm - 1.52 pm,1,1,1,1,,—
+19,2022-10-09,Local time,T1: 20.56 pm -21.36 pm T2: 21.39 pm -22.01 pm T3: 22.02 pm - 22.24 pm,1,1,1,1,Static: 20.37 pm - 20.55 pm with parking lots T1: kinematic north york T2: highway mi8 gnsslogger failed T3: mosaic failed,20:37～20:55 停车场静态，T2 Mi 8 记录异常，T3 Mosaic 失败
+20,2022-10-10,Local time,T1: 15.52 pm - 16.20 pm T2: 16.20 pm - 16.43 pm,1,1,1,1,Lever arm: total 43 inches vertical 20.5 inches,记录总长及竖直距离
+21,2022-11-08,Local time,T1: 19.54 pm - 20.51 pm T2: 20.54 pm - 21.17 pm T3: 21.18 pm - 21.41 pm,1,1,1,1,T1: static and north york 19.54 pm - 20.07 pm static,晚间。19:54～20:07 静态，另有 North York 路段
+22,2022-11-08,Local time,T1: 1.48 pm - 3.18 pm T2: 3.22 pm -4.00 pm,1,1,1,1,T1: static and north york 1.48 pm - 2.05 pm issues happen with Mosaic 2.10 pm - 2.20 pm static 2.20 pm - 3.18 pm moving,下午。13:48～14:05 Mosaic 异常，14:10～14:20 静态
+23,2023-07-22,Local time,T1: 16.56 pm - 17.29 pm T2: 17.30 pm - 18.00 pm T3: 18.01 pm - 18.50 pm,1,0,1,1,"T1: only MI8 MOSAIC XSENS SPAN 17.06 pm xsens failed 17.13 pm restart everything, only short outage T2: have more outage than T1 17.35 pm moving T3: north york 18.06 pm moving",T1 有 SPAN，17:06 Xsens 失败，17:13 重启。T3 在 North York
+24,2023-07-25,Local time,Static: 18.18 pm - 18.50 pm T1: 19.12 pm - 19. 39 pm T2: 19.39 pm - 20. 00 pm,1,1,1,1,T1: moving at 19.18 pm T2: no static environments,T1 19:18 起步，T2 无静态段
+25,2023-07-26,Local time,T1: 14.18 pm - 14.54 pm T2: 15.10 pm - 15.50 pm,1,1,1,1,T1: 14.24 pm moving T2: 15.15 pm moving,分别于 14:24 和 15:15 起步
+26,2023-07-27,Local time,T1: 19.02 pm - 19.25 pm T2: 19.29 pm -19.50 pm,1,1,1,1,T1: 19.08 pm moving T2: 19.34 pm moving Xsens crushed Mosaic crushed Lever arm: total: 54 inches right: 21 inches Forward: 35.5 inches down: 33 inches S21 is on the right 5 inches of MI8,Xsens、Mosaic 异常，另有杆臂记录
+27,2023-07-31,Local time,T1: 1.22 pm- 1.52 pm T2: 1.53 pm -,1,1,1,1,T1: 1.27 pm moving 1.40 pm xsens crushed T2: 1.58 pm moving Xsens crushed,T1 13:40 和 T2 均报 Xsens 异常
+28,2023-11-03,UTC,3.02 am - 3.24 am (UTC),1,1,1,1,Sihan collected,—
+29,2023-11-13,UTC,(UTC),1,1,1,1,Sihan collected,未记具体时段
+30,2023-11-14,UTC,(UTC),1,1,1,1,Sihan collected,未记具体时段
+31,2023-11-16,UTC,T1: 1.27 am - 1.55 am (UTC) T2: 1.56 am - 02.41 am (UTC),1,1,1,1,Sihan collected,—
+32,2023-11-17,UTC,T1: 1.57 am - 2.22 am (UTC) T2: 2.23 am - 2.55 am (UTC),1,1,1,1,Sihan collected IDD HAS midway failed for T1 T2 没有xsens,T1 IDD 中断，T2 无 Xsens
+33,2024-04-22,UTC,T1: 17.17 pm - 17.42 pm (UTC) T2: 17.43 pm - 18.07 pm (UTC),1,1,1,1,S21 failed Both T1 and T2 MI8 horrible reset,S21 失败，Mi 8 两趟均频繁重置
+34,2024-05-12,UTC,Static: 20.09 pm - 21.45 pm (UTC),1,1,0,1,S21 did not have C,S21 缺 C，含义待核
+35,2024-08-14,UTC,T1: 17.56 pm - 18.44 pm (UTC) T2: 19.10 pm - 19.53 pm (UTC),1,1,0,1,"Sandesh collected S21 did not have C Lever arm: total: 1.55 m Right: 0.4 m, down: 1.0 m, forward: 1.3 m",S21 缺 C，另有杆臂记录

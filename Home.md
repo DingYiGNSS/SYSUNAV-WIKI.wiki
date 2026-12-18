@@ -11,5 +11,4 @@
 - [实时产品与电离层](Real-Time-Products-and-Ionosphere) · RTCM 与 SSR 数据流、Galileo HAS、产品基准和电离层约束与估计。
 - [多传感器融合](Multi-Sensor-Fusion) · 坐标系、IMU 航位推算、GNSS/INS 组合、相机、激光雷达与 RTK 轨迹约束。
 - [软件与开发](Software-and-Development) · VS Code 调试、Visual Studio 工程、Git 分支合并与 GNSS 软件记录。
-- [实验设备与采集](Equipment-and-Data-Collection) · 接收机和天线配置、车载与无人机安装、测站真值记录。
-- [数据集与实验复现](Datasets-and-Reproduction) · 数据覆盖、处理配置、参考解和实验对照。
+- [实验器材与数据集](Equipment-and-Datasets) · 无人小车与采集设备、YorkU 路测台账、中山大学校园测试。

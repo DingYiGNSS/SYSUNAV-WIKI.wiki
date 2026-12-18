@@ -220,21 +220,43 @@
 </details>
 
 <details open>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Equipment-and-Data-Collection">实验设备与采集</a></summary>
-<a name="sidebar-equipment-and-data-collection"></a>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Equipment-and-Datasets">实验器材与数据集</a></summary>
+<a name="sidebar-equipment-and-datasets"></a>
 <ol>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Receivers-and-Antennas">GNSS 接收机和天线配置</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Vehicle-and-UAV-Sensor-Mounting">车载平台和无人机搭载</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/GNSS-Reference-Stations">楼顶 GNSS 测站与真值记录</a></li>
-</ol>
-</details>
-
+<li>
 <details>
-<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Datasets-and-Reproduction">数据集与实验复现</a></summary>
-<a name="sidebar-datasets-and-reproduction"></a>
-<ol>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Smartphone-Multi-Sensor-Data">YorkU 手机及多传感器数据</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Smartphone-PPP-INS-Experiment">手机 PPP/INS 对照实验</a></li>
-<li><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/HAS-Low-Cost-Receiver-Experiment">HAS 产品和低成本接收机对照实验</a></li>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Experiment-Equipment">实验器材</a></summary>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Experiment-Equipment#ugv">1.1 学院智能网联无人小车</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Experiment-Equipment#span">1.2 NovAtel SPAN、天线与功分器</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Experiment-Equipment#mosaic">1.3 Septentrio mosaic-go 与 mosaic-X5</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Experiment-Equipment#xsens">1.4 Xsens MTi-7 与 MTi-670</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Experiment-Equipment#phones">1.5 手机和其他 GNSS 接收机</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/Experiment-Equipment#base">1.6 中大楼顶基站</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets">约克大学 YorkU 数据集</a></summary>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-setup">2.1 楼顶静态实验与车载实验</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-road">2.2 同一条路上的四类环境</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-log">2.3 2021 至 2024 年采集记录</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#york-thesis">2.4 从博士论文回查实验</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/YorkU-Datasets#has">2.5 与路测配套的 HAS 日志</a>
+</p>
+</details>
+</li>
+<li>
+<details>
+<summary><a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SYSUNav-Datasets">中山大学 SYSUNav 数据集</a></summary>
+<p>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SYSUNav-Datasets#route">3.1 校园测试路线</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SYSUNav-Datasets#sysunav-rig">3.2 同一辆小车上的四部手机</a><br>
+<a href="https://github.com/DingYiGNSS/SYSUNAV-WIKI/wiki/SYSUNav-Datasets#sysunav-data">3.3 一次采集里有哪些数据</a>
+</p>
+</details>
+</li>
 </ol>
 </details>
