@@ -1,0 +1,44 @@
+3 epochs: N, u, D, g, x
+[[ 101. -100.    0.]
+ [-100.  201. -100.]
+ [   0. -100.  101.]]
+[-1000.    12.  1023.]
+[101.        101.990099    2.9512669]
+[-1000.         -978.0990099    63.986312 ]
+[ 1.6512615 11.6677741 21.6809644]
+4 epochs: N, u, D, g, x
+[[ 101. -100.    0.    0.]
+ [-100.  201. -100.    0.]
+ [   0. -100.  201. -100.]
+ [   0.    0. -100.  101.]]
+[-1000.    12.    23.  1034.]
+[101.        101.990099  102.9512669   3.866664 ]
+[-1000.         -978.0990099  -936.013688    124.8186791]
+[ 2.216797  12.238965  22.2635226 32.2807154]
+QR update matches batch
+with boundary prior [12.238965  22.2635226 32.2807154] without prior [12.990099 23.       33.009901]
+eliminate B first
+[[ 8001. -2000. -2000. -2000. -2000.]
+ [-2000.  8001. -2000. -2000. -2000.]
+ [-2000. -2000.  8001. -2000. -2000.]
+ [-2000. -2000. -2000.  8001. -2000.]
+ [-2000. -2000. -2000. -2000.  8001.]]
+eliminate positions first, B information 4.99950004999846
+epochs, scalar states, dense bytes 1 66 34848
+epochs, scalar states, dense bytes 5 170 231200
+epochs, scalar states, dense bytes 10 300 720000
+epochs, scalar states, dense bytes 20 560 2508800
+epochs, scalar states, dense bytes 60 1600 20480000
+epochs, scalar states, dense bytes 100 2640 55756800
+epochs, scalar states, dense bytes 600 15640 1956876800
+epochs, scalar states, dense bytes 3600 93640 70147596800
+Givens step, columns p3, p4 and RHS
+[[ 10.1464904  -9.8556246 -92.2499952]
+ [ -0.          1.6931225  53.6397552]
+ [  0.          1.         34.       ]]
+Givens step, columns p3, p4 and RHS
+[[ 10.1464904  -9.8556246 -92.2499952]
+ [ -0.          1.9663835  63.4762653]
+ [  0.          0.          1.9967679]]
+same recovered solution [positions, B] [ 0.1119988 10.1220678 20.1320068 30.1219778 40.1119488  2.198    ]
+TDCP covariance rank = 2. All checks passed.

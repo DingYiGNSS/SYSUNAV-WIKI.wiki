@@ -1,6 +1,6 @@
 # 4.10 重新线性化与对照实验
 
-[上一篇 4.9](FGO-09-Multi-Epoch-Estimation) · [第 4 章 因子图优化（FGO）](FGO-Home)
+[上一篇 4.9](FGO-09-Multi-Epoch-Estimation) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.11 滑动窗口、iSAM 与 iSAM2](FGO-11-iSAM-and-iSAM2)
 
 <a name="fgo-4-10-1"></a>
 
@@ -349,4 +349,4 @@ python examples/fgo_equivalence.py --csv
 
 ---
 
-[上一篇 4.9](FGO-09-Multi-Epoch-Estimation) · [第 4 章 因子图优化（FGO）](FGO-Home)
+[上一篇 4.9](FGO-09-Multi-Epoch-Estimation) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.11 滑动窗口、iSAM 与 iSAM2](FGO-11-iSAM-and-iSAM2)
