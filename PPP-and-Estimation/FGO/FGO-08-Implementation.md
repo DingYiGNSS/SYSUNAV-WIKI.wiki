@@ -172,9 +172,7 @@ FGO 在获得后续更好的观测之后，可以重新修改之前的位置，�
 FGO 可以在后续历元获得更多信息后，重新检查这一条历史观测的残差，并结合 Huber、Cauchy 等鲁棒核函数重新定权。
 
 ```math
-J=\sum_i\rho\left(
-\mathbf{r}_i^T\mathbf{R}_i^{-1}\mathbf{r}_i
-\right)
+J=\sum_i \rho\bigl(\mathbf{r}_i^T\,\mathbf{R}_i^{-1}\,\mathbf{r}_i\bigr)
 ```
 
 当然，EKF 也可以实现鲁棒估计。FGO 的便利之处在于窗口内的历史观测可以反复参与判断。
