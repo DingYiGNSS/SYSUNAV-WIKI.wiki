@@ -106,3 +106,68 @@ T=np.array([[1.,0.],[0.,1.],[-1.,1.]])
 check(T@T.T,[[1,0,-1],[0,1,1],[-1,1,2]])
 assert np.linalg.matrix_rank(T@T.T)==2
 print('TDCP covariance rank = 2. All checks passed.')
+
+
+# Chapter 4.11: go through the same data with a scalar KF.
+print('\n4.11 scalar KF (epoch, prediction, predicted variance, estimate, variance)')
+mean, variance = 0., 1.
+for i, obs in enumerate(y[1:],start=2):
+    prediction, predvar = mean+10., variance+.01
+    gain = predvar/(predvar+1.)
+    mean = prediction+gain*(obs-prediction)
+    variance = (1.-gain)*predvar
+    *_,estimate,posterior=chain(y[:i])
+    check(estimate[-1],mean)
+    check(posterior[-1,-1],variance)
+    print(i,prediction,predvar,mean,variance)
+check(variance,1./D4[-1])
+for candidate in range(9,14):
+    opt=100.*(candidate-10)/101.
+    check(opt**2+100.*(candidate-opt-10.)**2,(candidate-10.)**2/1.01)
+print('4.11 boundary prior: identical costs at all five trial positions')
+
+# 4.11.4: eliminate first and add observations, or add first and eliminate.
+N23,u23=elimination(A.T@A,A.T@z)
+added=np.array([[0.,-1.,1.],[0.,0.,1.]])
+W=np.diag([100.,1.])
+N234=np.pad(N23,((0,1),(0,1)))+added.T@W@added
+u234=np.r_[u23,0.]+added.T@W@np.array([10.,34.])
+check(N234,Ns)
+check(u234,us)
+check(np.linalg.solve(N234,u234),x4[1:])
+print('N234',N234,'u234',u234,sep='\n')
+for name,m,v in [('correct',10.,1.01),('discard',0.,None),
+                 ('fixed p1',10.,.01),('repeated G2',10.+2.*1.01/2.01,1.01/2.01)]:
+    *_,positions,cov=chain(y[1:],m,v)
+    print(name,positions,'var(p4)',cov[-1,-1])
+
+# Chapter 4.11.6: compare QR, LDL and the system after removing the first conditional.
+U0=U*np.sign(np.diag(U))[:,None]
+d0=(Q.T@z)*np.sign(np.diag(U))
+check(U0[0,0],np.sqrt(101))
+check(d0,g/np.sqrt(D))
+check(U0[1:,1:].T@U0[1:,1:],N23)
+check(U0[1:,1:].T@d0[1:],u23)
+print('old [U | d]',np.column_stack([U0,d0]),sep='\n')
+
+# 4.11.8: compare a frozen tangent with the actual range.
+h=lambda p: np.hypot(p-25.,4.)
+slope=lambda p: (p-25.)/h(p)
+a,b=x[2],x4[2]
+linear=h(a)+slope(a)*(b-a)
+print('range',h(a),slope(a),linear,h(b),h(b)-linear,slope(b))
+
+# 4.11.9: shared ambiguity [p1,p2,B]. Compare the Schur complement with covariance propagation.
+Hjoint=np.array([[1.,0.,0.],[-1.,1.,0.],[1.,0.,1.]])
+Vjoint=np.diag([1.,.01,.0001])
+Tjoint=np.array([[1.,1.,0.],[-1.,0.,1.]])
+zjoint=np.array([0.,10.,2.3])
+Nj=Hjoint.T@np.linalg.solve(Vjoint,Hjoint)
+uj=Hjoint.T@np.linalg.solve(Vjoint,zjoint)
+Np,up=elimination(Nj,uj)
+Vp=Tjoint@Vjoint@Tjoint.T
+check(Vp,np.linalg.solve(Np,np.eye(2)))
+check(Tjoint@zjoint,np.linalg.solve(Np,up))
+check(np.ones(2)@Vp@np.ones(2),.0101)
+print('boundary prior for p2 and B',Tjoint@zjoint,Vp,sep='\n')
+print('All checks passed.')

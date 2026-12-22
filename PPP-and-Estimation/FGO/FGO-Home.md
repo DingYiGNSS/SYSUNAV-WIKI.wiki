@@ -18,7 +18,7 @@
 | [4.8 EKF 对照、代码与学习路线](FGO-08-Implementation) | [EKF 与 FGO 的数学关系](FGO-08-Implementation#fgo-4-8-1)、[FGO 定位精度可能改善的条件](FGO-08-Implementation#fgo-4-8-2)、[在已有 PPP 代码中实现多历元平差](FGO-08-Implementation#fgo-4-8-3)、[FGO 学习与复算顺序](FGO-08-Implementation#fgo-4-8-4)、[LS、SLS、EKF 与 FGO 的估计过程](FGO-08-Implementation#fgo-4-8-5) |
 | [4.9 多历元联合平差与卡尔曼滤波](FGO-09-Multi-Epoch-Estimation) | [把多个历元的 H 叠起来，就得到 FGO 了吗？](FGO-09-Multi-Epoch-Estimation#fgo-4-9-1)、[两历元联合平差怎样推回卡尔曼滤波？](FGO-09-Multi-Epoch-Estimation#fgo-4-9-2)、[状态增广怎样让第三秒的观测修改第一秒的位置？](FGO-09-Multi-Epoch-Estimation#fgo-4-9-3) |
 | [4.10 重新线性化与对照实验](FGO-10-Relinearization-and-Experiments) | [同样保留多个历元，为什么迭代以后结果可能不同？](FGO-10-Relinearization-and-Experiments#fgo-4-10-1)、[纯 PPP 中，重复线性化能带来多大的变化？](FGO-10-Relinearization-and-Experiments#fgo-4-10-2)、[怎样分开验证平滑、重新线性化和鲁棒估计的贡献？](FGO-10-Relinearization-and-Experiments#fgo-4-10-3) |
-| [4.11 滑动窗口、iSAM 与 iSAM2](FGO-11-iSAM-and-iSAM2) | 从滑动窗口、增量 QR、iSAM 到 iSAM2 贝叶斯树、重新线性化和回代 |
+| [4.11 滑动窗口、iSAM 与 iSAM2](FGO-11-iSAM-and-iSAM2) | [四历元算例](FGO-11-iSAM-and-iSAM2#sec411-1)、[边缘化与边界先验](FGO-11-iSAM-and-iSAM2#sec411-3)、[增量 QR](FGO-11-iSAM-and-iSAM2#sec411-6)、[iSAM2 贝叶斯树](FGO-11-iSAM-and-iSAM2#sec411-7)、[共享模糊度的联合先验](FGO-11-iSAM-and-iSAM2#sec411-9)、[数值复算与附录](FGO-11-iSAM-and-iSAM2#sec411-extra) |
 | [4.12 GTSAM 与 PPP/IMU 求解器](FGO-12-GTSAM-and-PPP-IMU) | 从 Eigen 批量平差、共享模糊度消元到 GTSAM、IMU、固定滞后和实现验证 |
 
 [第 4.2 篇的交互示例](FGO-02-Two-Epoch-PPP#fgo-two-epoch-graph) · [数值复算脚本（Python）](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_check.py)
