@@ -637,7 +637,7 @@ r_{\mathrm{late}}=\frac{1}{K}\sum_{k=1}^{K}\mathbf 1(T_k>D_k).
 
 回到最初那条 G03 相位观测，物理模型决定这条观测应当怎样写，弧段管理决定它与哪几秒共享模糊度，窗口决定哪些状态仍能调整，消元顺序决定分解过程中产生多少连接，增量算法决定前一次算出的哪些结果还可以使用。沿着这条观测逐项追踪，就能明确一次定位结果的变化发生在哪一步，也能判断引入 GTSAM 具体节省了哪部分开发和计算工作。
 
-随包的 `examples/fgo_incremental.py` 还复算了本章的五位置共享模糊度例子。脚本仅依赖 Python 3 与 NumPy，用于检验线性代数关系。文中 C++ 片段说明接口组织方式，未包含业务函数、完整工程和真实观测数据。
+五位置共享模糊度例子可用[增量求解复算脚本](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_incremental.py)复算。脚本仅依赖 Python 3 与 NumPy，用于检验线性代数关系。文中 C++ 片段说明接口组织方式，未包含业务函数、完整工程和真实观测数据。
 
 ---
 

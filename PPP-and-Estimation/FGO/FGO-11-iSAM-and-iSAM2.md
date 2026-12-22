@@ -1,6 +1,6 @@
 # 4.11 实时因子图优化中的滑动窗口、iSAM 与 iSAM2
 
-[第 4 章 因子图优化](FGO-Home)　·　承接 4.10《重新线性化与对照实验》　·　[下一篇 4.12　GTSAM 与 PPP/IMU 求解器](FGO-12-GTSAM-and-PPP-IMU)
+[上一篇 4.10 重新线性化与对照实验](FGO-10-Relinearization-and-Experiments) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.12 GTSAM 与 PPP/IMU 求解器](FGO-12-GTSAM-and-PPP-IMU)
 
 前一节讨论重新线性化时，关注的是重新计算历史观测能否改善定位精度。转到实时处理以后，同一件事又带来一个计算问题。假设第 100 秒已经完成了 PPP 联合平差，第 101 秒只增加了几十条 GNSS 观测和一段 IMU 数据，前 100 秒已经算过的部分还需要再算多少？
 
@@ -545,8 +545,8 @@ iSAM2 的 Gauss–Newton 更新还可通过 wildfire 阈值限制很小的回代
 
 1 Hz GNSS 与 100 Hz IMU 组合时，1 秒是相邻两次 GNSS 到达的名义间隔，10 ms 是相邻两次 IMU 传播的名义间隔。允许后台优化每秒更新一次，不意味着高频惯导传播可以被阻塞一整秒。实际时限取决于导航输出要求，需分别测量传播耗时、优化耗时及最终输出延迟。
 
-本章三历元到四历元的计算可用随包的 `examples/fgo_incremental.py` 复算。程序分别检查批量解、已有 QR 结果追加新行、分解结果复用、边缘化先验及直接丢弃旧观测的差异。
+本章三历元到四历元的计算可用[增量求解复算脚本](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_incremental.py)复算。程序分别检查批量解、已有 QR 结果追加新行、分解结果复用、边缘化先验及直接丢弃旧观测的差异。[查看参考输出](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_incremental_results.txt)
 
 ---
 
-[下一篇 4.12　GTSAM 与 PPP/IMU 求解器](FGO-12-GTSAM-and-PPP-IMU)
+[上一篇 4.10 重新线性化与对照实验](FGO-10-Relinearization-and-Experiments) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.12 GTSAM 与 PPP/IMU 求解器](FGO-12-GTSAM-and-PPP-IMU)
