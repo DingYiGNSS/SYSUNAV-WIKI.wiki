@@ -2,6 +2,11 @@
 
 [上一篇 4.10 重新线性化与对照实验](FGO-10-Relinearization-and-Experiments) · [第 4 章 因子图优化（FGO）](FGO-Home) · [下一篇 4.12 GTSAM 与 PPP/IMU 求解器](FGO-12-GTSAM-and-PPP-IMU)
 
+**两处推导速查**
+
+- **KF 符号与计算**　[帽子、竖线和 P](#kf-notation) · [误差 e、标准差 0.1 与 Q、R](#kf-model) · [第二秒逐式代入](#kf-update) · [用最小二乘推出卡尔曼增益](#kf-wls)
+- **加权最小二乘与法方程**　[五条原始方程](#ls-model) · [残差怎样组成 J₃](#ls-cost) · [对三个位置分别求导](#ls-scalar) · [矩阵求导](#ls-matrix) · [逐行累加 N 和 u](#ls-rows) · [对照 KF 的位置与方差](#ls-check)
+
 **第 4 秒到了。第 1 秒退出窗口，它对定位还有多少影响？**
 
 同一辆车，四次 GNSS 位置观测为 0、12、23、34 m，每秒前进约 10 m，窗口只保留三个位置。若保留第一秒传下来的信息，第 4 秒解为 **32.280715 m**。若把有关第一秒的两条观测直接删掉，第 4 秒解为 **33.009901 m**。两次计算使用同样大小的窗口，差了约 **0.729 m**。
@@ -20,9 +25,9 @@
 - [4.11.10 如何把上述方法组合成一个实时定位程序？](#sec411-10)
 - [附录　五历元设计矩阵、百历元 SLS、求解器对照与数值复算](#sec411-extra)
 
-**从 4.11.3 到 4.11.5 的推导顺序**
+**从观测方程到窗口更新**
 
-先处理窗口左边。第一秒的位置和第一段位移合成一条约束第二秒的方程，再从窗口右边接入第四秒的新位移和新位置。新方程组写好后，还剩下一个计算问题。上一秒已经完成的消元，哪些部分可以直接沿用？这一步把 SLS 引向了增量分解。
+4.11.1 从状态方程和观测方程算出逐秒 KF 结果。4.11.2 把同一批数据写成五行设计矩阵，对代价函数求导得到法方程。从 4.11.3 开始处理窗口左边。第一秒的位置和第一段位移合成一条约束第二秒的方程，再从窗口右边接入第四秒的新位移和新位置。新方程组写好后，还剩下一个计算问题。上一秒已经完成的消元，哪些部分可以直接沿用？这一步把 SLS 引向了增量分解。
 
 <a name="sec411-1"></a>
 
@@ -43,31 +48,343 @@
 
 有一个矛盾贯穿整章。按第 1 秒位置和三段位移向前推，第 4 秒应该在 $`0+10+10+10=30`$ m 附近。第 4 秒 GNSS 却给出了 34 m。中间两秒也有自己的观测。联合平差究竟应当相信哪一个数？
 
-### 先用熟悉的 EKF 算一个参照值
+<a name="kf-notation"></a>
 
-一维模型是线性的，此时 EKF 就是普通 KF。令 $`\hat p_{k|j}`$ 表示使用截至第 $`j`$ 秒的观测估计第 $`k`$ 秒的位置，$`P_{k|j}`$ 表示对应的方差。第一秒只有一次位置观测，采用无额外先验的初始化，
+### 4.11.1.1 从第二秒的一行结果读懂帽子、竖线和大小写
 
-```math
-\hat p_{1|1}=0,\qquad P_{1|1}=1.
-```
+先看第二秒 GNSS 刚到达的瞬间。此前依据第一秒的位置和一段位移，预测车辆在 10 m。第二秒 GNSS 测出了 12 m。融合后得到约 11.005 m。**三个数都在描述第二秒，但各自使用的信息不同。**
 
-位移观测为 10 m，运动传播的不确定度为 $`0.1^2=0.01`$ m²。第 2 秒 GNSS 尚未使用时，
+| 符号 | 本例的数值 | 它回答的问题 |
+|---|---:|---|
+| $`p_2`$ | 未知 | 车辆第二秒究竟在哪里？ |
+| $`z_2`$ | 12 m | 第二秒 GNSS 实际报出了什么数？ |
+| $`\hat p_{2\mid1}`$ | 10 m | 第二秒 GNSS 更新之前，能预测到哪里？ |
+| $`\hat p_{2\mid2}`$ | 11.004975 m | 把第二秒 GNSS 也用上后，估计位置在哪里？ |
+| $`P_{2\mid1}`$ | 1.01 m² | 预测位置的误差方差有多大？ |
+| $`P_{2\mid2}`$ | 0.502488 m² | 用第二秒 GNSS 更新后，位置误差方差有多大？ |
 
-```math
-\hat p_{2|1}=0+10=10,\qquad P_{2|1}=1+0.01=1.01.
-```
-
-再融合第 2 秒的 GNSS 位置 12 m，
+**帽子表示估计值。** 以一个假设的真值为例，若第二秒真实位置恰好为 11.2 m，GNSS 读数为 12 m，融合结果为 11.004975 m，那么下面三个量可以同时出现。
 
 ```math
 \begin{aligned}
-K_2&=\frac{1.01}{1.01+1}=0.502488,\\
-\hat p_{2|2}&=10+K_2(12-10)=11.004975,\\
-P_{2|2}&=(1-K_2)1.01=0.502488.
+\text{观测误差}\quad e_2
+&=z_2-p_2=12-11.2=0.8\ \mathrm{m},\\
+\text{估计误差}\quad\tilde p_{2\mid2}
+&=p_2-\hat p_{2\mid2}=11.2-11.004975\\
+&=0.195025\ \mathrm{m},\\
+\text{新息}\quad\nu_2
+&=z_2-\hat p_{2\mid1}=12-10=2\ \mathrm{m}.
 \end{aligned}
 ```
 
-第 3 与第 4 秒重复同一组公式。以下全部结果均使用未舍入的中间量计算。
+真值 11.2 m 只用于区分概念，不参与后续计算。在线运行时通常不知道真值，所以前两个误差无法直接算出。新息只需要观测与预测，可以在更新之前直接算出。本章始终采用“观测减真值”定义观测误差，采用“真值减估计”定义状态估计误差。
+
+**下标中间是竖线，读作“在给定……的条件下”。** $`\hat p_{2\mid1}`$ 中的 $`2\mid1`$ 没有做减法。左边指出要估计第几秒，右边指出 GNSS 位置观测已用到第几秒。本例默认传播到目标时刻所需的位移输入已经到达。这样，即使右边写 1，从第一秒到第二秒的位移仍然可以用于预测。
+
+| 记号 | 已经用到哪些信息 | 含义 |
+|---|---|---|
+| $`\hat p_{1\mid1}`$ | 第 1 秒 GNSS | 第 1 秒初始化 |
+| $`\hat p_{2\mid1}`$ | 第 1 秒 GNSS 和第一段位移 | 第 2 秒预测 |
+| $`\hat p_{2\mid2}`$ | 上述信息加第 2 秒 GNSS | 第 2 秒滤波 |
+| $`\hat p_{3\mid2}`$ | 前两秒 GNSS 和前两段位移 | 第 3 秒预测 |
+| $`\hat p_{3\mid3}`$ | 再加第 3 秒 GNSS | 第 3 秒滤波 |
+| $`\hat p_{2\mid3}`$ | 用截至第 3 秒的信息，回头估计第 2 秒 | 第 2 秒平滑 |
+| $`\hat p_{1\mid4}`$ | 用截至第 4 秒的信息，回头估计第 1 秒 | 保留完整历史时的第 1 秒平滑 |
+
+概括起来，对 $`\hat p_{k\mid j}`$，$`k>j`$ 是预测，$`k=j`$ 是滤波，$`k<j`$ 是平滑。$`P_{k\mid j}`$ 的两个下标采用相同约定。
+
+#### 小写 e 与大写 E 有什么关系？
+
+小写 $`e_k`$ 表示某次观测的误差。大写 $`E[\cdot]`$ 表示数学期望，即在给定统计模型下对可能结果取概率加权平均。例如 $`E[e_k]=0`$ 表示误差长期平均为零，单次误差仍可为正或为负。
+
+误差方差的定义为
+
+```math
+\mathrm{Var}(e_k)=E[(e_k-E[e_k])^2].
+```
+
+在零均值假设下，它化为 $`E[e_k^2]`$。同理，若状态估计误差均值为零，标量位置估计的误差方差可写成
+
+```math
+P_{k\mid j}=E[\tilde p_{k\mid j}^{\,2}]
+=E[(p_k-\hat p_{k\mid j})^2].
+```
+
+对于 PPP 的多维状态，令 $`\tilde{\mathbf x}=\mathbf x-\hat{\mathbf x}`$。零均值误差下有
+
+```math
+\mathbf P=E[\tilde{\mathbf x}\tilde{\mathbf x}^{T}].
+```
+
+例如 ECEF 位置对应的子矩阵为
+
+```math
+\mathbf P_r=
+\begin{bmatrix}
+\sigma_X^2&\sigma_{XY}&\sigma_{XZ}\\
+\sigma_{YX}&\sigma_Y^2&\sigma_{YZ}\\
+\sigma_{ZX}&\sigma_{ZY}&\sigma_Z^2
+\end{bmatrix}.
+```
+
+一维算例只保留一个位置分量，协方差矩阵因此缩成了一个数。若 $`P=1.01`$ m²，对应的标准差是 $`\sqrt{1.01}\approx1.004988`$ m。位置、标准差的单位是米，方差的单位是平方米。
+
+<a name="kf-model"></a>
+
+### 4.11.1.2 从两条传感器方程得到 F、H、Q、R
+
+只取第一秒到第二秒，原始信息写成
+
+```math
+\begin{aligned}
+z_1&=p_1+e_1=0,\\
+d_{12}&=p_2-p_1+e_{12}=10,\\
+z_2&=p_2+e_2=12.
+\end{aligned}
+```
+
+这里 $`e_1,e_2`$ 是 GNSS 位置观测误差，$`e_{12}`$ 是第一段位移的观测误差。下标 12 表示从第 1 秒到第 2 秒。$`d_{12}`$ 的数值 10 m 是传感器给出的位移，0.1 m 则描述重复测量时位移误差的标准差。
+
+| 传感器 | 这次测到了什么 | 误差模型 | 方差 | 用于加权时的方差倒数 |
+|---|---:|---|---:|---:|
+| GNSS 位置 | 第二秒 12 m | $`e_2\sim\mathcal N(0,1^2)`$ | $`1^2=1`$ m² | 1 m⁻² |
+| 独立位移 | 第一段 10 m | $`e_{12}\sim\mathcal N(0,0.1^2)`$ | $`0.1^2=0.01`$ m² | 100 m⁻² |
+
+0.1 m 是本例给定的精度假设。实测位移是 10 m 并不能推导出它的精度。若改用另一台传感器，同样测出 10 m，标准差也可能是 0.5 m。那时方差变为 0.25 m²，权重为 4 m⁻²。后面的预测和联合平差都会随之改变。
+
+#### 状态方程如何得到？
+
+把第一段位移方程移项，
+
+```math
+\begin{aligned}
+d_{12}&=p_2-p_1+e_{12},\\
+p_2&=p_1+d_{12}-e_{12}.
+\end{aligned}
+```
+
+将运动传播误差记为 $`w_2=-e_{12}`$，就得到
+
+```math
+p_2=p_1+10+w_2.
+```
+
+误差乘以 $`-1`$ 后方差不变，因为 $`\mathrm{Var}(-e_{12})=(-1)^2\mathrm{Var}(e_{12})`$。一般 EKF 状态方程及本例的一维形式分别为
+
+```math
+\begin{aligned}
+\mathbf x_k&=f(\mathbf x_{k-1},\mathbf d_k)+\mathbf w_k,\\
+p_k&=p_{k-1}+d_{k-1,k}+w_k.
+\end{aligned}
+```
+
+本例上一秒的位置若增加 1 m，位移保持不变，预测位置也增加 1 m，因而
+
+```math
+F_k=\frac{\partial f}{\partial p_{k-1}}
+=\frac{\partial(p_{k-1}+d_{k-1,k})}{\partial p_{k-1}}=1,
+\qquad Q_k=\mathrm{Var}(w_k)=0.01\ \mathrm{m}^2.
+```
+
+#### 观测方程如何得到？
+
+一般 EKF 观测方程为 $`\mathbf z_k=h(\mathbf x_k)+\mathbf e_k`$。本例 GNSS 直接给出位置，$`h(p_k)=p_k`$，所以
+
+```math
+z_k=p_k+e_k,\qquad H_k=\frac{\partial h}{\partial p_k}=1,\qquad
+R_k=\mathrm{Var}(e_k)=1\ \mathrm{m}^2.
+```
+
+$`Q_k`$ 描述这一次运动传播新引入的不确定度，$`R_k`$ 描述本次 GNSS 观测的不确定度，$`P_{k\mid j}`$ 描述已经综合相应信息之后的状态不确定度。第 1 秒初始化时 $`P_{1\mid1}=R_1`$，后续通常不再相等。
+
+由于两个函数都是线性的，EKF 的线性化在这里恰好是精确的，下面用 KF 计算即可。在原始 PPP 中，伪距对接收机坐标的偏导由视线向量决定，不能照搬本例的 $`H_k=1`$。
+
+<a name="kf-update"></a>
+
+### 4.11.1.3 用通用公式逐步算出第二秒
+
+把第二秒用到的符号放在一起，按实际计算先后顺序排列。表中后三行的数字会在下面逐项算出。
+
+| 符号 | 在方程里做什么 | 第二秒的取值 |
+|---|---|---|
+| $`d_{12}`$ | 从第一秒传播到第二秒的位移输入 | 10 m |
+| $`F_2`$ | 预测位置对上次位置的导数 | 1 |
+| $`Q_2`$ | 这一段位移的不确定度，以方差表示 | 0.01 m² |
+| $`z_2`$ | 第二秒 GNSS 给出的位置 | 12 m |
+| $`H_2`$ | 预测观测对当前位置的导数 | 1 |
+| $`R_2`$ | 本次 GNSS 观测的误差方差 | 1 m² |
+| $`\nu_2`$ | 实际观测减预测观测，称为新息（innovation） | 2 m |
+| $`S_2`$ | 新息的方差 | 2.01 m² |
+| $`K_2`$ | 新息参与状态修正的比例，称为卡尔曼增益 | 0.502488 |
+
+#### 第一步　第一秒初始化
+
+第一秒只有一次 GNSS 位置观测，没有额外位置先验。最小化 $`(p_1-z_1)^2/R_1`$ 得到 $`\hat p_{1\mid1}=z_1`$。此时估计误差为 $`p_1-z_1=-e_1`$，所以
+
+```math
+\boxed{\hat p_{1\mid1}=0\ \mathrm{m},\qquad P_{1\mid1}=1\ \mathrm{m}^2.}
+```
+
+这里的 0 是观测值，方差 1 允许后续联合估计修正这个位置。若第一秒是无误差的已知控制点，处理方式就会不同。
+
+#### 第二步　状态预测
+
+通用公式与数值代入写在一起，
+
+```math
+\begin{aligned}
+\hat{\mathbf x}_{k\mid k-1}&=f(\hat{\mathbf x}_{k-1\mid k-1},\mathbf d_k),\\
+\hat p_{2\mid1}&=\hat p_{1\mid1}+d_{12}\\
+&=0+10=10\ \mathrm{m}.
+\end{aligned}
+```
+
+传播误差 $`w_2`$ 的具体取值未知。它的均值为零，预测均值只加 10 m。它的方差为 0.01 m²，下一步需要加到方差里。
+
+#### 第三步　预测协方差，为什么是 1 加 0.01？
+
+通用时间更新公式为
+
+```math
+\mathbf P_{k\mid k-1}=\mathbf F_k\mathbf P_{k-1\mid k-1}\mathbf F_k^T+\mathbf Q_k.
+```
+
+在这个例子里可以直接从误差方程推出它。真实状态减去预测状态，
+
+```math
+\begin{aligned}
+p_2-\hat p_{2\mid1}
+&=(p_1+10+w_2)-(\hat p_{1\mid1}+10)\\
+&=(p_1-\hat p_{1\mid1})+w_2,\\
+\tilde p_{2\mid1}&=\tilde p_{1\mid1}+w_2.
+\end{aligned}
+```
+
+两边平方、取数学期望，
+
+```math
+\begin{aligned}
+P_{2\mid1}
+&=E[(\tilde p_{1\mid1}+w_2)^2]\\
+&=E[\tilde p_{1\mid1}^{\,2}]
+  +2E[\tilde p_{1\mid1}w_2]+E[w_2^2]\\
+&=P_{1\mid1}+0+Q_2\\
+&=1\times1\times1+0.01\\
+&=\boxed{1.01\ \mathrm{m}^2}.
+\end{aligned}
+```
+
+交叉项为零用到了第一秒位置误差与独立位移误差互不相关、均值为零的假设。若位移由同一批 GNSS 位置作差得到，交叉项一般不为零。把这种位移当作独立观测会影响计算结果。
+
+#### 第四步　计算新息和新息方差
+
+新息衡量实际观测与预测观测之差。新息方差衡量正常误差下这个差值应当有多大的波动。
+
+```math
+\begin{aligned}
+\boldsymbol\nu_k&=\mathbf z_k-h(\hat{\mathbf x}_{k\mid k-1}),\\
+\nu_2&=z_2-\hat p_{2\mid1}=12-10=2\ \mathrm{m},\\[3pt]
+\mathbf S_k&=\mathbf H_k\mathbf P_{k\mid k-1}\mathbf H_k^T+\mathbf R_k,\\
+S_2&=1\times1.01\times1+1=2.01\ \mathrm{m}^2.
+\end{aligned}
+```
+
+这里相减的是位置，相加的是两个独立误差的方差。$`S_2`$ 中的 1.01 来自预测，另一个 1 来自第二秒的新 GNSS 观测。
+
+#### 第五步　计算增益，决定把 2 m 的差值修正多少
+
+```math
+\begin{aligned}
+\mathbf K_k&=\mathbf P_{k\mid k-1}\mathbf H_k^T\mathbf S_k^{-1},\\
+K_2&=\frac{1.01\times1}{1\times1.01\times1+1}
+=\frac{1.01}{2.01}\approx0.502488.
+\end{aligned}
+```
+
+增益略大于 0.5。原因是预测方差 1.01 比新观测方差 1 略大，所以融合位置略偏向 GNSS 一侧。若 GNSS 方差增大，分母增大，更新时采用的新息比例就会减小。
+
+#### 第六步　更新位置和协方差
+
+```math
+\begin{aligned}
+\hat{\mathbf x}_{k\mid k}
+&=\hat{\mathbf x}_{k\mid k-1}+\mathbf K_k\boldsymbol\nu_k,\\
+\hat p_{2\mid2}
+&=10+\frac{1.01}{2.01}\times(12-10)\\
+&=\boxed{11.004975\ \mathrm{m}}.
+\end{aligned}
+```
+
+采用最优增益时，协方差更新的简化式为
+
+```math
+\begin{aligned}
+\mathbf P_{k\mid k}
+&=(\mathbf I-\mathbf K_k\mathbf H_k)\mathbf P_{k\mid k-1},\\
+P_{2\mid2}
+&=\left(1-\frac{1.01}{2.01}\times1\right)1.01\\
+&=\boxed{0.502488\ \mathrm{m}^2}.
+\end{aligned}
+```
+
+因此更新后的标准差为 $`\sqrt{0.502488}\approx0.708864`$ m。这里 $`K_2`$ 与 $`P_{2\mid2}`$ 的数值相同，容易让人把它们混为一谈。在标量直接位置观测中，$`P^+=P^-R/(P^-+R)=KR`$。本例恰有 $`R=1`$ m²，所以数值一致。增益是无量纲比例，方差仍以 m² 为单位。
+
+<a name="kf-wls"></a>
+
+### 4.11.1.4 第二秒只有一个未知数，为什么最小二乘能算出同一个增益？
+
+现在只保留第二秒的位置 $`p_2`$。它同时受到两份独立信息的约束。
+
+| 信息 | 目标位置 | 方差 | 对平方和的贡献 |
+|---|---:|---:|---|
+| 第一秒位置加第一段位移 | 10 m | 1.01 m² | $`(p_2-10)^2/1.01`$ |
+| 第二秒 GNSS | 12 m | 1 m² | $`(p_2-12)^2/1`$ |
+
+记这两项之和为 $`J(p_2)`$。对 $`p_2`$ 求导并令其为零，
+
+```math
+\begin{aligned}
+J(p_2)&=\frac{(p_2-10)^2}{1.01}+\frac{(p_2-12)^2}{1},\\
+0&=\frac{2(p_2-10)}{1.01}+2(p_2-12),\\
+\left(\frac{1}{1.01}+1\right)p_2&=\frac{10}{1.01}+12,\\
+\hat p_{2\mid2}&=\frac{10/1.01+12}{1/1.01+1}=11.004975\ \mathrm{m},\\
+P_{2\mid2}&=\left(\frac{1}{1.01}+1\right)^{-1}=0.502488\ \mathrm{m}^2.
+\end{aligned}
+```
+
+两条信息的权相加得到总信息量，总信息量的倒数是融合方差。这已经是一个一维法方程。左边的系数为 $`N`$，右边的数为 $`u`$，求解即 $`\hat p=u/N`$。
+
+进一步令 $`x^-`$ 为预测值，$`P^-`$ 为预测方差，$`z`$ 为观测，$`R`$ 为观测方差。上标 $`-`$ 表示观测更新前，$`+`$ 表示更新后。沿用同一套推导，
+
+```math
+\begin{aligned}
+J(x)&=\frac{(x-x^-)^2}{P^-}+\frac{(x-z)^2}{R},\\
+0&=\frac12\frac{dJ}{dx}
+=\frac{x-x^-}{P^-}+\frac{x-z}{R},\\
+0&=R(x-x^-)+P^-(x-z),\\
+(R+P^-)x&=Rx^-+P^-z,\\
+\hat x^+&=\frac{(R+P^-)x^-+P^-(z-x^-)}{R+P^-}\\
+&=x^-+\underbrace{\frac{P^-}{P^-+R}}_{K}(z-x^-).
+\end{aligned}
+```
+
+卡尔曼增益从加权平均的代数整理中直接出现了。此处的推导针对标量、直接观测、独立误差。之后把 $`p_1,p_2,p_3`$ 同时保留，最小二乘仍在做相同的事情，只是要对三个位置分别求导。
+
+### 4.11.1.5 从第二秒继续算到第四秒
+
+第三秒的预测使用第二秒的更新值。具体为
+
+```math
+\begin{aligned}
+\hat p_{3\mid2}&=11.004975+10=21.004975\ \mathrm{m},\\
+P_{3\mid2}&=0.502488+0.01=0.512488\ \mathrm{m}^2,\\
+\nu_3&=23-21.004975=1.995025\ \mathrm{m},\\
+K_3&=\frac{P_{3\mid2}}{P_{3\mid2}+1}\approx0.338838,\\
+\hat p_{3\mid3}&=\hat p_{3\mid2}+K_3\nu_3\approx21.680964\ \mathrm{m}.
+\end{aligned}
+```
+
+下表各项均由未舍入的中间量计算。
 
 | 秒 | 预测位置 / m | 预测方差 / m² | GNSS / m | 更新后位置 / m | 更新后方差 / m² |
 |---|---:|---:|---:|---:|---:|
@@ -82,11 +399,31 @@ P_{2|2}&=(1-K_2)1.01=0.502488.
 
 ## 4.11.2 第三秒平差完成以后，程序中究竟保存了什么？
 
-先把时间停在第 3 秒。前向 KF 一般只需把当前估计及协方差继续传下去。若保留三个位置一起平差，则可以把同样的观测逐行列出。
+<a name="ls-model"></a>
 
-### 从五条物理信息写成五行 H
+### 4.11.2.1 同一段位移，在 KF 和联合平差里各写在哪？
 
-记 $`G_i`$ 为第 $`i`$ 秒的位置观测，$`D_{ij}`$ 为从第 $`i`$ 秒到第 $`j`$ 秒的位移观测。每一个代号都指一条带精度的方程，也就是本例的一个因子。
+先把时间停在第 3 秒。KF 已得当前位置 21.680964 m。现在回到原始观测，独立做一次三历元联合平差，检验能否得到相同的当前解。
+
+令 $`G_i`$ 表示第 $`i`$ 秒的 GNSS 位置因子，$`D_{ij}`$ 表示第 $`i`$ 秒到第 $`j`$ 秒的位移因子。一个因子在这里对应一条带有精度信息的观测关系。未知数与五条方程为
+
+```math
+\mathbf p=\begin{bmatrix}p_1\\p_2\\p_3\end{bmatrix},
+\qquad
+\begin{aligned}
+G_1:\quad 0&=p_1+e_1,\\
+G_2:\quad 12&=p_2+e_2,\\
+G_3:\quad 23&=p_3+e_3,\\
+D_{12}:\quad 10&=p_2-p_1+e_{12},\\
+D_{23}:\quad 10&=p_3-p_2+e_{23}.
+\end{aligned}
+```
+
+例如 $`D_{12}`$ 在 KF 中写成 $`p_2=p_1+10+w_2`$，用于把第 1 秒的估计传播到第 2 秒。在联合平差中它写成 $`10=p_2-p_1+e_{12}`$，同时约束两个位置。令 $`w_2=-e_{12}`$ 就能从一种写法得到另一种。**这段位移在每种解法中只贡献一次。** 本节直接使用五条原始观测，因此不会再把 KF 算过的 10 m 预测当作额外一条独立观测加入。
+
+### 4.11.2.2 从五条观测写出 H、y、Σ 和 W
+
+把每条方程中 $`p_1,p_2,p_3`$ 前面的系数依次抄到设计矩阵的一行。以 $`D_{12}`$ 为例，$`p_2-p_1`$ 等于 $`-1p_1+1p_2+0p_3`$，所以这一行是 $`[-1,1,0]`$。
 
 | 因子 | 忽略噪声写出的观测关系 | 对 $`[p_1,p_2,p_3]`$ 的一行系数 | 右端观测 | 权重 |
 |---|---|---|---:|---:|
@@ -96,51 +433,212 @@ P_{2|2}&=(1-K_2)1.01=0.502488.
 | $`D_{12}`$ | $`p_2-p_1\simeq10`$ | $`[-1,1,0]`$ | 10 | 100 |
 | $`D_{23}`$ | $`p_3-p_2\simeq10`$ | $`[0,-1,1]`$ | 10 | 100 |
 
-位移观测的标准差是位置的十分之一。由于权重为方差的倒数，位移行的权重为 $`1/0.1^2=100`$。写成最小二乘代价函数，
+通用观测方程为 $`\mathbf y=\mathbf H\mathbf p+\mathbf e`$。按表格次序写出全部元素，
+
+```math
+\underbrace{\begin{bmatrix}0\\12\\23\\10\\10\end{bmatrix}}_{\mathbf y}
+=\underbrace{\begin{bmatrix}
+1&0&0\\
+0&1&0\\
+0&0&1\\
+-1&1&0\\
+0&-1&1
+\end{bmatrix}}_{\mathbf H}
+\underbrace{\begin{bmatrix}p_1\\p_2\\p_3\end{bmatrix}}_{\mathbf p}
++\underbrace{\begin{bmatrix}e_1\\e_2\\e_3\\e_{12}\\e_{23}\end{bmatrix}}_{\mathbf e}.
+```
+
+上一节 KF 的 $`H_k=1`$ 描述一条 GNSS 位置观测对本历元位置的偏导。这里的 $`\mathbf H`$ 把三个位置列和两条运动关系放在一起，因而有 5 行、3 列。上下两处的 H 所对应的未知数集合不同。
+
+五条观测相互独立。协方差矩阵为
+
+```math
+\boldsymbol\Sigma=
+\begin{bmatrix}
+1&0&0&0&0\\
+0&1&0&0&0\\
+0&0&1&0&0\\
+0&0&0&0.01&0\\
+0&0&0&0&0.01
+\end{bmatrix}.
+```
+
+取权矩阵为协方差的逆，得到
+
+```math
+\mathbf W=\boldsymbol\Sigma^{-1}=
+\begin{bmatrix}
+1&0&0&0&0\\
+0&1&0&0&0\\
+0&0&1&0&0\\
+0&0&0&100&0\\
+0&0&0&0&100
+\end{bmatrix}.
+```
+
+传统测量平差中常用 $`\mathbf P`$ 表示权矩阵。本章约定 $`\mathbf P`$ 表示状态估计误差协方差，$`\boldsymbol\Sigma`$ 表示观测误差协方差，$`\mathbf W`$ 表示权矩阵。观测相关时 $`\mathbf W`$ 一般有非零的交叉项，不能仅对每个方差单独取倒数。
+
+<a name="ls-cost"></a>
+
+### 4.11.2.3 J₃ 从哪来？先把五个残差逐个写出来
+
+设某一组待检验的位置为 $`\mathbf p`$。用这组位置计算五个理论值，再减掉实测值，得到
 
 ```math
 \begin{aligned}
-J_3={}&p_1^2+(p_2-12)^2+(p_3-23)^2\\
+\mathbf v(\mathbf p)&=\mathbf H\mathbf p-\mathbf y\\
+&=\begin{bmatrix}
+p_1\\p_2\\p_3\\p_2-p_1\\p_3-p_2
+\end{bmatrix}
+-\begin{bmatrix}0\\12\\23\\10\\10\end{bmatrix}\\
+&=\begin{bmatrix}
+p_1-0\\
+p_2-12\\
+p_3-23\\
+p_2-p_1-10\\
+p_3-p_2-10
+\end{bmatrix}.
+\end{aligned}
+```
+
+这里的 $`\mathbf v`$ 按“计算减观测”定义。原始误差 $`\mathbf e`$ 按“观测减真值对应的理论量”定义。在真实参数处，$`\mathbf v(\mathbf p_{\mathrm{true}})=-\mathbf e`$。在估计值处，$`\mathbf v(\hat{\mathbf p})`$ 是验后残差。KF 中的 $`\nu_k`$ 是观测更新前的新息。这三个量的使用时刻和参考值不同。
+
+**为什么要平方再除以方差？** 假设两条观测的残差都为 0.2 m。对 GNSS 位置而言，这只是 $`0.2/1=0.2`$ 个标准差。对位移而言，已经是 $`0.2/0.1=2`$ 个标准差。标准化后再平方，代价分别为 0.04 和 4，相差 100 倍。原来量纲不同或精度不同的残差由此能放在同一个平方和中比较。
+
+在独立高斯误差假设下，第 $`i`$ 条观测的概率密度包含 $`\exp[-v_i^2/(2\sigma_i^2)]`$。各条观测的联合密度为这些密度之积。取负对数后，乘积变成求和。当方差已知且不随待估参数变化时，去掉与位置无关的常数和公共系数 $`1/2`$，得到
+
+```math
+J_3(\mathbf p)=\mathbf v^T\mathbf W\mathbf v
+=\sum_{i=1}^{5}\frac{v_i^2}{\sigma_i^2}
+=\sum_{i=1}^{5}\omega_i v_i^2.
+```
+
+下标 3 表示观测已经用到第三个历元，所以此处一共五项。用 $`\omega_i=1/\sigma_i^2`$ 表示第 $`i`$ 行的权，与传播误差 $`w_k`$ 区分。
+
+| 因子 | 残差 $`v_i`$ | 标准差 / m | 行权 $`\omega_i`$ | 该行代价 |
+|---|---|---:|---:|---|
+| $`G_1`$ | $`p_1-0`$ | 1 | 1 | $`p_1^2`$ |
+| $`G_2`$ | $`p_2-12`$ | 1 | 1 | $`(p_2-12)^2`$ |
+| $`G_3`$ | $`p_3-23`$ | 1 | 1 | $`(p_3-23)^2`$ |
+| $`D_{12}`$ | $`p_2-p_1-10`$ | 0.1 | 100 | $`100(p_2-p_1-10)^2`$ |
+| $`D_{23}`$ | $`p_3-p_2-10`$ | 0.1 | 100 | $`100(p_3-p_2-10)^2`$ |
+
+把最后一列相加，得到
+
+```math
+\boxed{\begin{aligned}
+J_3(p_1,p_2,p_3)
+={}&p_1^2+(p_2-12)^2+(p_3-23)^2\\
 &+100(p_2-p_1-10)^2\\
 &+100(p_3-p_2-10)^2.
-\end{aligned}
+\end{aligned}}
 ```
 
-这里 $`p_1^2`$ 仅表示 $`(p_1-0)^2/1^2`$。真实位置 $`p_1`$ 仍然可以调整。如果把 $`p_1`$ 直接设成常数 0，就等于假定第一秒的位置完全准确。
+第一项 $`p_1^2`$ 来自 $`(p_1-0)^2/1^2`$。真实位置 $`p_1`$ 可以调整。如果直接令 $`p_1=0`$ 并删除这一列，就会把一次有噪声的位置观测当作完全精确的已知位置。
 
-### H 里的行是怎样进入法方程的？
+还可以代入两条具体轨迹检查代价函数是否符合直觉。
 
-把表中的系数叠成 $`\mathbf H`$，右端叠成 $`\mathbf y`$，权重放在 $`\mathbf W`$ 的对角线上。因本例是线性问题，直接求位置本身。若工程程序求的是改正数，右端要改用观测减计算值。
+| 试探位置 / m | 三条 GNSS 残差 / m | 两条位移残差 / m | $`J_3`$ |
+|---|---|---|---:|
+| $`[0,12,23]`$ | $`[0,0,0]`$ | $`[2,1]`$ | $`100(2^2+1^2)=500`$ |
+| $`[0,10,20]`$ | $`[0,-2,-3]`$ | $`[0,0]`$ | $`2^2+3^2=13`$ |
+
+第一条轨迹逐点经过 GNSS 观测，却与精度很高的位移观测冲突。第二条轨迹满足两段位移，还可以把整条轨迹往前平移一些，进一步降低位置代价。最小二乘求导正是为了找出这三个位置怎样共同调整，能把总代价降到最低。
+
+<a name="ls-scalar"></a>
+
+### 4.11.2.4 逐个对三个位置求导，法方程的三行就出现了
+
+目标是求 $`\hat{\mathbf p}=\arg\min_{\mathbf p}J_3(\mathbf p)`$。三个位置都是独立的待估参数。对某一个位置求偏导时，另外两个暂时固定。所有权为正，三条位置观测使设计矩阵满列秩，所以这个二次函数有唯一最小值。最小值处满足
 
 ```math
-\mathbf N=\mathbf H^T\mathbf W\mathbf H,\qquad
-\mathbf u=\mathbf H^T\mathbf W\mathbf y,\qquad
-\mathbf N\mathbf p=\mathbf u.
+\frac{\partial J_3}{\partial p_1}=0,\qquad
+\frac{\partial J_3}{\partial p_2}=0,\qquad
+\frac{\partial J_3}{\partial p_3}=0.
 ```
 
-以 $`D_{12}`$ 为例。一行 $`[-1,1,0]`$ 对法矩阵和右端的贡献是
+每项求导都使用同一条链式法则，
+
+```math
+\frac{\partial(\omega_i v_i^2)}{\partial p_j}
+=2\omega_i v_i\frac{\partial v_i}{\partial p_j}.
+```
+
+例如 $`v_{12}=p_2-p_1-10`$，对 $`p_1`$ 的偏导为 $`-1`$，对 $`p_2`$ 为 $`+1`$，对 $`p_3`$ 为 0。这三个系数恰好就是设计矩阵的第四行。
+
+#### 第一行　对 $`p_1`$ 求导
+
+只取含 $`p_1`$ 的两项 $`p_1^2+100(p_2-p_1-10)^2`$。令偏导为零，
 
 ```math
 \begin{aligned}
-\Delta\mathbf N&=100
-\begin{bmatrix}-1\\1\\0\end{bmatrix}
-\begin{bmatrix}-1&1&0\end{bmatrix}
-=\begin{bmatrix}100&-100&0\\-100&100&0\\0&0&0\end{bmatrix},\\
-\Delta\mathbf u&=100
-\begin{bmatrix}-1\\1\\0\end{bmatrix}10
-=\begin{bmatrix}-1000\\1000\\0\end{bmatrix}.
+0&=2p_1+2\times100(p_2-p_1-10)(-1)\\
+&=2p_1-200p_2+200p_1+2000\\
+&=202p_1-200p_2+2000.
 \end{aligned}
 ```
 
-另外四行按同样方式累加。下面把每个数字的出处列出来。
+将常数项移到右边，两侧同除以 2，
 
-| 位置 | 对角元从哪里来 | 右端项从哪里来 |
-|---|---|---|
-| $`p_1`$ | $`1+100=101`$ | $`0-1000=-1000`$ |
-| $`p_2`$ | $`1+100+100=201`$ | $`12+1000-1000=12`$ |
-| $`p_3`$ | $`1+100=101`$ | $`23+1000=1023`$ |
+```math
+\boxed{101p_1-100p_2+0p_3=-1000.}
+```
 
-相邻位置的交叉项都是 $`-100`$，因为位移行中一正一负。没有任何一行同时使用 $`p_1`$ 和 $`p_3`$，所以这两个位置之间的直接交叉项为零。
+这个负号来自位移 $`p_2-p_1`$ 中 $`p_1`$ 的负系数。第二条位移不经过第一秒，所以第一行没有 $`p_3`$。
+
+#### 第二行　对 $`p_2`$ 求导
+
+第二个位置同时出现在 $`G_2,D_{12},D_{23}`$ 三条观测中。它是第一段位移的终点，也是第二段位移的起点，因而在两个位移残差中符号相反。
+
+```math
+\begin{aligned}
+0={}&2(p_2-12)\\
+&+200(p_2-p_1-10)(+1)\\
+&+200(p_3-p_2-10)(-1).
+\end{aligned}
+```
+
+先除以 2，再展开，
+
+```math
+\begin{aligned}
+0={}&(p_2-12)+100(p_2-p_1-10)\\
+&-100(p_3-p_2-10)\\
+={}&p_2-12+100p_2-100p_1-1000\\
+&-100p_3+100p_2+1000\\
+={}&-100p_1+201p_2-100p_3-12.
+\end{aligned}
+```
+
+于是
+
+```math
+\boxed{-100p_1+201p_2-100p_3=12.}
+```
+
+系数 201 来自 $`1+100+100`$。两段位移对右端的贡献是 $`+1000`$ 和 $`-1000`$，恰好抵消。这是本例两段位移相等、权重也相等的结果。若第二段位移改为 11 m，第二个右端就会变成 $`12+1000-1100=-88`$。
+
+#### 第三行　对 $`p_3`$ 求导
+
+只剩 $`G_3,D_{23}`$ 两项，
+
+```math
+\begin{aligned}
+0&=2(p_3-23)+200(p_3-p_2-10),\\
+0&=p_3-23+100p_3-100p_2-1000,\\
+0&=-100p_2+101p_3-1023.
+\end{aligned}
+```
+
+得到
+
+```math
+\boxed{0p_1-100p_2+101p_3=1023.}
+```
+
+#### 三行合并　N 和 u 各自代表什么？
+
+把三个位置的系数按列排好，等号右边的常数按行排好，
 
 ```math
 \underbrace{\begin{bmatrix}
@@ -148,17 +646,273 @@ J_3={}&p_1^2+(p_2-12)^2+(p_3-23)^2\\
 -100&201&-100\\
 0&-100&101
 \end{bmatrix}}_{\mathbf N_3}
-\begin{bmatrix}p_1\\p_2\\p_3\end{bmatrix}
+\underbrace{\begin{bmatrix}p_1\\p_2\\p_3\end{bmatrix}}_{\mathbf p}
 =\underbrace{\begin{bmatrix}-1000\\12\\1023\end{bmatrix}}_{\mathbf u_3}.
 ```
 
-解出 $`[1.651261,\ 11.667774,\ 21.680964]`$ m。末端与 KF 相同。前两秒的数已受后续观测影响，例如第 1 秒原始位置观测为 0 m，使用截至第 3 秒的数据后，估计位置为 1.651261 m。
+$`\mathbf N_3`$ 是法矩阵，$`\mathbf u_3`$ 是法方程右端向量，两者下标 3 都表示截至第 3 秒。$`\mathbf u_3`$ 的第二个分量记作 $`(\mathbf u_3)_2=12`$。原始观测向量 $`\mathbf y`$ 有五个数，法方程右端只有三个数，每个待估参数对应一行。后文 QR 分解中的大写 $`\mathbf U`$ 表示上三角矩阵，与此处的小写 $`\mathbf u`$ 是不同的量。
 
-### 一个容易混淆的问题
+<a name="ls-matrix"></a>
 
-窗口马上要移出第 1 秒。是否应该拿刚算出的 1.651261 m 加上位移 10 m，给第 2 秒留下 11.651261 m？
+### 4.11.2.5 矩阵求导怎样得到同一套法方程？
 
-这个数已经用过 $`G_2,G_3,D_{23}`$。如果这三条仍在窗口里，直接使用这个数构造独立先验，就会把同一批信息再带进来。**决定边界先验的第一步，是找出哪几条原始方程随第 1 秒一起退出。** 这一步只需看 H 的第一列。
+逐个求导已经得到全部数字。现在把完全相同的计算写成可直接用于几十个 PPP 参数的形式。
+
+```math
+\begin{aligned}
+J_3(\mathbf p)
+&=(\mathbf H\mathbf p-\mathbf y)^T\mathbf W(\mathbf H\mathbf p-\mathbf y)\\
+&=(\mathbf p^T\mathbf H^T-\mathbf y^T)\mathbf W(\mathbf H\mathbf p-\mathbf y)\\
+&=\mathbf p^T\mathbf H^T\mathbf W\mathbf H\mathbf p
+-\mathbf p^T\mathbf H^T\mathbf W\mathbf y\\
+&\quad-\mathbf y^T\mathbf W\mathbf H\mathbf p+\mathbf y^T\mathbf W\mathbf y.
+\end{aligned}
+```
+
+两个交叉项均为标量，一个标量转置后不变，又有 $`\mathbf W^T=\mathbf W`$，于是
+
+```math
+\mathbf y^T\mathbf W\mathbf H\mathbf p
+=(\mathbf y^T\mathbf W\mathbf H\mathbf p)^T
+=\mathbf p^T\mathbf H^T\mathbf W\mathbf y.
+```
+
+令 $`\mathbf N=\mathbf H^T\mathbf W\mathbf H`$、$`\mathbf u=\mathbf H^T\mathbf W\mathbf y`$、$`C=\mathbf y^T\mathbf W\mathbf y`$，便得到
+
+```math
+J_3(\mathbf p)=\mathbf p^T\mathbf N\mathbf p-2\mathbf p^T\mathbf u+C.
+```
+
+这里可以用一个很小的任意增量 $`\delta\mathbf p`$ 推出梯度。把 $`\mathbf p+\delta\mathbf p`$ 代入，再减去原来的代价，
+
+```math
+\begin{aligned}
+J_3(\mathbf p+\delta\mathbf p)-J_3(\mathbf p)
+={}&\delta\mathbf p^T\mathbf N\mathbf p+\mathbf p^T\mathbf N\delta\mathbf p\\
+&-2\delta\mathbf p^T\mathbf u
++\delta\mathbf p^T\mathbf N\delta\mathbf p.
+\end{aligned}
+```
+
+$`\mathbf N`$ 对称，前两项相等。最后一项含两个增量，属于二阶项。把一次项整理出来，
+
+```math
+\Delta J_3=
+\delta\mathbf p^T\underbrace{2(\mathbf N\mathbf p-\mathbf u)}_{\nabla J_3}
++\delta\mathbf p^T\mathbf N\delta\mathbf p.
+```
+
+最小点沿任意方向的一阶变化都为零，故
+
+```math
+\begin{aligned}
+\nabla J_3(\hat{\mathbf p})
+&=2\mathbf N\hat{\mathbf p}-2\mathbf u=\mathbf0,\\
+\mathbf N\hat{\mathbf p}&=\mathbf u,\\
+\boxed{\mathbf H^T\mathbf W\mathbf H\hat{\mathbf p}
+=\mathbf H^T\mathbf W\mathbf y.}
+\end{aligned}
+```
+
+当法矩阵可逆时，
+
+```math
+\hat{\mathbf p}=(\mathbf H^T\mathbf W\mathbf H)^{-1}\mathbf H^T\mathbf W\mathbf y.
+```
+
+程序通常通过分解和回代求解，无需显式构造逆矩阵。若有些资料把代价函数定义为 $`\tfrac{1}{2} J_3`$，求导后因子 2 恰好消掉，估计值不变。
+
+| 运算 | 维数 | 结果的含义 |
+|---|---|---|
+| $`\mathbf H\mathbf p`$ | $`(5\times3)(3\times1)=5\times1`$ | 五个理论观测值 |
+| $`\mathbf H^T\mathbf W\mathbf H`$ | $`(3\times5)(5\times5)(5\times3)=3\times3`$ | 三个未知数的法矩阵 |
+| $`\mathbf H^T\mathbf W\mathbf y`$ | $`(3\times5)(5\times5)(5\times1)=3\times1`$ | 三个参数对应的右端项 |
+
+#### 为什么已有的 PPP 程序里，右端常写成观测减计算值？
+
+本例直接解位置本身。PPP 通常从近似值 $`\bar{\mathbf x}`$ 开始，求的是本轮改正量 $`\delta\mathbf x`$。对非线性观测函数作一阶展开，
+
+```math
+\begin{aligned}
+\mathbf y&\approx h(\bar{\mathbf x})+\mathbf H\delta\mathbf x+\mathbf e,\\
+\boldsymbol\ell&=\mathbf y-h(\bar{\mathbf x}),\\
+\mathbf H^T\mathbf W\mathbf H\,\delta\hat{\mathbf x}
+&=\mathbf H^T\mathbf W\boldsymbol\ell.
+\end{aligned}
+```
+
+以本例为检验，取 $`\bar{\mathbf p}=[0,10,20]^T`$，则 $`\mathbf H\bar{\mathbf p}=[0,10,20,10,10]^T`$。观测减计算值为 $`[0,2,3,0,0]^T`$，改正数方程的右端为 $`[0,2,3]^T`$。与直接解位置的右端 $`[-1000,12,1023]^T`$ 看起来相差很大，但两者严格满足
+
+```math
+\mathbf u_{\delta}=\mathbf u-\mathbf N\bar{\mathbf p}.
+```
+
+解得 $`\delta\hat{\mathbf p}=[1.651261,1.667774,1.680964]^T`$ m。加回近似值，所得位置与直接解完全一致。比较两个程序的右端项时，首先要确认求解变量是位置还是位置改正数。
+
+<a name="ls-rows"></a>
+
+### 4.11.2.6 H 的一行怎样进入 N 和 u？
+
+刚才的矩阵公式一次用完了五行。在线处理时，程序往往按卫星逐条遍历观测。将第 $`i`$ 行记作行向量 $`\mathbf h_i`$，其权为 $`\omega_i`$，右端为 $`y_i`$。若各行独立，$`\mathbf W`$ 是对角阵，分块乘法给出
+
+```math
+\begin{aligned}
+\mathbf N
+&=\begin{bmatrix}\mathbf h_1^T&\cdots&\mathbf h_5^T\end{bmatrix}
+\begin{bmatrix}\omega_1\mathbf h_1\\\vdots\\\omega_5\mathbf h_5\end{bmatrix}
+=\sum_{i=1}^5\mathbf h_i^T\omega_i\mathbf h_i,\\
+\mathbf u&=\sum_{i=1}^5\mathbf h_i^T\omega_i y_i.
+\end{aligned}
+```
+
+第 $`i`$ 行对第 $`a,b`$ 个参数的交叉项贡献为 $`\omega_i H_{ia}H_{ib}`$，对第 $`a`$ 个右端分量贡献为 $`\omega_i H_{ia}y_i`$。这些式子直接对应程序里的乘法和累加。若原始观测存在相关性，可先按联合协方差白化，再逐行累加。
+
+#### 例一　第一秒位置观测为什么在右端等于零，却仍提供信息？
+
+这一行 $`\mathbf h_1=[1,0,0]`$，$`\omega_1=1`$，$`y_1=0`$。于是
+
+```math
+\begin{aligned}
+\Delta\mathbf N_{G_1}
+&=\begin{bmatrix}1\\0\\0\end{bmatrix}
+\begin{bmatrix}1&0&0\end{bmatrix}
+=\begin{bmatrix}1&0&0\\0&0&0\\0&0&0\end{bmatrix},\\
+\Delta\mathbf u_{G_1}
+&=\begin{bmatrix}1\\0\\0\end{bmatrix}\times1\times0
+=\begin{bmatrix}0\\0\\0\end{bmatrix}.
+\end{aligned}
+```
+
+这条观测为 $`N_{11}`$ 增加了 1。它要求第一秒位置靠近原点。如果漏掉这一行，虽然右端向量不会变化，第一秒受到的约束却改变了。
+
+#### 例二　位移行为什么同时出现正、负 100？
+
+第一段位移 $`D_{12}`$ 位于第四行，对应 $`\mathbf h_4=[-1,1,0]`$，$`\omega_4=100`$，$`y_4=10`$。行号 4 与第 4 秒无关。
+
+```math
+\begin{aligned}
+\Delta\mathbf N_{D_{12}}
+&=100\begin{bmatrix}-1\\1\\0\end{bmatrix}
+\begin{bmatrix}-1&1&0\end{bmatrix}\\
+&=100\begin{bmatrix}
+(-1)(-1)&(-1)(1)&0\\
+(1)(-1)&(1)(1)&0\\
+0&0&0
+\end{bmatrix}\\
+&=\begin{bmatrix}
+100&-100&0\\
+-100&100&0\\
+0&0&0
+\end{bmatrix},\\
+\Delta\mathbf u_{D_{12}}
+&=100\begin{bmatrix}-1\\1\\0\end{bmatrix}10
+=\begin{bmatrix}-1000\\1000\\0\end{bmatrix}.
+\end{aligned}
+```
+
+对角元是同一个系数乘自己，所以为正。两个位置之间的交叉项是相反符号的系数相乘，所以为负。第三个位置没有出现在这条观测中，因此第三行和第三列全部为零。
+
+#### 五条观测各自贡献多少？
+
+法矩阵是对称矩阵，只需列上三角元素。以下 $`N_{ab}`$ 指第 $`a`$ 行、第 $`b`$ 列。
+
+| 来源 | $`N_{11}`$ | $`N_{22}`$ | $`N_{33}`$ | $`N_{12}`$ | $`N_{13}`$ | $`N_{23}`$ |
+|---|---:|---:|---:|---:|---:|---:|
+| $`G_1`$ | 1 | 0 | 0 | 0 | 0 | 0 |
+| $`G_2`$ | 0 | 1 | 0 | 0 | 0 | 0 |
+| $`G_3`$ | 0 | 0 | 1 | 0 | 0 | 0 |
+| $`D_{12}`$ | 100 | 100 | 0 | −100 | 0 | 0 |
+| $`D_{23}`$ | 0 | 100 | 100 | 0 | 0 | −100 |
+| **合计** | **101** | **201** | **101** | **−100** | **0** | **−100** |
+
+| 来源 | 对 $`p_1`$ 右端的贡献 | 对 $`p_2`$ 右端的贡献 | 对 $`p_3`$ 右端的贡献 |
+|---|---:|---:|---:|
+| $`G_1`$ | 0 | 0 | 0 |
+| $`G_2`$ | 0 | 12 | 0 |
+| $`G_3`$ | 0 | 0 | 23 |
+| $`D_{12}`$ | −1000 | 1000 | 0 |
+| $`D_{23}`$ | 0 | −1000 | 1000 |
+| **合计** | **−1000** | **12** | **1023** |
+
+将两张表的合计放回矩阵，正好得到逐项求导的三行。只要历史观测和线性化点未变，这些贡献就有机会复用。只要某颗卫星的相位被降权，受影响的贡献也可以从对应观测行追溯。这就是第 4.11.4 节增量组装的起点。
+
+<a name="ls-check"></a>
+
+### 4.11.2.7 KF 和联合平差的结果怎样逐项对照？
+
+用五条观测解法方程，得到
+
+```math
+\begin{bmatrix}
+\hat p_{1\mid3}\\\hat p_{2\mid3}\\\hat p_{3\mid3}
+\end{bmatrix}
+=\begin{bmatrix}1.651261\\11.667774\\21.680964\end{bmatrix}
+\ \mathrm{m}.
+```
+
+将结果代回原来的五个残差，得到约 $`[1.651261,-0.332226,-1.319036,0.016513,0.013190]^T`$ m，总代价从试探轨迹的 500 或 13 下降到 4.621559。两段位移都比观测大了一点点，三个位置也都允许偏离 GNSS 观测。按照权重，位移改动一厘米就相当于 GNSS 位置改动十厘米的代价。
+
+| 位置 | 到该时刻立即发布的 KF 解 / m | 统一用到第 3 秒的联合解 / m | 差异来源 |
+|---|---:|---:|---|
+| 第 1 秒 | $`\hat p_{1\mid1}=0`$ | $`\hat p_{1\mid3}=1.651261`$ | 后两秒的信息传回了第 1 秒 |
+| 第 2 秒 | $`\hat p_{2\mid2}=11.004975`$ | $`\hat p_{2\mid3}=11.667774`$ | 联合解多用了第 3 秒的信息 |
+| 第 3 秒 | $`\hat p_{3\mid3}=21.680964`$ | $`\hat p_{3\mid3}=21.680964`$ | 两者的信息截止时刻一致 |
+
+在本例中，$`\mathbf W=\boldsymbol\Sigma^{-1}`$ 是绝对权矩阵。由 $`\hat{\mathbf p}=\mathbf N_3^{-1}\mathbf H^T\mathbf W\mathbf y`$ 和协方差传播公式，
+
+```math
+\begin{aligned}
+\mathbf P_{1:3\mid3}
+&=\mathbf N_3^{-1}\mathbf H^T\mathbf W
+\boldsymbol\Sigma\mathbf W^T\mathbf H\mathbf N_3^{-1}\\
+&=\mathbf N_3^{-1}(\mathbf H^T\mathbf W\mathbf H)\mathbf N_3^{-1}\\
+&=\mathbf N_3^{-1}\\
+&\approx
+\begin{bmatrix}
+0.338838&0.332226&0.328937\\
+0.332226&0.335548&0.332226\\
+0.328937&0.332226&0.338838
+\end{bmatrix}\ \mathrm{m}^2.
+\end{aligned}
+```
+
+右下角的 0.338838 m² 正好等于 KF 的 $`P_{3\mid3}`$。若平差中使用相对权而非绝对协方差的逆，还要按采用的单位权方差约定换算。这里的相等依赖相同观测、相同先验、线性高斯模型以及精确求解。
+
+另一个细节很有用。法矩阵中 $`N_{13}=0`$，但协方差中第 1 与第 3 秒的交叉项约为 0.328937 m²。原因是没有一条方程直接同时含 $`p_1,p_3`$，但二者经由 $`p_2`$ 间接相关。后续观测可以沿这种联系改变历史位置。
+
+#### 三种程序实现最终用的是哪些信息？
+
+```mermaid
+flowchart TB
+    A["三次 GNSS 位置与两段独立位移"] --> B["按时间顺序递推"]
+    A --> C["构建五行联合方程"]
+    B --> D["KF 保存第三秒状态及方差"]
+    C --> E["全部位置共同求解"]
+    C --> F["消去第一秒，保留给第二秒的先验"]
+    F --> G["解第二秒和第三秒"]
+    E --> H["第三秒位置 21.680964 m"]
+    G --> H
+    D --> H
+```
+
+*图 4.11-A　三条路线在第三秒得到一致的当前解。能否继续修改第一秒的位置取决于保留了哪些历史条件。*
+
+| 名称 | 本例中具体做了什么 |
+|---|---|
+| LS 与 WLS | 选择一组位置，使残差平方和或加权残差平方和最小 |
+| KF | 按时间传播并融合新观测，把历史影响传入当前状态及协方差 |
+| FGO | 用局部因子表示各条观测涉及哪些未知数，联合估计保留的状态 |
+| 边缘化 | 将退出状态相关的旧信息压缩成对剩余状态的约束 |
+| 滑动窗口 | 确定哪些状态还留在本轮联合估计里 |
+| 信息形式的 SLS | 逐行或分组累加相互独立的观测贡献 |
+| iSAM | 更新已有的稀疏三角分解 |
+| iSAM2 | 维护贝叶斯树，按需重新线性化和局部消元 |
+
+#### 第三秒平差结束，到底保存了什么？
+
+原始观测或因子支持以后重新线性化。$`\mathbf N_3,\mathbf u_3`$ 保存本次线性方程。三角分解保存的是消元后的条件关系。$`\hat{\mathbf p}`$ 是这次求解得到的位置。四者各有用途，某个具体程序未必会同时显式保存所有矩阵。
+
+现在窗口准备移出第 1 秒。能否把刚刚算出的 1.651261 m 加 10 m，作为下一窗口给 $`p_2`$ 的独立先验？该位置已经使用了 $`G_2,G_3,D_{23}`$。这三条还要留在新窗口里，若直接照搬，就会重复计入。回到设计矩阵的第一列，只有 $`G_1,D_{12}`$ 两行含 $`p_1`$。下一节就从这两行出发，求出真正要保留的那份先验。
 
 <a name="sec411-3"></a>
 
@@ -197,7 +951,7 @@ flowchart TB
 ```math
 \begin{aligned}
 z_1&=p_1+e_1, &\mathrm{Var}(e_1)&=1,\\
-d_{12}&=p_2-p_1+w_{12}, &\mathrm{Var}(w_{12})&=0.01.
+d_{12}&=p_2-p_1+e_{12}, &\mathrm{Var}(e_{12})&=0.01.
 \end{aligned}
 ```
 
@@ -206,15 +960,15 @@ d_{12}&=p_2-p_1+w_{12}, &\mathrm{Var}(w_{12})&=0.01.
 ```math
 \begin{aligned}
 z_1+d_{12}
-&=p_1+(p_2-p_1)+e_1+w_{12}\\
-&=p_2+e_1+w_{12}.
+&=p_1+(p_2-p_1)+e_1+e_{12}\\
+&=p_2+e_1+e_{12}.
 \end{aligned}
 ```
 
 左侧是已经量到的 $`0+10=10`$ m。右侧的 $`p_1`$ 一正一负，已经消失。误差相互独立，所以新观测的方差为
 
 ```math
-\mathrm{Var}(e_1+w_{12})=1+0.01=1.01\ \mathrm{m}^2.
+\mathrm{Var}(e_1+e_{12})=1+0.01=1.01\ \mathrm{m}^2.
 ```
 
 因此新窗口得到一条关于 $`p_2`$ 的等效观测。把这行直接写成平差程序需要的形式如下。
@@ -363,6 +1117,31 @@ u_p=\frac{1000}{101}=\frac{10}{1.01}.
 ```
 
 这里假定被消去块可逆。实现时用分解和回代来解线性方程。这个分块公式只是将刚才“从第一行解出 $`p_1`$，代到第二行”的动作扩展到了多列。
+
+### 核对移出第一秒前后的均值和协方差
+
+把 4.11.2 的完整三阶法方程中第一行乘以 $`100/101`$，加到第二行。保留第 2、3 行和对应列，得到
+
+```math
+\begin{bmatrix}
+201-10000/101&-100\\
+-100&101
+\end{bmatrix}
+\begin{bmatrix}p_2\\p_3\end{bmatrix}
+=\begin{bmatrix}12-100000/101\\1023\end{bmatrix}.
+```
+
+解此二阶方程，再对左边的二阶法矩阵求逆，分别得到
+
+```math
+\begin{aligned}
+\hat{\mathbf p}_{2:3\mid3}&\approx[11.667774,\ 21.680964]^T\ \mathrm{m},\\
+\mathbf P_{2:3\mid3}&\approx
+\begin{bmatrix}0.335548&0.332226\\0.332226&0.338838\end{bmatrix}\ \mathrm{m}^2.
+\end{aligned}
+```
+
+这正好是 4.11.2 中三维位置解的后两个分量和三维协方差的右下角子块。若用原三阶**法矩阵**的右下角子块直接求逆，第一项的系数仍为 201，遗漏了 $`-10000/101`$，结果就不同了。协方差取对应子块与信息矩阵做 Schur 补，在这里给出了同一个边缘协方差。
 
 现在左边处理完毕。手中有先验以及 $`G_2,G_3,D_{23}`$ 共四条方程，未知数暂时只有 $`p_2,p_3`$。放在一边的第 4 秒数据正好可以接进来了。
 
@@ -1005,13 +1784,13 @@ L_1-P_1&=B+(e_L-e_P).
 
 表中的 SLS、增量 QR 与贝叶斯树行分别描述可复用的计算和不同的实现方式。一个工程程序不需要先跑一遍 SLS，再跑一遍 iSAM，最后再跑 iSAM2。第 4 秒只提交一份新观测。若后台使用固定滞后加 iSAM2，窗口管理与增量更新可以在同一次调用中完成。
 
-1 Hz 采样时，$`[2,3,4]`$ 有三个历元，首尾跨度为两秒。第 4 秒到达时可以只发布 $`\hat p_{4\mid4}`$。若此时发布 $`\hat p_{2|4}`$，它才是用了两秒后续信息的历史解。两种输出还各有数据传输与程序计算延迟。对只发布一条实时轨迹的手机 PPP/IMU 系统，可以保留内部历史状态，同时每次只输出当前时刻。
+1 Hz 采样时，$`[2,3,4]`$ 有三个历元，首尾跨度为两秒。第 4 秒到达时可以只发布 $`\hat p_{4\mid4}`$。若此时发布 $`\hat p_{2\mid 4}`$，它才是用了两秒后续信息的历史解。两种输出还各有数据传输与程序计算延迟。对只发布一条实时轨迹的手机 PPP/IMU 系统，可以保留内部历史状态，同时每次只输出当前时刻。
 
 ### 这条主线最后落在哪里？
 
 回看 4.11.3 的配方式。一个部分是第 1 秒传给第 2 秒的约束，另一个部分是将来怎样从第 2 秒恢复第 1 秒。保留前者，窗口就能携带旧信息继续向前。再保存后者，未来的新观测就有机会回头修正旧位置。iSAM 研究这些消元结果如何随新行更新，iSAM2 把它们组织成可以局部修改的条件关系。三者最直接的联系，就藏在同一次消元产生的这两个部分里。
 
-[下一篇 4.12　GTSAM 与 PPP/IMU 求解器](FGO-12-GTSAM-and-PPP-IMU) 继续讨论单星单频因子怎样写入代码、模糊度的消元顺序怎样改变计算量，以及固定滞后管理如何与 iSAM2 配合。
+第 4.12 节《GTSAM 与 PPP/IMU 求解器》 继续讨论单星单频因子怎样写入代码、模糊度的消元顺序怎样改变计算量，以及固定滞后管理如何与 iSAM2 配合。
 
 ---
 
@@ -1177,7 +1956,7 @@ N_{21}&N_{22}&N_{23}\\
 \end{bmatrix}.
 ```
 
-若新增的方程为 $`\mathbf x_4=\mathbf F_3\mathbf x_3+\mathbf d_3+\mathbf w_3`$ 与 $`\mathbf y_4=\mathbf H_4\mathbf x_4+\boldsymbol\varepsilon_4`$，则新增的设计行和权阵为
+以下分块公式把运动模型的下标记在区间起点，故这里的 $`\mathbf Q_3`$ 对应第 3 秒至第 4 秒的运动噪声，与 4.11.1 按到达时刻记下标的 $`Q_4`$ 对应。若新增的方程为 $`\mathbf x_4=\mathbf F_3\mathbf x_3+\mathbf d_3+\mathbf w_3`$ 与 $`\mathbf y_4=\mathbf H_4\mathbf x_4+\boldsymbol\varepsilon_4`$，则新增的设计行和权阵为
 
 ```math
 \mathbf A_{\mathrm{add}}=\begin{bmatrix}
@@ -1378,7 +2157,66 @@ flowchart TB
 
 ### 数值复算
 
-随包的 [增量求解复算脚本](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_incremental.py) 仅依赖 Python 3 和 NumPy。程序分别检查逐秒 KF、窗口重组、边缘化前后的均值和协方差、两次 Givens 旋转，以及位置与共享模糊度的联合先验。对照输出在 [参考输出](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_incremental_results.txt)。文中小数仅用于展示，运算使用完整精度。GTSAM 参数片段用于说明接口，数值验证没有调用 GTSAM。
+以下代码可在 Python 3 与 NumPy 中直接复算本章前四节，无需外部观测文件。第一轮用五条观测做联合平差，第二轮逐行累加，第三轮消去第一秒，第四轮接上第四秒，最后对照逐秒 KF。脚本末尾的断言同时检查估计值和协方差。后文涉及的 iSAM2 参数为接口说明，脚本只复算线性算例。
+
+```python
+import numpy as np
+
+# 1. One batch of three GNSS fixes and two independent displacements.
+H = np.vstack([np.eye(3), np.diff(np.eye(3), axis=0)])
+y = np.array([0., 12., 23., 10., 10.])
+W = np.diag([1., 1., 1., 100., 100.])
+N, u = H.T @ W @ H, H.T @ W @ y
+x = np.linalg.solve(N, u)
+C = np.linalg.solve(N, np.eye(3))
+print("N, u, position, covariance", N, u, x, C, sep="\n")
+r = H @ x - y
+print("v, J3", r, r @ W @ r)
+np.testing.assert_allclose(H.T @ W @ r, 0., atol=1e-10)
+
+# 2. Assemble the same equations one row at a time.
+Nr, ur = np.zeros_like(N), np.zeros_like(u)
+for h, obs, weight in zip(H, y, W.diagonal()):
+    Nr += weight * np.outer(h, h)
+    ur += weight * h * obs
+np.testing.assert_allclose(Nr, N)
+np.testing.assert_allclose(ur, u)
+x0 = np.array([0., 10., 20.])
+du = H.T @ W @ (y - H @ x0)
+np.testing.assert_allclose(du, [0., 2., 3.])
+np.testing.assert_allclose(x0 + np.linalg.solve(N, du), x)
+
+# 3. Eliminate p1 and compare both estimates and uncertainties.
+Ns = N[1:, 1:] - np.outer(N[1:, 0], N[0, 1:]) / N[0, 0]
+us = u[1:] - N[1:, 0] * u[0] / N[0, 0]
+np.testing.assert_allclose(np.linalg.solve(Ns, us), x[1:])
+np.testing.assert_allclose(np.linalg.solve(Ns, np.eye(2)), C[1:, 1:])
+
+# 4. Add epoch 4 after eliminating epoch 1.
+A = np.array([[0., -1., 1.], [0., 0., 1.]])
+B = np.diag([100., 1.])
+Nw = np.pad(Ns, ((0, 1), (0, 1))) + A.T @ B @ A
+uw = np.r_[us, 0.] + A.T @ B @ np.array([10., 34.])
+xw = np.linalg.solve(Nw, uw)
+print("p2, p3, p4", xw)
+
+# 5. Filter forward. Compare only at identical information cutoffs.
+p, P = 0., 1.
+for epoch, z in enumerate([12., 23., 34.], start=2):
+    p_pred, P_pred = p + 10., P + .01
+    K = P_pred / (P_pred + 1.)
+    p, P = p_pred + K * (z - p_pred), (1 - K) * P_pred
+    print("epoch, p, P", epoch, p, P)
+    if epoch == 3:
+        np.testing.assert_allclose([p, P], [x[-1], C[-1, -1]])
+np.testing.assert_allclose(p, xw[-1])
+np.testing.assert_allclose(P, np.linalg.solve(Nw, np.eye(3))[-1, -1])
+print("All checks passed.")
+```
+
+预期结果中，第三秒的当前位置为 21.680964 m，方差为 0.338838 m²，第四秒分别为 32.280715 m 和 0.258621 m²。代码中的 `solve` 采用线性方程求解。用单位矩阵作为右端仅用于在小算例中核对协方差。
+
+包含增量 QR、边界先验和共享模糊度的复算另见[增量求解复算脚本](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_incremental.py)及[参考输出](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/examples/fgo_incremental_results.txt)。
 
 ---
 
