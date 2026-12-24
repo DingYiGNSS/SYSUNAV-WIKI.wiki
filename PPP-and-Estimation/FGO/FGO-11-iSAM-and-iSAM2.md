@@ -882,18 +882,7 @@ $`\mathbf N`$ 对称，前两项相等。最后一项含两个增量，属于二
 
 #### 三种程序实现最终用的是哪些信息？
 
-```mermaid
-flowchart TB
-    A["三次 GNSS 位置与两段独立位移"] --> B["按时间顺序递推"]
-    A --> C["构建五行联合方程"]
-    B --> D["KF 保存第三秒状态及方差"]
-    C --> E["全部位置共同求解"]
-    C --> F["消去第一秒，保留给第二秒的先验"]
-    F --> G["解第二秒和第三秒"]
-    E --> H["第三秒位置 21.680964 m"]
-    G --> H
-    D --> H
-```
+![三次 GNSS 位置和两段位移分别通过 KF 与联合平差，第三秒位置得到 21.680964 m](https://raw.githubusercontent.com/wiki/DingYiGNSS/SYSUNAV-WIKI/PPP-and-Estimation/FGO/assets/fgo-411-filter-overview.png)
 
 *图 4.11-A　三条路线在第三秒得到一致的当前解。能否继续修改第一秒的位置取决于保留了哪些历史条件。*
 
